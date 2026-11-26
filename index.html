@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 应用实战课 · 可交互课件 · 海大叔 AI 新媒体工作室</title>
+<style>
+  :root{
+    --bg:#080C18; --bg2:#0B1020; --card:#151D33; --card2:#1B2440;
+    --cyan:#5EEAD4; --blue:#7DD3FC; --purple:#A78BFA; --gold:#FBBF24;
+    --green:#34D399; --red:#FB7185; --white:#F5F7FF; --text:#DCE3F5;
+    --muted:#9AA6C4; --dim:#6B7696; --line:#26324F; --glow:rgba(91,140,255,.35);
+    --mono:'SF Mono',ui-monospace,'JetBrains Mono',Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);color:var(--text);overflow:hidden;
+    font-family:'Source Han Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 背景光晕 */
+  .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .aurora::before,.aurora::after{content:'';position:absolute;border-radius:50%;filter:blur(110px);opacity:.5}
+  .aurora::before{width:760px;height:760px;background:#2b2f7d;top:-280px;left:-160px}
+  .aurora::after{width:680px;height:680px;background:#123a63;bottom:-300px;right:-140px}
+  .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.25;
+    background-image:linear-gradient(rgba(120,150,220,.07) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(120,150,220,.07) 1px,transparent 1px);
+    background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%)}
+
+  /* 布局 */
+  .app{position:relative;z-index:2;height:100vh;display:flex;flex-direction:column}
+  header{height:60px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 34px;border-bottom:1px solid var(--line);background:rgba(8,12,24,.72);backdrop-filter:blur(12px)}
+  .brand{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--white)}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+  .brand small{color:var(--dim);font-weight:400;font-size:12px;margin-left:6px}
+  .h-actions{display:flex;gap:10px;align-items:center}
+  .chip{font-family:var(--mono);font-size:11px;color:var(--blue);border:1px solid var(--line);
+    padding:6px 12px;border-radius:20px;letter-spacing:.5px}
+  .icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--card);
+    color:var(--text);cursor:pointer;font-size:16px;display:grid;place-items:center;transition:.2s}
+  .icon-btn:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 16px var(--glow)}
+
+  /* 进度条 */
+  .progress{height:3px;background:var(--line);position:relative;flex-shrink:0}
+  .progress i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--cyan),var(--purple));
+    width:0;transition:width .35s cubic-bezier(.4,0,.2,1);box-shadow:0 0 12px var(--cyan)}
+
+  /* 舞台 */
+  .stage{flex:1;position:relative;overflow:hidden}
+  .slide{position:absolute;inset:0;padding:48px 76px 70px;display:none;flex-direction:column;
+    overflow-y:auto;overflow-x:hidden;animation:fade .4s ease}
+  .slide.active{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .slide::-webkit-scrollbar{width:6px}.slide::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+
+  .eb{font-family:var(--mono);font-size:14px;letter-spacing:3px;color:var(--cyan);
+    text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .eb::before{content:'';width:26px;height:2px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  h1{font-size:clamp(38px,4.4vw,62px);line-height:1.12;color:var(--white);font-weight:800;letter-spacing:-.5px}
+  h2{font-size:clamp(30px,3.2vw,46px);line-height:1.18;color:var(--white);font-weight:750}
+  .sub{font-size:clamp(18px,1.7vw,24px);color:var(--muted);margin-top:14px;line-height:1.55;max-width:1040px}
+  .lead{font-size:clamp(18px,1.7vw,24px);color:var(--blue);margin-top:10px}
+
+  /* 卡片 */
+  .cards{display:grid;gap:16px;margin-top:28px}
+  .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+  .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:18px;padding:22px 24px;position:relative;overflow:hidden;transition:.25s}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--c,var(--blue)),transparent);opacity:.7}
+  .card:hover{transform:translateY(-4px);border-color:var(--c,var(--blue));box-shadow:0 10px 40px rgba(0,0,0,.4),0 0 26px rgba(91,140,255,.15)}
+  .card .k{font-family:var(--mono);font-size:13px;color:var(--c,var(--cyan));letter-spacing:1px;margin-bottom:9px}
+  .card h3{font-size:22px;color:var(--white);margin-bottom:9px;font-weight:700}
+  .card p{font-size:16px;color:var(--muted);line-height:1.65}
+  .card ul{list-style:none;margin-top:10px}
+  .card ul li{font-size:16px;color:var(--text);padding:6px 0 6px 18px;position:relative;line-height:1.6}
+  .card ul li::before{content:'›';position:absolute;left:0;color:var(--c,var(--cyan));font-weight:700}
+  .card .cta{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;
+    color:var(--c,var(--cyan));font-weight:600;text-decoration:none;border:1px solid var(--c,var(--cyan));
+    padding:8px 14px;border-radius:9px;transition:.2s}
+  .card .cta:hover{background:var(--c,var(--cyan));color:var(--bg)}
+  a.tool{text-decoration:none;color:inherit;display:block}
+  a.tool .card{cursor:pointer}
+  .glow-card{border-color:var(--purple);box-shadow:0 0 34px rgba(167,139,250,.18)}
+  /* 五工具紧凑卡 */
+  .cards.g5 .card{padding:16px 15px}
+  .cards.g5 .card h3{font-size:19px;margin-bottom:2px}
+  .cards.g5 .card .k{font-size:12px;line-height:1.4;margin-bottom:8px;min-height:34px}
+  .cards.g5 .card ul li{font-size:14px;padding:4px 0 4px 14px;line-height:1.5}
+  .cards.g5 .card .curl{font-size:11px;color:var(--dim);font-family:var(--mono);margin-top:10px;word-break:break-all}
+
+  /* 大字要点块 */
+  .points{display:flex;flex-direction:column;gap:13px;margin-top:26px}
+  .point{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c,var(--blue));
+    border-radius:12px;padding:16px 20px}
+  .point b{color:var(--c,var(--cyan));font-size:19px;display:block;margin-bottom:6px}
+  .point span{color:var(--text);font-size:17px;line-height:1.65}
+
+  /* 实操三栏 */
+  .practice{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;flex:1;min-height:0}
+  .pcol{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card);overflow:auto}
+  .pcol h4{font-size:18px;margin-bottom:12px;color:var(--c);font-weight:700}
+  .pcol ul{list-style:none}.pcol li{font-size:16px;line-height:1.65;color:var(--text);
+    padding:7px 0 7px 18px;position:relative;border-bottom:1px dashed rgba(255,255,255,.06)}
+  .pcol li::before{content:'›';position:absolute;left:0;color:var(--c);font-weight:700}
+  .pcol code{display:block;background:#0E1528;border:1px solid var(--line);border-radius:9px;
+    padding:11px 13px;font-size:15px;line-height:1.7;color:#C7D6F5;margin:8px 0;
+    font-family:inherit;word-break:break-word}
+  .pass{margin-top:14px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);
+    border-radius:10px;padding:11px 16px;color:var(--green);font-size:15px}
+
+  /* 作品展示 */
+  .showcase{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+  .work{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);
+    display:flex;flex-direction:column;transition:.25s}
+  .work:hover{border-color:var(--purple);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  .work .thumb{height:112px;position:relative;display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:30px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.9)}
+  .work .thumb span{position:absolute;bottom:10px;left:16px;font-size:11px;color:rgba(255,255,255,.7);letter-spacing:1px}
+  .work .body{padding:16px 18px;flex:1}
+  .work h3{font-size:19px;color:var(--white);margin-bottom:6px}
+  .work p{font-size:14px;color:var(--muted);line-height:1.6}
+  .work .open{display:inline-flex;gap:6px;align-items:center;margin-top:12px;font-size:13px;
+    color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan);padding-bottom:2px}
+  .work.wide{grid-column:1/-1;flex-direction:row;align-items:stretch}
+  .work.wide .thumb{width:230px;height:auto;flex-shrink:0;font-size:56px}
+  .work.wide .thumb span{bottom:auto;top:50%;left:auto;right:18px;transform:translateY(-50%);
+    writing-mode:horizontal-tb;font-size:11px;color:rgba(255,255,255,.6)}
+  .work.wide .body{display:flex;flex-direction:column;justify-content:center}
+  .work.wide h3{font-size:22px}
+  .work.wide p{font-size:14px}
+  .work .status{font-size:11px;font-family:var(--mono);padding:3px 9px;border-radius:12px;position:absolute;top:12px;right:12px}
+  .st-live{background:rgba(52,211,153,.18);color:#6EE7B7;border:1px solid rgba(52,211,153,.4)}
+  .st-local{background:rgba(251,191,36,.16);color:#FCD34D;border:1px solid rgba(251,191,36,.4)}
+
+  /* 底部导航 */
+  footer{height:58px;border-top:1px solid var(--line);background:rgba(8,12,24,.8);
+    backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 34px;flex-shrink:0}
+  .nav{display:flex;gap:10px;align-items:center}
+  .nav button{border:1px solid var(--line);background:var(--card);color:var(--text);
+    padding:9px 18px;border-radius:10px;cursor:pointer;font-size:14px;transition:.2s}
+  .nav button:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+  .nav button:disabled{opacity:.35;cursor:not-allowed}
+  .counter{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .counter b{color:var(--cyan);font-size:17px}
+  .hint{font-size:12px;color:var(--dim)}
+  .foot-brand{font-size:12px;color:var(--dim)}
+
+  /* 目录格 */
+  .toc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  .toc a{display:flex;gap:14px;align-items:center;padding:11px 16px;border:1px solid var(--line);
+    border-radius:14px;background:var(--card);cursor:pointer;text-decoration:none;transition:.2s}
+  .toc a:hover{border-color:var(--blue);background:var(--card2)}
+  .toc .no{font-family:var(--mono);font-size:21px;color:var(--blue);font-weight:800;min-width:38px}
+  .toc h3{color:var(--white);font-size:17.5px;margin-bottom:3px}
+  .toc p{color:var(--muted);font-size:13px;line-height:1.45}
+
+  .badge{display:inline-block;font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:12px;
+    background:rgba(125,211,252,.12);color:var(--blue);border:1px solid rgba(125,211,252,.3);margin-left:8px}
+  .badge.g{background:rgba(52,211,153,.12);color:var(--green);border-color:rgba(52,211,153,.3)}
+  .badge.p{background:rgba(167,139,250,.12);color:var(--purple);border-color:rgba(167,139,250,.3)}
+  .note{font-size:15px;color:var(--dim);margin-top:18px;line-height:1.6}
+  .big-num{font-family:var(--mono);font-size:clamp(80px,12vw,150px);font-weight:800;line-height:1;
+    background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;
+    background-clip:text;color:transparent;opacity:.9}
+  .center{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:100%}
+  .mini-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .mini-tags span{font-size:14px;padding:6px 12px;border-radius:8px;background:var(--card);
+    border:1px solid var(--line);color:var(--muted)}
+  
+  .work-banner{display:flex;align-items:center;gap:20px;padding:16px 22px;margin-top:22px;
+    border:1px solid var(--purple);border-radius:16px;text-decoration:none;color:inherit;
+    background:linear-gradient(100deg,rgba(167,139,250,.14),var(--card));transition:.2s}
+  .work-banner:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(167,139,250,.2)}
+  .work-banner .wb-icon{font-family:var(--mono);font-size:40px;font-weight:800;flex-shrink:0;
+    width:70px;height:70px;display:grid;place-items:center;border-radius:14px;background:rgba(251,191,36,.12)}
+  .work-banner h3{color:var(--white);font-size:19px;margin-bottom:4px}
+  .work-banner p{color:var(--muted);font-size:13px;line-height:1.5}
+  .work-banner .wb-open{flex-shrink:0;color:var(--cyan);font-size:13px;border:1px solid var(--cyan);
+    padding:8px 14px;border-radius:9px;margin-left:auto}
+  .work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+  .work-grid .work .thumb{height:84px;font-size:30px}
+  .work-grid .work h3{font-size:16px}
+  .work-grid .work p{font-size:13px;line-height:1.55}
+  .work-grid .work .body{padding:13px 15px}
+  .work-grid .work .open{font-size:13px;margin-top:9px}
+  /* 技能卡 / 富内容网格 */
+  .skl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .skl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .skl .skl-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+  .skl .skl-no{font-family:var(--mono);font-size:13px;color:var(--cyan)}
+  .skl .skl-nm{font-size:17px;color:var(--white);font-weight:700}
+  .skl .skl-tg{font-size:13px;color:var(--purple);margin-left:auto}
+  .skl .skl-cp{font-size:14.5px;line-height:1.6;color:#C7D6F5;background:#0E1528;
+    border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+
+  /* ===== 提示词总库 ===== */
+  .pm-bar{display:flex;gap:9px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .pm-search{flex:1;min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:11px 15px;color:var(--text);font-size:15px;font-family:inherit;outline:none}
+  .pm-search:focus{border-color:var(--cyan)}
+  .pm-chip{font-size:13.5px;padding:7px 13px;border-radius:20px;border:1px solid var(--line);background:var(--card);
+    color:var(--muted);cursor:pointer;transition:.15s}
+  .pm-chip:hover{border-color:var(--blue);color:var(--blue)}
+  .pm-chip.on{border-color:var(--cyan);color:var(--cyan);background:rgba(94,234,212,.1)}
+  .pm-list{margin-top:12px;flex:1;min-height:260px;overflow:auto;display:grid;grid-template-columns:repeat(2,1fr);
+    gap:9px;align-content:start;padding-right:4px}
+  .pm-list::-webkit-scrollbar{width:6px}.pm-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+  .pm{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:10px;
+    padding:10px 13px;cursor:pointer;transition:.15s}
+  .pm:hover{border-color:var(--cyan);background:var(--card2);transform:translateX(2px)}
+  .pm .pm-c{font-family:var(--mono);font-size:11px;color:var(--purple);margin-bottom:3px}
+  .pm .pm-t{font-size:14.5px;color:var(--text);line-height:1.55}
+  .pm .pm-hint{font-size:11px;color:var(--dim);margin-top:5px}
+  /* ===== 手册卡 ===== */
+  .man{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;align-items:start}
+  .man-c{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 15px;
+    display:flex;flex-direction:column}
+  .man-c h3{font-size:17.5px;color:#fff;margin-bottom:4px}
+  .man-c .meta{font-family:var(--mono);font-size:11px;color:var(--cyan);margin-bottom:8px}
+  .man-c ol{margin:0 0 8px 16px;color:var(--text);font-size:13.5px;line-height:1.5}
+  .man-c ol li{margin-bottom:3px}
+  .man-btn{display:flex;gap:6px;align-items:center;justify-content:center;border:1px solid var(--cyan);
+    color:var(--cyan);border-radius:9px;padding:7px 10px;font-size:13px;text-decoration:none;margin-top:6px}
+  .man-btn:hover{background:var(--cyan);color:var(--bg)}
+  .man-btn.g{border-color:var(--green);color:var(--green)}
+  .man-btn.g:hover{background:var(--green);color:var(--bg)}
+  /* ===== 应用直达 ===== */
+  .app-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+  .app-c{border:1px solid var(--line);border-radius:14px;background:linear-gradient(165deg,var(--card2),var(--card));
+    padding:14px 13px;display:flex;flex-direction:column;gap:7px;transition:.2s}
+  .app-c:hover{transform:translateY(-3px)}
+  .app-c .ai{font-family:var(--mono);font-size:20px;font-weight:800;line-height:1}
+  .app-c h3{font-size:15.5px;color:#fff;line-height:1.3}
+  .app-c p{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .app-c a{font-size:12.5px;color:var(--cyan);text-decoration:none;border:1px solid var(--line);
+    border-radius:8px;padding:6px 6px;text-align:center}
+  .app-c a:hover{border-color:var(--cyan)}
+  .app-c a.hot{border-color:var(--cyan);color:var(--cyan)}
+  /* ===== 界面示意图 ===== */
+  .ui-mock{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px;background:#0E1528;flex-shrink:0}
+  .ui-mock .win-bar{height:30px;background:#1B2440;display:flex;align-items:center;gap:7px;padding:0 12px}
+  .ui-mock .win-bar i{width:9px;height:9px;border-radius:50%;background:#39456b;display:block}
+  .ui-mock .win-bar em{font-style:normal;font-size:11px;color:var(--dim);margin-left:8px;font-family:var(--mono)}
+  .ui-mock .ui-body{display:grid;grid-template-columns:210px 1fr 260px;height:264px}
+  .ui-mock .uip{border-right:1px solid var(--line);padding:11px 13px;font-size:12.5px;color:var(--muted);overflow:hidden}
+  .ui-mock .uip b{color:var(--cyan);display:block;font-size:11.5px;margin-bottom:7px;font-family:var(--mono);letter-spacing:1px}
+  .ui-mock .uip span{display:block;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+  .ui-mock .uip span.on{color:var(--white)}
+  .ui-mock .uic{padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+  .ui-mock .uic .bubble{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;
+    font-size:12.5px;color:var(--text);line-height:1.55}
+  .ui-mock .uic .bubble.me{background:rgba(94,234,212,.09);border-color:rgba(94,234,212,.35)}
+  .ui-mock .uic .tagline{font-size:11px;color:var(--dim);font-family:var(--mono)}
+  .ui-mock .uir{border-left:1px solid var(--line);padding:11px 13px;font-size:12.5px;color:var(--muted)}
+  .ui-mock .uir b{color:var(--purple);display:block;font-size:11.5px;margin-bottom:7px;font-family:var(--mono);letter-spacing:1px}
+  .ui-mock .uir .file{display:flex;gap:7px;align-items:center;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+  .ui-note{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;flex-shrink:0}
+  .ui-note div{font-size:13px;color:var(--muted);line-height:1.5;border-left:2px solid var(--cyan);padding-left:10px}
+  .ui-note b{color:var(--white)}
+.demo-modal{position:fixed;inset:0;z-index:999;background:rgba(4,8,18,.97);display:none;flex-direction:column}
+  .demo-modal.show{display:flex}
+  .demo-bar{height:54px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+    padding:0 22px;background:#111a30;border-bottom:1px solid var(--line);color:var(--text);font-size:14px}
+  .demo-bar b{color:var(--cyan)}
+  .demo-bar button{background:var(--card);border:1px solid var(--line);color:var(--text);
+    padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;transition:.2s}
+  .demo-bar button:hover{border-color:var(--cyan);color:var(--cyan)}
+  .demo-modal iframe{flex:1;width:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<div class="aurora"></div><div class="grid-bg"></div>
+<div class="app">
+  <header>
+    <div class="brand"><span class="dot"></span>AI 应用实战课 <small>可交互课件 · 边做边学边落地</small></div>
+    <div class="h-actions">
+      <span class="chip" id="phaseChip">第一期</span>
+      <button class="chip" style="cursor:pointer" title="100 条提示词" onclick="jumpKey('PMLIB')">100 条提示词</button>
+      <button class="chip" style="cursor:pointer" title="三本操作手册" onclick="go(S.findIndex(x=>x.html.indexOf('三本对照抄版手册')>=0))">操作手册</button>
+      <button class="icon-btn" id="btnToc" title="目录">☰</button>
+      <button class="icon-btn" id="btnFull" title="全屏">⛶</button>
+    </div>
+  </header>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="stage" id="stage"></div>
+  <footer>
+    <div class="nav">
+      <button id="prev">‹ 上一页</button>
+      <span class="counter"><b id="cur">1</b> / <span id="total">0</span></span>
+      <button id="next">下一页 ›</button>
+    </div>
+    <span class="hint">键盘 ← → 翻页 · 空格下一页 · F 全屏</span>
+    <span class="foot-brand">海大叔 AI 新媒体工作室</span>
+  </footer>
+</div>
+
+<div class="demo-modal" id="demoModal">
+  <div class="demo-bar">
+    <span><b>一键成片 · 出片台原型</b>　内嵌演示，直接点按钮就能操作（原型不扣钱、不生成视频）</span>
+    <button onclick="closeOnepass()">关闭 ✕</button>
+  </div>
+  <iframe id="demoFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+</div>
+
+<script>
+const ONEPASS_B64="PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9InpoLUNOIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xIj4KPHRpdGxlPua1t+Wkp+WPlOWHuueJh+WPsCDCtyDlt6XkvZzlj7Dljp/lnos8L3RpdGxlPgo8c3R5bGU+CiAgOnJvb3R7LS1iZzojZjVmN2ZhOy0tY2FyZDojZmZmOy0tbGluZTojZTNlOGVmOy0taW5rOiMxZjI5Mzc7LS1zdWI6IzZiNzI4MDstLWJsdWU6IzI1NjNlYjstLWFtYmVyOiNiNDUzMDk7LS1ncmVlbjojMTU4MDNkOy0tcmVkOiNiOTFjMWN9CiAgKntib3gtc2l6aW5nOmJvcmRlci1ib3h9CiAgYm9keXttYXJnaW46MDtiYWNrZ3JvdW5kOnZhcigtLWJnKTtjb2xvcjp2YXIoLS1pbmspO2ZvbnQ6MTVweC8xLjcgLWFwcGxlLXN5c3RlbSwiUGluZ0ZhbmcgU0MiLCJIaXJhZ2lubyBTYW5zIEdCIixzYW5zLXNlcmlmfQogIC53cmFwe21heC13aWR0aDoxMTIwcHg7bWFyZ2luOjAgYXV0bztwYWRkaW5nOjI2cHggMjBweCA2MHB4fQogIGhlYWRlcntkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2dhcDoxNnB4O2ZsZXgtd3JhcDp3cmFwO21hcmdpbi1ib3R0b206MThweH0KICBoMXtmb250LXNpemU6MjJweDttYXJnaW46MDtsZXR0ZXItc3BhY2luZzouNXB4fQogIC50YWd7YmFja2dyb3VuZDojZWVmMmZmO2NvbG9yOiMzNzMwYTM7Ym9yZGVyOjFweCBzb2xpZCAjYzdkMmZlO2JvcmRlci1yYWRpdXM6OTk5cHg7cGFkZGluZzozcHggMTJweDtmb250LXNpemU6MTJweH0KICAubm90aWNle2JhY2tncm91bmQ6I2ZmZmJlYjtib3JkZXI6MXB4IHNvbGlkICNmY2QzNGQ7Ym9yZGVyLWxlZnQ6NHB4IHNvbGlkICNmNTllMGI7Ym9yZGVyLXJhZGl1czo4cHg7cGFkZGluZzoxMnB4IDE2cHg7Zm9udC1zaXplOjEzcHg7Y29sb3I6Izc4MzUwZjttYXJnaW4tYm90dG9tOjIwcHh9CiAgLmdyaWR7ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczoxLjM1ZnIgMWZyO2dhcDoxOHB4O2FsaWduLWl0ZW1zOnN0YXJ0fQogIEBtZWRpYShtYXgtd2lkdGg6ODYwcHgpey5ncmlke2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnJ9fQogIC5jYXJke2JhY2tncm91bmQ6dmFyKC0tY2FyZCk7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjEycHg7cGFkZGluZzoyMHB4O2JveC1zaGFkb3c6MCAxcHggM3B4IHJnYmEoMTYsMjQsNDAsLjA0KX0KICAuY2FyZCBoMntmb250LXNpemU6MTZweDttYXJnaW46MCAwIDE0cHh9CiAgbGFiZWx7ZGlzcGxheTpibG9jaztmb250LXNpemU6MTNweDtjb2xvcjp2YXIoLS1zdWIpO21hcmdpbjoxMnB4IDAgNXB4fQogIHRleHRhcmVhLHNlbGVjdCxpbnB1dHt3aWR0aDoxMDAlO2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7Ym9yZGVyLXJhZGl1czo4cHg7cGFkZGluZzoxMHB4IDEycHg7Zm9udDppbmhlcml0O2JhY2tncm91bmQ6I2ZmZjtjb2xvcjp2YXIoLS1pbmspfQogIHRleHRhcmVhe21pbi1oZWlnaHQ6MTMycHg7cmVzaXplOnZlcnRpY2FsfQogIC5yb3d7ZGlzcGxheTpmbGV4O2dhcDoxMHB4O2FsaWduLWl0ZW1zOmNlbnRlcjtmbGV4LXdyYXA6d3JhcH0KICAucm93Pip7ZmxleDoxfQogIGJ1dHRvbntmb250OmluaGVyaXQ7Ym9yZGVyOjA7Ym9yZGVyLXJhZGl1czo4cHg7cGFkZGluZzoxMXB4IDE4cHg7Y3Vyc29yOnBvaW50ZXJ9CiAgLnByaW1hcnl7YmFja2dyb3VuZDp2YXIoLS1ibHVlKTtjb2xvcjojZmZmO2ZvbnQtd2VpZ2h0OjYwMH0KICAucHJpbWFyeTpob3ZlcntiYWNrZ3JvdW5kOiMxZDRlZDh9CiAgLmdob3N0e2JhY2tncm91bmQ6I2YxZjVmOTtjb2xvcjp2YXIoLS1pbmspO2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSl9CiAgLnByaWNle2Rpc3BsYXk6ZmxleDtqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjthbGlnbi1pdGVtczpiYXNlbGluZTtib3JkZXItdG9wOjFweCBkYXNoZWQgdmFyKC0tbGluZSk7bWFyZ2luLXRvcDoxNnB4O3BhZGRpbmctdG9wOjE0cHh9CiAgLnByaWNlIGJ7Zm9udC1zaXplOjIycHg7Y29sb3I6dmFyKC0tYW1iZXIpfQogIC5iYWx7Zm9udC1zaXplOjMwcHg7Zm9udC13ZWlnaHQ6NzAwO2NvbG9yOnZhcigtLWdyZWVuKTtsZXR0ZXItc3BhY2luZzouNXB4fQogIC50aWVyc3tkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOnJlcGVhdCgzLDFmcik7Z2FwOjhweDttYXJnaW46MTJweCAwfQogIC50aWVycyBidXR0b257YmFja2dyb3VuZDojZjhmYWZjO2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7Y29sb3I6dmFyKC0taW5rKX0KICAudGllcnMgYnV0dG9uOmhvdmVye2JvcmRlci1jb2xvcjp2YXIoLS1ibHVlKX0KICB0YWJsZXt3aWR0aDoxMDAlO2JvcmRlci1jb2xsYXBzZTpjb2xsYXBzZTtmb250LXNpemU6MTNweH0KICB0aCx0ZHt0ZXh0LWFsaWduOmxlZnQ7cGFkZGluZzo4cHggNnB4O2JvcmRlci1ib3R0b206MXB4IHNvbGlkIHZhcigtLWxpbmUpfQogIHRoe2NvbG9yOnZhcigtLXN1Yik7Zm9udC13ZWlnaHQ6NTAwfQogIC5tdXRlZHtjb2xvcjp2YXIoLS1zdWIpO2ZvbnQtc2l6ZToxMnB4fQogIC5va3tjb2xvcjp2YXIoLS1ncmVlbil9Lndhcm57Y29sb3I6dmFyKC0tcmVkKX0KICBkZXRhaWxze21hcmdpbi10b3A6MThweH0KICBzdW1tYXJ5e2N1cnNvcjpwb2ludGVyO2ZvbnQtd2VpZ2h0OjYwMDtwYWRkaW5nOjEwcHggMH0KICAua3Bpe2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KDQsMWZyKTtnYXA6MTBweDttYXJnaW46MTJweCAwfQogIC5rcGkgZGl2e2JhY2tncm91bmQ6I2Y4ZmFmYztib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JvcmRlci1yYWRpdXM6OHB4O3BhZGRpbmc6MTJweDt0ZXh0LWFsaWduOmNlbnRlcn0KICAua3BpIHNwYW57ZGlzcGxheTpibG9jaztmb250LXNpemU6MTJweDtjb2xvcjp2YXIoLS1zdWIpfQogIC5rcGkgYntmb250LXNpemU6MThweH0KICB1bHttYXJnaW46OHB4IDA7cGFkZGluZy1sZWZ0OjIwcHg7Zm9udC1zaXplOjEzcHh9CiAgbGl7bWFyZ2luOjVweCAwfQogIC5mb290e21hcmdpbi10b3A6MjJweDtmb250LXNpemU6MTJweDtjb2xvcjp2YXIoLS1zdWIpO2xpbmUtaGVpZ2h0OjEuOX0KPC9zdHlsZT4KPC9oZWFkPgo8Ym9keT4KPGRpdiBjbGFzcz0id3JhcCI+CiAgPGhlYWRlcj4KICAgIDxoMT7mtbflpKflj5Tlh7rniYflj7AgPHNwYW4gY2xhc3M9Im11dGVkIj7CtyDkuIDplK7lh7rniYflt6XkvZzlj7A8L3NwYW4+PC9oMT4KICAgIDxzcGFuIGNsYXNzPSJ0YWciPuWOn+Wei+a8lOekuiDCtyDmnKrmjqXnnJ/lrp7mlK/ku5ggwrcg5pyq5o6l55Sf5oiQ5o6l5Y+jPC9zcGFuPgogIDwvaGVhZGVyPgoKICA8ZGl2IGNsYXNzPSJub3RpY2UiPgogICAg6L+Z5LiA54mI5Y+q5oqK44CM55So5oi355yL5Yiw5LuA5LmI44CB6ZKx5oCO5LmI6LWw44CN5pGG5Ye65p2l57uZ5Lq655yL77yM5a6D5LiN5Lya5omj6ZKx44CB5LiN5Lya55Sf5oiQ6KeG6aKR44CB5LiN5Lya6L+e5Lu75L2V5aSW6YOo5o6l5Y+j44CCCiAgICDpobXpnaLph4znmoTkvZnpop3jgIHorqLljZXpg73mmK/mnKzmnLrmvJTnpLrmlbDmja7jgILnnJ/mraPnmoTmlLbpkrHlkozlh7rniYfvvIzpnIDopoHlkI7pnaLkuInku7bkuovlhYjnoa7orqTvvIjop4HpobXpnaLlupXpg6jvvInjgIIKICA8L2Rpdj4KCiAgPGRpdiBjbGFzcz0iZ3JpZCI+CiAgICA8c2VjdGlvbiBjbGFzcz0iY2FyZCI+CiAgICAgIDxoMj7ikaAg6LS05paH5qGI77yM5LiA6ZSu5Ye654mHPC9oMj4KICAgICAgPGxhYmVsIGZvcj0ic2NyaXB0Ij7lj6Pmkq3mlofmoYjvvIjkuIDooYzkuIDlj6XvvIznn63lj6Xmm7Tlpb3vvIk8L2xhYmVsPgogICAgICA8dGV4dGFyZWEgaWQ9InNjcmlwdCI+5b6I5aSa5Lq65LiA6L+bQUnotZvpgZPvvIznrKzkuIDku7bkuovlsLHmmK/lvIDkvJrlkZjjgIIK6ZKx6Iqx5Ye65Y675LiA5aSn5oqK77yM54mH5a2Q5rKh5Ye65Yeg5p2h44CCCuW3ruWIq+S4jeWcqOaKgOacr++8jOWcqOiuoei0ueaWueW8j+OAgjwvdGV4dGFyZWE+CiAgICAgIDxkaXYgY2xhc3M9InJvdyI+CiAgICAgICAgPGRpdj4KICAgICAgICAgIDxsYWJlbCBmb3I9InN0eWxlIj7nlLvpnaLosIPmgKc8L2xhYmVsPgogICAgICAgICAgPHNlbGVjdCBpZD0ic3R5bGUiPgogICAgICAgICAgICA8b3B0aW9uIHZhbHVlPSJTMSI+5piO5Lqu56eR5oqA55m9IMK3IOiusuW3peWFt+aWueazlTwvb3B0aW9uPgogICAgICAgICAgICA8b3B0aW9uIHZhbHVlPSJTMiI+5pqW6LCD55Sf5rS757qq5a6eIMK3IOiusuS6uuiusuaXpeWtkDwvb3B0aW9uPgogICAgICAgICAgICA8b3B0aW9uIHZhbHVlPSJTMyI+5bmy5YeA5L+h5oGv5Zu+IMK3IOiusuaVsOWtl+WvueavlDwvb3B0aW9uPgogICAgICAgICAgICA8b3B0aW9uIHZhbHVlPSJTNSI+55m95aSp5a6e5ouNIMK3IOiusuWfjuW4gjwvb3B0aW9uPgogICAgICAgICAgPC9zZWxlY3Q+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdj4KICAgICAgICAgIDxsYWJlbCBmb3I9InZvaWNlIj7phY3pn7M8L2xhYmVsPgogICAgICAgICAgPHNlbGVjdCBpZD0idm9pY2UiPgogICAgICAgICAgICA8b3B0aW9uPua1t+Wkp+WPlOacrOS6uumfs+iJsu+8iOmcgOacrOS6uuaOiOadg++8iTwvb3B0aW9uPgogICAgICAgICAgICA8b3B0aW9uPuezu+e7n+mfs+iJsjwvb3B0aW9uPgogICAgICAgICAgPC9zZWxlY3Q+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJyb3ciIHN0eWxlPSJtYXJnaW4tdG9wOjE2cHgiPgogICAgICAgIDxidXR0b24gY2xhc3M9InByaW1hcnkiIG9uY2xpY2s9InJ1bkRlbW8oKSI+5LiA6ZSu5Ye654mHPC9idXR0b24+CiAgICAgICAgPGJ1dHRvbiBjbGFzcz0iZ2hvc3QiIG9uY2xpY2s9ImRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdsb2cnKS5pbm5lckhUTUw9JyciPua4heepuuiusOW9lTwvYnV0dG9uPgogICAgICA8L2Rpdj4KICAgICAgPGRpdiBpZD0ibG9nIiBzdHlsZT0ibWFyZ2luLXRvcDoxNHB4Ij48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0icHJpY2UiPgogICAgICAgIDxzcGFuIGNsYXNzPSJtdXRlZCI+5pys5p2h5ZSu5Lu377yI6ICB5p2/5a6a77yJPC9zcGFuPgogICAgICAgIDxiPsKlIDxzcGFuIGlkPSJwcmljZSI+Mi41MDwvc3Bhbj48L2I+CiAgICAgIDwvZGl2PgogICAgICA8cCBjbGFzcz0ibXV0ZWQiPueUqOaIt+WcqOi/meS4gOWxj+WPqueci+WIsOOAjOaWh+ahiCDihpIg5oiQ54mH44CN77yM55yL5LiN5Yiw5LiK5ri45qih5Z6L44CB5a+G6ZKl44CB5Y2V5Lu344CB5o6l5Y+j5Zyw5Z2A44CC6L+Z5Lqb5YWo6YOo55WZ5Zyo5pyN5Yqh56uv44CCPC9wPgogICAgPC9zZWN0aW9uPgoKICAgIDxzZWN0aW9uIGNsYXNzPSJjYXJkIj4KICAgICAgPGgyPuKRoSDmiJHnmoTkvZnpop3kuI7lhYXlgLw8L2gyPgogICAgICA8ZGl2IGNsYXNzPSJiYWwiIGlkPSJiYWxhbmNlIj7CpSAzMC4wMDwvZGl2PgogICAgICA8cCBjbGFzcz0ibXV0ZWQiPuS9memineaMieadoeaJo++8jOS4gOadoSDCpTIuNTA8L3A+CiAgICAgIDxkaXYgY2xhc3M9InRpZXJzIj4KICAgICAgICA8YnV0dG9uIG9uY2xpY2s9InJlY2hhcmdlKDEwKSI+5YWFIMKlMTA8L2J1dHRvbj4KICAgICAgICA8YnV0dG9uIG9uY2xpY2s9InJlY2hhcmdlKDMwKSI+5YWFIMKlMzA8L2J1dHRvbj4KICAgICAgICA8YnV0dG9uIG9uY2xpY2s9InJlY2hhcmdlKDEwMCkiPuWFhSDCpTEwMDwvYnV0dG9uPgogICAgICA8L2Rpdj4KICAgICAgPHAgY2xhc3M9Im11dGVkIiBpZD0icGF5SGludCI+5YWF5YC85oyJ6ZKu5piv5ryU56S677yM54K55Ye75Y+q5pS55pys5py65pWw5a2X77yM5LiN5Lya55yf55qE5pS26ZKx44CCPC9wPgogICAgICA8aDIgc3R5bGU9Im1hcmdpbi10b3A6MjJweCI+6K6i5Y2V5rWB5rC0PC9oMj4KICAgICAgPHRhYmxlPgogICAgICAgIDx0aGVhZD48dHI+PHRoPuaXtumXtDwvdGg+PHRoPumhueebrjwvdGg+PHRoPumHkeminTwvdGg+PC90cj48L3RoZWFkPgogICAgICAgIDx0Ym9keSBpZD0ib3JkZXJzIj48L3Rib2R5PgogICAgICA8L3RhYmxlPgogICAgPC9zZWN0aW9uPgogIDwvZGl2PgoKICA8ZGV0YWlscyBjbGFzcz0iY2FyZCIgb3Blbj4KICAgIDxzdW1tYXJ5PuKRoiDogIHmnb/lkI7lj7DvvIjliKvkurrnnIvkuI3liLDov5nkuIDlsY/vvIk8L3N1bW1hcnk+CiAgICA8ZGl2IGNsYXNzPSJrcGkiPgogICAgICA8ZGl2PjxzcGFuPueUqOaIt+WFheWAvOWQiOiuoTwvc3Bhbj48YiBpZD0ia0luIj7CpTAuMDA8L2I+PC9kaXY+CiAgICAgIDxkaXY+PHNwYW4+5Ye654mH5p2h5pWwPC9zcGFuPjxiIGlkPSJrTiI+MDwvYj48L2Rpdj4KICAgICAgPGRpdj48c3Bhbj7lt7Lku5jkuIrmuLjmiJDmnKw8L3NwYW4+PGIgaWQ9ImtDb3N0Ij7CpTAuMDA8L2I+PC9kaXY+CiAgICAgIDxkaXY+PHNwYW4+6LSm6Z2i5q+b5YipPC9zcGFuPjxiIGlkPSJrR2FpbiI+wqUwLjAwPC9iPjwvZGl2PgogICAgPC9kaXY+CiAgICA8dWw+CiAgICAgIDxsaT7lrp7mtYvmiJDmnKzvvJrlm5vmnaHmiJDniYflhbEgwqU0LjMxNTPvvIzlubPlnYcgPGI+wqUxLjA4L+adoTwvYj7vvJvmqKHlnosgNzIwcCDmjInnp5IgwqUwLjAxODUxOeOAgjwvbGk+CiAgICAgIDxsaT7llK7ku7cgwqUyLjUwIOaXtuavm+WIqSDCpTEuNDIv5p2h77yb5ZSu5Lu3IMKlMy4wMCDml7bmr5vliKkgwqUxLjkyL+adoeOAgjxzcGFuIGNsYXNzPSJtdXRlZCI+77yI57qv5YeP5rOV77yM5pyq5omj6YCa6YGT6LS544CB6YCA5qy+44CB56iO44CB5pyN5Yqh5Zmo77yJPC9zcGFuPjwvbGk+CiAgICAgIDxsaT7nlKjmiLflhYXkuobmsqHoirHlroznmoTpkrHmmK88Yj7mrKDnlKjmiLfnmoTmnI3liqE8L2I+77yM5LiN5piv5bey57uP6LWa5Yiw55qE6ZKx44CCPC9saT4KICAgICAgPGxpPuS4iua4uOi0puWPt+imgeWFiOWeq+mSseWFheWAvO+8jOeUqOaIt+aJjeWHuuW+l+S6hueJh++8m+S9memineS4jei2s+S8muWFqOe6v+WBnOaRhu+8jOaJgOS7peimgeeVmeWuieWFqOWeq+OAgjwvbGk+CiAgICA8L3VsPgogICAgPHAgY2xhc3M9Im11dGVkIiBpZD0idXBzdHJlYW0iPuS4iua4uOWHuuWPo++8muacjeWKoeerr+S7o+aMgeWvhumSpSDihpIg57uf5LiA5o+Q5LqkIOKGkiDnu5/kuIDorrDmiJDmnKzjgILliY3nq6/kuI3lh7rnjrDku7vkvZXkuIrmuLjlrZfmoLfjgII8L3A+CiAgPC9kZXRhaWxzPgoKICA8ZGl2IGNsYXNzPSJjYXJkIiBzdHlsZT0ibWFyZ2luLXRvcDoxOHB4Ij4KICAgIDxoMj7ikaMg55yf6KaB5LiK57q/77yM5YWI56Gu6K6k6L+Z5LiJ5Lu25LqLPC9oMj4KICAgIDx1bD4KICAgICAgPGxpPjxiPuW5s+WPsOadoeasvjwvYj7vvJrnnJ/nnJ/vvI9aWkFJIOeahOacjeWKoeadoeasvuaYr+WQpuWFgeiuuOaKiiBBUEkg6IO95Yqb5omT5YyF6L2s5ZSu57uZ56ys5LiJ5pa544CC5oiR5Zyo5YW25YWs5byA5o6l5Y+j5paH5qGj6YeM5rKh5pyJ5p+l5Yiw5piO56Gu5p2h5qy+77yM6L+Z5LiA6aG5PGI+5oiR5LiN55+l6YGTPC9iPu+8jOmcgOimgeWQkeW5s+WPsOaWueehruiupOOAgjwvbGk+CiAgICAgIDxsaT48Yj7mlLbpkrHotYTotKg8L2I+77ya5Zyo57q/5YWF5YC86ZyA6KaB5pSv5LuY6YCa6YGT5ZKM57uP6JCl5Li75L2T77yM6LS5546H44CB57uT566X5ZGo5pyf44CB6YCA5qy+6KeE5YiZ6YO95b6X5oyJ562+57qm57uT5p6c566X77yM5oiR546w5Zyo5LiN55+l6YGT5YW35L2T5pWw5a2X44CCPC9saT4KICAgICAgPGxpPjxiPuWjsOmfs+aOiOadgzwvYj7vvJrpu5jorqTpn7PoibLmmK/mtbflpKflj5TmnKzkurrnmoTlo7DnurnjgILliKvkurrnlKjlroPlh7rniYfvvIzpnIDopoHmnKzkurrkuabpnaLmjojmnYPvvJvmjaLmiJDliKvkurroh6rlt7HnmoTlo7Dpn7PvvIzlr7nmlrnopoHlhYjlvZUgNjAg56eS5qC35pys5YGa5aSN5Yi744CCPC9saT4KICAgIDwvdWw+CiAgICA8cCBjbGFzcz0ibXV0ZWQiPuaIkeeahOW7uuiuru+8muWFiOi3s+i/h+WcqOe6v+aUr+S7mO+8jOeUqOOAjOWFkeaNouegge+8j+a/gOa0u+eggeOAjeWwj+iMg+WbtOivleWNlu+8jOmqjOivgeacieayoeacieS6uuaEv+aEj+S4uiDCpTIuNSDkuIDmnaHku5jpkrHvvIzlho3mjqXmlK/ku5jpgJrpgZPjgII8L3A+CiAgPC9kaXY+CgogIDxkaXYgY2xhc3M9ImZvb3QiPgogICAg5Y+v6aqM6K+B77ya5oiQ5pysIMKlMS4wOC/mnaHjgIHljZXku7cgwqUwLjAxODUxOS/np5LjgIHlm5vmnaHlhbEgwqU0LjMxNTPvvIzlnYfmnaXoh6rmnKzmnLrlubPlj7DotKbljZXkuI7pkrHljIXlrp7mtYvjgII8YnI+CiAgICDmvJTnpLrlgYforr7vvJrllK7ku7cgwqUyLjUwIC8gwqUzLjAwIOaYr+iAgeadv+WPo+i/sOWumuS7t++8m+S9memineOAgeiuouWNleOAgeavm+WIqeS4uumhtemdouWGheaooeaLn+iuoeeul++8jOS4jeS7o+ihqOecn+WunuS6pOaYk+OAgjxicj4KICAgIOacqumqjOivge+8muW5s+WPsOi9rOWUruiuuOWPr+OAgeaUr+S7mOi0ueeOh+OAgeecn+WunumcgOaxguWtmOWcqOS4juWQpu+8jOmhtemdouS4jeS9nOS7u+S9leaJv+ivuuOAggogIDwvZGl2Pgo8L2Rpdj4KCjxzY3JpcHQ+CiAgdmFyIGJhbCA9IDMwLCBpbmNvbWUgPSAwLCBjb3VudCA9IDAsIGNvc3QgPSAwOwogIHZhciBQUklDRSA9IDIuNTAsIENPU1QgPSAxLjA4OwogIHZhciBvcmRlcnMgPSBbXTsKICBmdW5jdGlvbiBmbXQobil7IHJldHVybiAnwqUnICsgbi50b0ZpeGVkKDIpOyB9CiAgZnVuY3Rpb24gdGltZSgpeyByZXR1cm4gbmV3IERhdGUoKS50b0xvY2FsZVRpbWVTdHJpbmcoJ3poLUNOJyx7aG91cjonMi1kaWdpdCcsbWludXRlOicyLWRpZ2l0JyxzZWNvbmQ6JzItZGlnaXQnfSk7IH0KICBmdW5jdGlvbiByZW5kZXIoKXsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdiYWxhbmNlJykudGV4dENvbnRlbnQgPSBmbXQoYmFsKTsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdrSW4nKS50ZXh0Q29udGVudCA9IGZtdChpbmNvbWUpOwogICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2tOJykudGV4dENvbnRlbnQgPSBjb3VudDsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdrQ29zdCcpLnRleHRDb250ZW50ID0gZm10KGNvc3QpOwogICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2tHYWluJykudGV4dENvbnRlbnQgPSBmbXQoaW5jb21lIC0gY29zdCk7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnb3JkZXJzJykuaW5uZXJIVE1MID0gb3JkZXJzLmxlbmd0aAogICAgICA/IG9yZGVycy5zbGljZSgpLnJldmVyc2UoKS5tYXAoZnVuY3Rpb24obyl7IHJldHVybiAnPHRyPjx0ZD4nK28udCsnPC90ZD48dGQ+JytvLm5hbWUrJzwvdGQ+PHRkIGNsYXNzPSInKyhvLnY+MD8nb2snOid3YXJuJykrJyI+Jysoby52PjA/JysnOicnKStmbXQoby52KSsnPC90ZD48L3RyPic7IH0pLmpvaW4oJycpCiAgICAgIDogJzx0cj48dGQgY29sc3Bhbj0iMyIgY2xhc3M9Im11dGVkIj7ov5jmsqHmnInorqLljZU8L3RkPjwvdHI+JzsKICB9CiAgZnVuY3Rpb24gcmVjaGFyZ2Uodil7CiAgICBiYWwgKz0gdjsgaW5jb21lICs9IHY7CiAgICBvcmRlcnMucHVzaCh7dDp0aW1lKCksIG5hbWU6J+i0puaIt+WFheWAvCcsIHY6dn0pOwogICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3BheUhpbnQnKS50ZXh0Q29udGVudCA9ICfmvJTnpLrmqKHlvI/vvJrlt7LmioogJytmbXQodikrJyDliqDliLDmnKzmnLrkvZnpop3vvIzmsqHmnInlj5HnlJ/nnJ/lrp7mlLbmrL7jgIInOwogICAgcmVuZGVyKCk7CiAgfQogIGZ1bmN0aW9uIHJ1bkRlbW8oKXsKICAgIGlmKGJhbCA8IFBSSUNFKXsgYWxlcnQoJ+S9memineS4jei2s++8jOivt+WFiOWFheWAvO+8iOa8lOekuu+8iScpOyByZXR1cm47IH0KICAgIHZhciBzdGVwcyA9IFsn5paH5qGI5YiG5q615a6M5oiQJywn6YWN6Z+z55Sf5oiQ5LitJywn6YCQ5q615Ye655S76Z2iJywn5a2X5bmV54On5Yi25a6M5oiQJywn5oiQ54mH5Y+v5LiL6L29J107CiAgICB2YXIgYm94ID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2xvZycpOwogICAgYm94LmlubmVySFRNTCA9ICc8ZGl2IGNsYXNzPSJtdXRlZCIgaWQ9InN0ZXAiPuW8gOWni+WkhOeQhuKApjwvZGl2Pic7CiAgICB2YXIgaSA9IDA7CiAgICB2YXIgdGltZXIgPSBzZXRJbnRlcnZhbChmdW5jdGlvbigpewogICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc3RlcCcpLnRleHRDb250ZW50ID0gKGkrMSkgKyAnLycgKyBzdGVwcy5sZW5ndGggKyAnIMK3ICcgKyBzdGVwc1tpXTsKICAgICAgaSsrOwogICAgICBpZihpID49IHN0ZXBzLmxlbmd0aCl7CiAgICAgICAgY2xlYXJJbnRlcnZhbCh0aW1lcik7CiAgICAgICAgYmFsIC09IFBSSUNFOyBjb3VudCsrOyBjb3N0ICs9IENPU1Q7CiAgICAgICAgb3JkZXJzLnB1c2goe3Q6dGltZSgpLCBuYW1lOiflh7rniYfkuIDmnaHvvIjnuqY1MOenku+8iScsIHY6LVBSSUNFfSk7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3N0ZXAnKS5pbm5lckhUTUwgPSAnPHNwYW4gY2xhc3M9Im9rIj7inJMg5oiQ54mH5bey55Sf5oiQ77yI5ryU56S677yJ44CC5omjICcrZm10KFBSSUNFKSsn77yM5pys5qyh5LiK5ri45oiQ5pys57qmICcrZm10KENPU1QpKyfjgII8L3NwYW4+JzsKICAgICAgICByZW5kZXIoKTsKICAgICAgfQogICAgfSwgNTUwKTsKICB9CiAgcmVuZGVyKCk7Cjwvc2NyaXB0Pgo8L2JvZHk+CjwvaHRtbD4K";
+function openOnepass(){
+  var m=document.getElementById('demoModal'),f=document.getElementById('demoFrame');
+  if(!f.getAttribute('data-loaded')){
+    var bin=atob(ONEPASS_B64),len=bin.length,bytes=new Uint8Array(len);
+    for(var i=0;i<len;i++)bytes[i]=bin.charCodeAt(i);
+    f.srcdoc=new TextDecoder('utf-8').decode(bytes);
+    f.setAttribute('data-loaded','1');
+  }
+  m.classList.add('show');
+}
+
+function openApp(u){ window.open(u,'_blank','noopener'); }
+function pdfHref(i){
+  const m=MANUALS[i]; if(!m) return '';
+  return m.file + (location.search||'');
+}
+function openPdf(i){
+  const u=pdfHref(i); if(!u) return;
+  window.open(u,'_blank');
+}
+function jumpKey(k){
+  const m='data-k="'+k+'"';
+  const i=S.findIndex(x=>x.html.indexOf(m)>=0);
+  if(i>=0){ go(i); }
+}
+function closeOnepass(){document.getElementById('demoModal').classList.remove('show')}
+const TOOL={
+  wb:{name:'WorkBuddy',url:'https://www.workbuddy.cn',c:'#5EEAD4',from:'腾讯 · 全场景 AI 工作台',
+    desc:'一句话下任务，自己拆步骤、调工具，直接交付文档/表格/PPT',
+    pts:['一句话交代任务，自己拆步骤、调工具','直接交给你文档、表格、PPT','100+ 领域专家、多模型、打通腾讯办公生态']},
+  marvis:{name:'马维斯 Marvis',url:'https://marvis.qq.com',c:'#7DD3FC',from:'腾讯 · 操作系统级 AI 管家',
+    desc:'操作系统级 AI 管家，管电脑、找文件、手机远程接管',
+    pts:['把电脑变成能对话的对象','查配置、清垃圾、按内容找文件、手机远程接管','预置 6 个 Agent、本地模式文件 0 上传']},
+  doubao:{name:'豆包',url:'https://www.doubao.com/chat/',c:'#A78BFA',from:'字节跳动 · 全民级 AI 助手',
+    desc:'写方案、做 PPT、分析表格、画图视频，上手零门槛',
+    pts:['写方案、做 PPT、分析表格、生成图片视频','深度调研、操作电脑、手机远程派活','中文体验顺、多端同步、上手零门槛']},
+  harness:{name:'DeepSeek Harness',url:'https://www.deepseek.com/',c:'#FBBF24',from:'深度求索 · 开源智能体框架',
+    desc:'万物皆插件，给大模型装上手脚，模型无关、一切皆插件',
+    pts:['万物皆插件——给大模型装上手脚','能办公、写代码、查资料，还能自己扩展','MIT 开源、3 万+ 插件、能换 40 家模型']},
+  codex:{name:'Codex',url:'https://chatgpt.com/codex',c:'#34D399',from:'OpenAI · AI 编程智能体',
+    desc:'从需求到代码到测试一条龙，多智能体并行做真项目',
+    pts:['从需求到代码到测试一条龙','多个智能体并行干活，适合真做项目','IDE／命令行／网页都能用']}
+};
+const WORKS=[
+  {name:'海大叔 · AI 新媒体 IP 智慧生态',url:'https://haidashu.com.cn',
+   c:'#FBBF24',icon:'海',tag:'主站',status:'live',statusText:'可打开',wide:true,
+   desc:'主站入口，也是这整套课最好的活案例：一个人就是一支队伍——商业智脑问答、AI 学习、工具工厂、案例库、素材库、产品体系六件套。12 个 Skill 已上架、2 个收入过万、3 个进腾讯下载榜前六、14,405 套模板入库。所有作品都从这里串起来。'},
+  {name:'讲课台 / 讲课吧',url:'https://lecture-workbench-38175.app.workbuddy.host/?sharecode=755RTXBBTF',
+   c:'#5EEAD4',icon:'课',tag:'LIVE',status:'live',statusText:'可打开',
+   desc:'讲课工作台 + 发给客户的单文件讲课吧。AI 总结要点、现场案例、投屏、语音转写全齐。'},
+  {name:'金策 · 贵金属研判终端',url:'https://haidashu.com.cn/cases/jince/',
+   c:'#FBBF24',icon:'金',tag:'CASE',status:'live',statusText:'可打开',
+   desc:'接了 L3 智脑的贵金属研判终端。研判、订阅、激活码续费一整套，AI + 垂直行业落地的样板。'},
+  {name:'一键成片',url:'',local:'/Users/a1234/Documents/海大叔工作区/WorkBuddy-海大叔的视频剪辑专区/可转发-出片工具/出片台原型-海大叔.html',
+   c:'#A78BFA',icon:'片',tag:'DEMO',status:'local',statusText:'本地演示',
+   desc:'文案→配音→素材→字幕→合成，一句话出片。点开直接在课件里操作，看完整链路。'},
+  {name:'中文法律智库',url:'https://haidashu.com.cn/cases/legal',
+   c:'#7DD3FC',icon:'法',tag:'CASE',status:'live',statusText:'可打开',
+   desc:'全离线法律 AI 应用，1,477 部法规、5.5 万条法条 + 3.9 万案例。手机端可直接装。'}
+];
+
+
+/* ========== 100 条办公提示词总库 ========== */
+const P_LIB=[
+['个人工作台','生成今日行动清单','按今天的日程和未办任务，列出今日行动清单，按「紧急×重要」排序，每项标预计用时，只留今天必须做的，其余顺延。'],
+['个人工作台','规划本周重点','根据我这周的三件目标，排出周一到周五的重点，每天只放两件必须完成的，给出每件的完成标准。'],
+['个人工作台','拆解复杂任务','我要做【这件事】，请拆成 5 到 7 步，每步写清：做什么、产出什么、大概多久、卡住时先查什么。'],
+['个人工作台','下班前复盘','根据我今天的对话和产出，写一份下班前复盘：今天做成了什么、哪件没做成、明天第一件事做什么。'],
+['个人工作台','优先级排序','我手上有这几件事：【一条条列出来】。请用「影响×紧急」两维排序，告诉我先做哪一件，并说明理由。'],
+['个人工作台','时间块规划','把我的待办排进今天 9 点到 18 点的时间块，留出 1 小时缓冲，每块只放一件需要专注的事。'],
+['个人工作台','拖延诊断','我这件事一直拖着没做：【说清是哪件】。请分析我可能卡在哪，给出三个十分钟就能开头的小动作。'],
+['个人工作台','月度目标拆解','我的月目标是【写清目标】。请拆成四周的子目标，每周末该交出什么，用什么数字判断做到了。'],
+['个人工作台','周报初稿','根据我这周的记录，写一份周报初稿：本周完成、数据变化、遇到的问题、下周计划，控制在 400 字内。'],
+['个人工作台','个人知识卡片','把这段内容整理成一张知识卡：一句话结论、三个要点、一个我能马上用的动作。【贴内容】'],
+['会议与协作','生成决策型议程','为【会议主题】写一份议程，每项写清：要决策什么、谁拍板、需要什么材料、给多少分钟。'],
+['会议与协作','记录转结构化纪要','把这段会议记录整理成纪要：结论、待办（谁、做什么、什么时候）、争议点、下次议题。【贴记录】'],
+['会议与协作','提取会议行动项','从这份纪要里只提取行动项，按负责人分组，每项标截止时间，没写时间的标「待确认」。'],
+['会议与协作','会议结论摘要','把这场会的内容压缩成五句话，第一句必须是最终结论，后面四句是关键依据。'],
+['会议与协作','会前材料清单','为【会议主题】列出参会人需要提前看的材料清单，每份说明为什么看、看哪几页。'],
+['会议与协作','跨部门对齐话术','我要跟【哪个部门】对齐【这件事】，请写一段三分钟能说完的话：共同目标、我要什么、我能给什么。'],
+['会议与协作','复盘会议提纲','为【项目名】写复盘提纲：目标与结果对比、做对了什么、做错了什么、下次改哪一条。'],
+['会议与协作','一对一提纲','我要和【谁】做一次一对一沟通，请给出提纲：先问什么、中间聊什么、最后确认什么。'],
+['会议与协作','会后跟进邮件','根据这份纪要，写一封会后跟进邮件：结论、各自待办、下一次时间，语气客气不啰嗦。'],
+['会议与协作','压缩会议时长','这个会原来要 60 分钟，请帮我压到 30 分钟：砍掉哪些环节、哪些改成会前书面、哪些必须现场。'],
+['文档与知识库','压缩长文档','把这份长文档压成一页纸：核心结论、三条依据、两个风险、一个建议动作。不要删掉数字。'],
+['文档与知识库','对比两个版本','对比这两版文档，列出改了哪些地方、改动的影响是什么、哪些改动需要我确认。【贴两版】'],
+['文档与知识库','流程转 SOP','把这段流程描述整理成 SOP：步骤号、谁做、输入、输出、做完的判断标准。【贴流程】'],
+['文档与知识库','统一术语','检查这份文档里的术语是否统一，列出前后不一致的词，给出统一建议，不要自行改动正文。'],
+['文档与知识库','生成目录','给这份文档生成三级目录，标出每节的核心观点，方便我快速定位。'],
+['文档与知识库','要点卡片','把这份材料做成 5 张要点卡，每张一句话标题、三行说明，适合直接贴到群里。'],
+['文档与知识库','知识库分类','把这些文件按主题分类，给出文件夹结构和每类的一句话说明，不确定的标「待确认」。'],
+['文档与知识库','引用核对','检查这份稿子里的事实和数字，标出没有来源的、可能过时的，列出需要我核实的地方。'],
+['文档与知识库','摘要分层','给这份文档做三层摘要：一句话版、一百字版、五百字版，三版结论必须一致。'],
+['文档与知识库','问答式检索','基于这份文档回答我三个问题，答案后面标出在原文哪一段，找不到就说找不到。【贴文档】'],
+['邮件与沟通','撰写正式客户邮件','给【客户】写一封邮件，说明【事情】，语气专业客气，结尾给出下一步和时间节点。'],
+['邮件与沟通','礼貌拒绝请求','我要拒绝【这件事】，请写一段不伤关系的回复：先认可对方、说明原因、给一个替代方案。'],
+['邮件与沟通','催进度','催【谁】交【东西】，已过期【几天】。写一段不撕破脸的催办话术，给出明确截止时间。'],
+['邮件与沟通','道歉信','因为【原因】给客户造成【影响】，写一封道歉信：承认问题、说清原因、给补偿方案、给改进措施。'],
+['邮件与沟通','报价说明','为【产品或服务】写一份报价说明：包含什么、不包含什么、有效期、付款方式，避免后续扯皮。'],
+['邮件与沟通','会议邀约','写一封会议邀约：目的、时间、地点或链接、需要对方准备什么、预计多久。'],
+['邮件与沟通','投诉回应','客户投诉【问题】，写一段回应：先安抚、再确认事实、给处理时限，不要先解释原因。'],
+['邮件与沟通','跟进提醒','给【谁】发一条不打扰的跟进提醒，两句话说完，带上这次要对方做的具体动作。'],
+['邮件与沟通','微信短消息','把这段正式内容改成微信能直接发的短消息，控制在 100 字内，保留关键时间和数字。'],
+['邮件与沟通','合作邀约','给【谁】写一封合作邀约：我是谁、能给对方什么、希望对方做什么、下一步怎么聊，控制在 200 字内。'],
+['项目推进','生成项目启动卡','为【项目名】写启动卡：目标、范围、不做什么、关键人、里程碑、第一周要完成什么。'],
+['项目推进','制作里程碑计划','把这个项目拆成里程碑，每个标交付物、负责人、时间、验收标准，按时间排成表。'],
+['项目推进','项目周报模板','给【项目名】设计一个周报模板：进度、风险、下周计划、需要谁支持，每项不超过三行。'],
+['项目推进','风险清单','为这个项目列出可能的风险，按「可能性×影响」排序，每条给一个应对动作。'],
+['项目推进','资源盘点','盘点这个项目需要的人、钱、工具、外部支持，标出目前缺什么、什么时候必须到位。'],
+['项目推进','验收标准','为【交付物】写验收标准：必须有什么、可以有什么、绝对不能有什么，用能检查的句子写。'],
+['项目推进','变更记录','把这次变更整理成记录：改了什么、为什么改、影响哪些人、谁批准的、什么时候生效。'],
+['项目推进','干系人地图','列出这个项目的干系人，标出各自关心什么、影响力大小、我该多久沟通一次。'],
+['项目推进','进度预警','根据这份进度表，判断哪些任务可能延期，给出预警清单和补救建议，不要改原表。'],
+['项目推进','复盘提纲','为这次项目写复盘提纲：目标 vs 结果、时间线、三个做对的、三个做错的、下次改哪一条。'],
+['数据与表格','数据质量校验','检查这张表的数据质量：空值、重复、异常值、格式不一致，列出问题位置和修复建议，不要改原件。'],
+['数据与表格','定位数据异常波动','这个指标本月突然下降，请按渠道、地区、品类逐层拆解，找出最可能的原因，列出三种可能并给出验证方法。'],
+['数据与表格','推荐适配图表','我想表达【想说明什么】，请推荐最合适的图表类型，说明为什么，并给出一句话图表标题。'],
+['数据与表格','管理层数据摘要','把这份数据整理成给管理层看的一页纸：三个关键数字、一个趋势、一个风险、一个建议。'],
+['数据与表格','同比环比说明','为这张表补上同比和环比，注明计算口径，增长为负的地方标出来，不要改动原始数据。'],
+['数据与表格','字段清洗','把这张表的字段统一整理：日期统一格式、金额统一单位、名称去空格，输出新表，保留原表。'],
+['数据与表格','多表合并','把当前文件夹里的所有 Excel 合并成一张表，按【某字段】关联，标明每个字段来自哪张表。'],
+['数据与表格','透视思路','告诉我这张表该怎么做透视：行放什么、列放什么、值算什么，才能回答【这个问题】。'],
+['数据与表格','指标口径对齐','这几个指标在不同表里口径不一致，请列出差异、给出统一建议，并说明统一后会影响哪些结论。'],
+['数据与表格','预测区间','根据这几个月的数据，给出下个月的预测区间，说明用的方法和假设，并标明不确定性。'],
+['内容与市场','提炼目标用户画像','根据这些用户反馈，提炼目标用户画像：身份、最疼的问题、在意什么、愿意为什么付钱。'],
+['内容与市场','批量生成选题库','围绕【主题】生成 20 个选题，分「痛点型、方法型、案例型、反常识型」四类，每个选题给一句话角度。'],
+['内容与市场','多版本标题改写','把这条标题改成 10 个版本，分别偏「好奇、利益、恐惧、身份、数字」，不要夸张到失真。'],
+['内容与市场','跨平台内容适配','把这篇内容改成五个平台版本：公众号、视频号口播、小红书、朋友圈、抖音文案，保持同一观点。'],
+['内容与市场','口播稿','把这个观点写成 60 秒口播稿：前三秒抓人、中间讲一件事、结尾给一句行动。'],
+['内容与市场','产品卖点提炼','根据这些产品信息，提炼三个卖点，每个卖点配一句用户能听懂的话和一个证据。'],
+['内容与市场','竞品对比','对比我们和这两个竞品：定位、价格、核心功能、适合谁，做一个能直接给客户看的对比表。'],
+['内容与市场','活动文案','为【活动】写文案：一句话主题、三行说明、报名方式、截止时间，语气不喊口号。'],
+['内容与市场','评论区回复','针对这类评论，给三种回复模板：认同型、质疑型、询价型，语气像真人不像客服。'],
+['内容与市场','内容复盘','根据这篇内容的阅读和互动数据，复盘：哪段留住了人、哪段掉了人、下次改哪一处。'],
+['招聘与团队','撰写岗位 JD','为【岗位】写 JD：要做什么、必须具备什么、加分项、怎么考核，不要写套话。'],
+['招聘与团队','结构化面试题库','为【岗位】设计 8 道结构化面试题，每题给评分要点和合格线，重点考实际做过什么。'],
+['招聘与团队','新人三天计划','为新同事设计入职三天计划：第一天认识什么、第二天做什么、第三天交付什么。'],
+['招聘与团队','绩效面谈提纲','为【谁】准备绩效面谈提纲：先肯定什么、要指出什么、一起定什么目标、需要什么支持。'],
+['招聘与团队','培训大纲','为【技能】设计一次 90 分钟培训大纲：三个模块、每模块一个练习、一个能带走的东西。'],
+['招聘与团队','离职交接清单','为这个岗位列出离职交接清单：文件在哪、账号有哪些、谁接手、什么时候完成。'],
+['招聘与团队','团队周会模板','设计一个 30 分钟周会模板：每人三句话汇报、只讨论卡点、最后定下周一件事。'],
+['招聘与团队','岗位能力模型','为【岗位】搭能力模型：三项硬能力、三项软能力，每项写清什么水平算合格。'],
+['招聘与团队','试用期评估','为试用期员工写评估框架：看哪几件事、用什么标准判断、给什么结论。'],
+['招聘与团队','激励方案','在不加太多预算的前提下，设计三种激励方式，说明各自适合什么人、怎么落地。'],
+['财务与采购','报销单据审核','逐条审核这份报销单：发票信息是否齐全、金额与事由是否对得上、有没有超标准，列出需要补材料的地方。'],
+['财务与采购','供应商报价对比','把这三家供应商的报价做成对比表：单价、含税与否、交期、付款方式、售后，标出最划算的和风险最大的。'],
+['财务与采购','三单匹配核对','核对采购单、入库单、发票三单是否一致，列出不一致的行，标出差异金额，不要改原始单据。'],
+['财务与采购','采购合同核对清单','对着这份合同列出核对清单：金额、税率、交期、验收标准、违约责任、付款节点，缺哪项标出来。'],
+['财务与采购','预算与实际对比','把本月预算和实际支出做对比，列出超支项目，按超支比例排序，给出三条压缩建议。'],
+['财务与采购','发票信息核对','核对这批发票的开票信息：抬头、税号、金额、税率，列出有问题的发票和需要重开的原因。'],
+['财务与采购','成本拆解','把这个产品的成本拆成材料、人工、物流、平台费四块，算出各自占比，指出哪块最有压缩空间。'],
+['财务与采购','付款计划','按这些合同的付款节点，排出未来三个月的付款计划，标出资金最紧张的那一周。'],
+['财务与采购','费用异常识别','扫描这份费用明细，找出环比异常、重复报销、金额取整异常的项目，逐条给出疑点说明。'],
+['财务与采购','采购需求说明','把这次采购需求写成一份说明：买什么、为什么买、规格要求、预算上限、什么时候要。'],
+['研发与运维','撰写技术方案文档','为【功能】写技术方案：背景、目标、方案对比、选型理由、风险、上线计划，控制在两页内。'],
+['研发与运维','故障复盘报告','按这份故障记录写复盘：时间线、影响范围、直接原因、根本原因、改进项和负责人，不要追责式表述。'],
+['研发与运维','上线检查清单','为这次上线列检查清单：代码、配置、数据、回滚方案、通知谁、上线后看哪几个指标。'],
+['研发与运维','版本发布公告','写一份版本发布公告：这次改了什么、对用户有什么影响、什么时候发、出问题找谁。'],
+['研发与运维','日志分析','分析这段日志，找出报错的前后关联，定位最可能的触发条件，给出复现步骤。'],
+['研发与运维','接口文档','根据这段代码生成接口文档：入参、出参、错误码、调用示例，字段含义用大白话写。'],
+['研发与运维','需求评审清单','为这个需求列评审问题：要解决谁的什么问题、不做会怎样、边界在哪、怎么验收。'],
+['研发与运维','代码审查要点','审这段代码，只指出真正会导致问题的地方：空值、边界、并发、错误处理，按严重程度排序。'],
+['研发与运维','监控告警分级','把这批告警按影响分级：致命、严重、一般，每级写清谁接、多久内响应。'],
+['研发与运维','回滚方案','为这次变更写回滚方案：什么条件下回滚、回滚步骤、回滚后怎么验证、通知谁。']
+];
+
+/* ========== 三本对照抄版手册 ========== */
+const MANUALS=[
+ {name:'WorkBuddy 手册',file:'手册/WorkBuddy-小白对照抄版操作手册-海大叔.pdf',c:'#5EEAD4',
+  meta:'30 页 · 13 个部分 · 27 个步骤 · 22 张界面图',
+  steps:['第一部分：装好、登录、开机三设（20 分钟）','第二部分：认屏幕，三个区','第三部分：第一句话怎么说','第四部分：让它「看见」你的文件（最值钱）','第五六部分：「+」菜单开关 + 五句可抄原话'],
+  use:'从装到用，一步一步照着点。看到的不一样，就回去重做上一步。'},
+ {name:'DeepSeek Harness 手册',file:'手册/DeepSeekHarness-小白对照抄版操作手册-海大叔.pdf',c:'#FBBF24',
+  meta:'39 页 · 3 个部分 · 69 个步骤 · 71 张真实画面',
+  steps:['第一部分：先搞懂 7 个专业名词','第二部分：装上 8 个必装插件','第三部分：省 Token 的 8 个技巧'],
+  use:'先看名词再动手，照着顺序走，别跳步。'},
+ {name:'Codex 手册',file:'手册/Codex-小白对照抄版操作手册-海大叔.pdf',c:'#34D399',
+  meta:'101 页 · 4 个部分 · 191 个步骤 · 195 张真实画面',
+  steps:['第一部分：安装篇（从官网下载到跑通）','第二部分：基础篇（写第一个脚本）','第三部分：进阶篇（改代码、查报错）','第四部分：高级篇（接国产大模型）'],
+  use:'不会写代码也能用。先装好，再让它写第一个脚本。'}
+];
+
+/* ========== 应用直达 ========== */
+const APPS=[
+ {n:'WorkBuddy',i:'WB',c:'#5EEAD4',site:'https://www.workbuddy.cn',
+  say:'全场景 AI 工作台，交文件给你',man:0},
+ {n:'马维斯 Marvis',i:'MV',c:'#7DD3FC',site:'https://marvis.qq.com',
+  say:'操作系统级 AI 管家，管你的电脑',man:-1},
+ {n:'豆包',i:'DB',c:'#A78BFA',site:'https://www.doubao.com/chat/',
+  say:'免费好用，写方案做 PPT 看图',man:-1},
+ {n:'DeepSeek Harness',i:'DSH',c:'#FBBF24',site:'https://www.deepseek.com/',
+  say:'万物皆插件，给模型装手脚',man:1},
+ {n:'Codex',i:'CX',c:'#34D399',site:'https://chatgpt.com/codex',
+  say:'不会写代码，也能让它写',man:2}
+];
+
+const S=[];
+const add=(phase,html)=>S.push({phase,html});
+
+// 1 封面
+add('开场',`<div class="center">
+  <div class="eb" style="margin-bottom:30px">AI APPLICATION · 从入门到本地落地</div>
+  <h1 style="font-size:clamp(44px,6vw,84px)">AI 应用实战课程</h1>
+  <div class="lead" style="font-size:clamp(18px,2vw,28px);margin-top:20px">会用一个工具不难，难的是让 AI 真替你干活</div>
+  <div class="mini-tags" style="justify-content:center;margin-top:34px">
+    <span>认知 · 对比 · 安装</span><span>三大工具实操</span><span>你的真实作品展示</span><span>边做边学边落地</span>
+  </div>
+  <div style="margin-top:44px;color:var(--dim);font-size:14px">点击任意工具卡片直达官网 · 键盘 ← → 翻页</div>
+</div>`);
+
+// 2 目录
+add('开场',`<div class="eb">CONTENTS / 课程地图</div><h2>今天怎么学</h2>
+<p class="sub">不按章节念书，按"你现在最疼的场景"走。每个知识点都配一个能点开的工具和一步能做的动作。</p>
+<div class="toc" id="tocGrid"></div>`);
+
+// 3 三期路线
+add('开场',`<div class="eb">ROADMAP / 三期路线</div><h2>三期学完，从会用 AI 到让 AI 替你干活</h2>
+<p class="sub">每期都能单独上手，学完一期就有一期的成果，不用一次全吞下。</p>
+<div class="cards g3" style="margin-top:24px">
+  <div class="card" style="--c:#5EEAD4"><div class="k">PHASE 01 · 打地基</div><h3>认识 + 选对工具</h3>
+    <ul><li>AI 能干什么：企业一套、个人一套</li><li>大模型是什么：小白先懂这几句</li><li>五个工具横着比，对号入座</li><li>成果：自己的"AI 能替我干啥"清单</li></ul></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">PHASE 02 · 上手干</div><h3>三大工具实操</h3>
+    <ul><li>WorkBuddy：让文件开口、听懂要求</li><li>马维斯：一句话管电脑、手机遥控</li><li>Harness：万物皆插件，装上就扩展</li><li>成果：三个工具各跑通一个真实任务</li></ul></div>
+  <div class="card" style="--c:#A78BFA"><div class="k">PHASE 03 · 串起来</div><h3>Codex + 综合落地</h3>
+    <ul><li>Codex：从下指令到跑通脚本</li><li>看我的 4 个作品怎么落地</li><li>三工具联动做一个小项目</li><li>成果：一份成稿 + 一套能复用流程</li></ul></div>
+</div>`);
+
+// 4 大模型基础
+add('第一期',`<div class="eb">AI BASICS / 大模型基础</div><h2>大模型到底是啥？小白先懂这 5 句</h2>
+<p class="sub">不啃论文、不背术语。懂这五句，后面所有工具你都能听明白。</p>
+<div class="cards g2" style="margin-top:24px">
+  <div class="card" style="--c:#5EEAD4"><div class="k">01 · 它是什么</div><h3>一个"读过海量书、记性极好"的帮手</h3>
+    <p>大模型就是读过海量文字、学会了语言规律的程序。你问它、它答你，像在跟一个博览群书但没社会经验的人聊天。</p></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">02 · 它怎么想</div><h3>它"猜"下一个字，不是在搜索</h3>
+    <p>它不是一个字一个字去数据库查答案，是根据上下文预测"下一个最可能的字"。所以它会有时候一本正经地编——这叫"幻觉"。</p></div>
+  <div class="card" style="--c:#A78BFA"><div class="k">03 · 什么是"提示词"</div><h3>你给它的那句话，就是说明书</h3>
+    <p>同样一件事，话说得清楚不清楚，结果差很远。把"身份+材料+要求+别干什么"说全，它才干得准。</p></div>
+  <div class="card" style="--c:#FBBF24"><div class="k">04 · 什么是"智能体 Agent"</div><h3>大模型 + 手脚 = 能干活的智能体</h3>
+    <p>光会聊天的是大模型；能查网页、改文件、调工具的，叫智能体。今天讲的 WorkBuddy、马维斯、Harness 都是智能体。</p></div>
+  <div class="card" style="--c:#34D399"><div class="k">05 · 什么是"Token / 上下文"</div><h3>跟钱和记性都有关</h3>
+    <p>Token 大致等于字数，按量计费。上下文是它一次能记住多少内容——太长会装不下，所以长对话要会压缩、会开新对话。</p></div>
+  <div class="card glow-card"><div class="k">记住这一句</div><h3>它是放大器，不是印钞机</h3>
+    <p>它放大你已有的本事，不会凭空给你本事。先有流程和判断，再谈自动化。这句话比任何技巧都值钱。</p></div>
+</div>`);
+add('第一期',`<div class="eb">KEY POINT / 核心观点</div><h2>先认清一件事：AI 不是印钞机</h2>
+<p class="sub">它放大的是你已有的本事，不会凭空给你本事。</p>
+<div class="points">
+  <div class="point" style="--c:#5EEAD4"><b>它是谁</b><span>一个记性特别好、手特别快、但是特别「实心眼」的帮手。</span></div>
+  <div class="point" style="--c:#7DD3FC"><b>它干什么</b><span>重复的活它干——出量、整理、汇总、生成初稿。</span></div>
+  <div class="point" style="--c:#A78BFA"><b>你干什么</b><span>要负责的活你干——判断、拍板、对外发布、报价、签约、收款。</span></div>
+  <div class="point" style="--c:#FBBF24"><b>记住这句</b><span>工具是放大器，不是印钞机。先有流程和判断，再谈自动化。</span></div>
+</div>`);
+
+// 5 AI 能干什么（企业）
+add('第一期',`<div class="eb">AI IN BUSINESS / 企业那一套</div><h2>AI 能干什么（一）：给企业服务的那一套</h2>
+<p class="sub">把重复的人力活变成流程——AI 出量，人出判断和拍板。</p>
+<div class="cards g2">
+  <div class="card" style="--c:#5EEAD4"><div class="k">内容生产流水线</div><h3>一次出几十条，不用熬夜</h3>
+    <ul><li>批量文案：产品描述、朋友圈、短视频脚本</li><li>资料汇总：几十份材料提字段、理清单</li><li>报告成稿：按提纲产出带数据和结论的初稿</li><li>做 PPT、写文档、一个观点改五个平台版本</li></ul></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">业务与运营</div><h3>管客户、管流程、管定时</h3>
+    <ul><li>客户信息整理 + 到点提醒跟进，销售不漏单</li><li>常见问题自动答疑，客服口径统一</li><li>日报周报、数据汇总定时自动跑</li><li>定时出内容：人只管分发</li></ul></div>
+</div>`);
+
+// 6 AI 能干什么（个人）
+add('第一期',`<div class="eb">AI FOR YOU / 一个人能做的事</div><h2>AI 能干什么（二）：一个人顶一支队伍</h2>
+<p class="sub">先让自己值钱，再谈赚钱——不需要粉丝量，只需要一个信你的人。</p>
+<div class="cards g2">
+  <div class="card" style="--c:#A78BFA"><div class="k">五件费时间、不费脑子的活</div><h3>让 AI 接走</h3>
+    <ul><li>把话问清：它反问你，问到你答不上来</li><li>批量出稿：一句话扩成七百字，按你的语气</li><li>换皮改口：一条内容改成五个平台版本</li><li>读数据：三个数告诉你哪段漏了人</li><li>做门面：名字、简介、封面一次给十套</li></ul></div>
+  <div class="card" style="--c:#FBBF24"><div class="k">四条路，从下往上走别跳</div><h3>一个人也能开张</h3>
+    <ul><li>接小活：写稿、剪片、做号，一个人信你就够</li><li>卖服务：咨询、代运营、陪跑，做成标准流程</li><li>卖课：把跑通的方法做成课，没跑通别急着卖</li><li>卖货：自己的产品或供应链，最重放最后</li><li>最小可行产品：9.9 试用装验需求</li></ul></div>
+</div>`);
+practice('第一期','动手做：列一张「AI 能替我干啥」清单','别记概念。把手上的活摊开，就知道先让 AI 接哪一件。',
+  ['打开你顺手的 AI 工具（WorkBuddy、豆包都行）','新建对话，把右边的原话粘进去','看它分的两栏，挑一件这周就试','跑通的记下来，攒成你自己的清单'],
+  ['我是一个【你的身份】，手上有这些活：【一条条列出来】。请分两栏：一栏是你能替我干的，一栏是必须我本人拍板的。分完告诉我，从哪件开始最省力。','就挑你推荐的那件，帮我写清第一步怎么做、我要给它什么材料、做到什么算跑通。'],
+  ['它真的分出了两栏，不是一堆混在一起的建议','挑出了一件最容易的','这件这周就能动手'],
+  ['写出一件每周重复 3 次以上的活','分出「它能干／你拍板」两栏','挑了一件开始试']);
+
+// 7 五工具展示（可点击）
+add('第一期',`<div class="eb">TOOLBOX / 五个 AI 工具</div><h2>五个工具，一人顶一支队伍</h2>
+<p class="sub">从左到右：干活 → 管家 → 助手 → 框架 → 代码。卡片点开直达官网，现场就能带学员注册、发第一句话。</p>
+<div class="cards g5" id="toolCards"></div>
+<p class="note">讲课用法：这一页停住，让学员自己点、自己试。每个工具只让他们跑一句话，感受差别比听讲解快十倍。</p>`);
+
+// 8 对比表
+add('第一期',`<div class="eb">COMPARISON / 横向对比</div><h2>五个工具，到底各管哪一摊？</h2>
+<p class="sub">从"帮你干活"到"管你电脑"，一张表看清定位、本领和差别。</p>
+<div style="margin-top:18px;overflow:auto">
+<table style="width:100%;border-collapse:collapse;font-size:15px">
+<thead><tr style="background:#233154;color:var(--cyan)">
+<th style="padding:13px 11px;text-align:left">工具／出身</th><th style="padding:13px 11px;text-align:left">一句话定位</th>
+<th style="padding:13px 11px;text-align:left">核心作用</th><th style="padding:13px 11px;text-align:left">具体能干什么</th>
+<th style="padding:13px 11px;text-align:left">关键差异</th></tr></thead>
+<tbody id="cmpBody"></tbody></table></div>`);
+
+// 9 对号入座
+// 应用直达中心
+add('第一期',`<div class="eb">LAUNCHPAD / 应用直达</div><h2>五个工具，一键直达</h2>
+<p class="sub">官网、操作手册、怎么用——三个入口都在这儿。讲课时点开一个，现场带学员注册。</p>
+<div class="app-grid" id="appGrid"></div>
+<p class="note">小提示：卡片是浏览器新窗口打开。手册是 PDF，用系统阅读器就能翻，边看边操作。<b style="color:var(--cyan);cursor:pointer" onclick="jumpKey('MANUALS')">→ 先看三本手册怎么配着用</b></p>`);
+
+add('第一期',`<div class="eb">DECISION / 对号入座</div><h2>怎么选？别纠结谁更强，看你手头的活</h2>
+<p class="sub">不用五个都学。先认准你现在最疼的那个场景，拿一个先上手，剩下的自然就通了。</p>
+<div class="cards g2" style="margin-top:24px">
+  <div class="card" style="--c:#5EEAD4"><h3>想让 AI 直接把活干完、交文件</h3><p>写报告、做 PPT、分析数据、建个小应用 → <b style="color:var(--cyan)">WorkBuddy</b></p></div>
+  <div class="card" style="--c:#7DD3FC"><h3>想让 AI 管电脑、手机远程操纵</h3><p>找文件、改设置、清空间、盯机票 → <b style="color:var(--blue)">马维斯</b></p></div>
+  <div class="card" style="--c:#A78BFA"><h3>想要免费、能深度思考、读长文档</h3><p>写方案、做 PPT、分析表格、生成图片视频 → <b style="color:var(--purple)">豆包</b></p></div>
+  <div class="card" style="--c:#FBBF24"><h3>想把 AI 装进自己的产品或业务</h3><p>装插件、拼工作流、让 Agent 一直干活 → <b style="color:var(--gold)">DeepSeek Harness</b></p></div>
+  <div class="card" style="--c:#34D399"><h3>真要做项目、写代码、上测试</h3><p>做功能、改重构、补测试、审代码 → <b style="color:var(--green)">Codex</b></p></div>
+  <div class="card glow-card"><h3>一句话选择法</h3><p>你现在最疼哪件事？就先拿对应的那一个上手。别贪多，一个跑通了再换下一个。</p></div>
+</div>`);
+practice('第一期','动手做：拿同一件活，试出该用谁','别纠结选哪个。把你手上一件真实的小活，分别丢给两个工具试一次，答案自己就出来了。',
+  ['挑一件你每周都要做的重复活','先用 WorkBuddy 试一次，看结果和步骤','再用另一个工具试同一件活','对比：谁快、谁准、谁能直接出成品'],
+  ['我要做的一件事是【说清你的活】。请按「背景+目标+材料+交付要求」拆成可执行步骤，告诉我每步输出是什么。','同一件事，请给两个版本：一个是我自己动手的做法，一个是你直接帮我做完的做法，说清各自适合什么时候用。'],
+  ['两个工具都给出了可执行的步骤','你能看出哪个更适合你、为什么','跑顺的那条流程你记下来了'],
+  ['同一件活试过至少两个工具','说出哪个更适合你','记下了跑顺的流程']);
+
+// 10 马维斯
+add('第二期',`<div class="eb">MARVIS / 重点讲</div><h2>马维斯：把整台电脑变成能对话的对象</h2>
+<a href="${TOOL.marvis.url}" target="_blank" class="tool" style="margin-top:8px"><span class="badge">${TOOL.marvis.url.replace('https://','')} ↗ 点击打开</span></a>
+<p class="sub">它不是又一个聊天框——它管的是你的电脑本身。无需邀请码，四端同账号。</p>
+<div class="cards g4" style="margin-top:16px">
+  <div class="card" style="--c:#7DD3FC;padding:15px 16px"><h3 style="font-size:19px">6 个 Agent 开箱派活</h3>
+    <p style="font-size:14.5px">主 Agent + 文件、电脑、应用、浏览器、搜索，不用自己翻菜单。</p></div>
+  <div class="card" style="--c:#5EEAD4;padding:15px 16px"><h3 style="font-size:19px">文件不用先上传</h3>
+    <p style="font-size:14.5px">读本地文档表格、生成图表、格式转换、按内容找文件。</p></div>
+  <div class="card" style="--c:#A78BFA;padding:15px 16px"><h3 style="font-size:19px">手机遥控电脑</h3>
+    <p style="font-size:14.5px">实时看任务画面随时接管，四端同账号进度接着走。</p></div>
+  <div class="card" style="--c:#FBBF24;padding:15px 16px"><h3 style="font-size:19px">系统级操作</h3>
+    <p style="font-size:14.5px">查配置、改设置、清空间、修网络、盯机票——原来要翻菜单的活。</p></div>
+</div>
+<div class="eb" style="margin-top:22px">两种模式：按手上的活选</div>
+<div class="cards g2" style="margin-top:12px">
+  <div class="card" style="--c:#5EEAD4;padding:16px 18px"><h3 style="font-size:20px">效率模式 · 端云协同，又快又准</h3>
+    <ul><li>一般的查询、写稿、整理资料用它</li><li>响应快，适合赶时间</li><li>四端同账号，进度接着走</li></ul></div>
+  <div class="card" style="--c:#A78BFA;padding:16px 18px"><h3 style="font-size:20px">本地模式 · 端侧大模型，文件 0 上传</h3>
+    <ul><li>处理合同、账目等敏感文件时用它</li><li>文件不出本机，隐私更稳</li><li>不联网也能干活</li></ul></div>
+</div>`);
+practice('第二期','动手做：让马维斯管一次电脑','别只把它当聊天工具。挑一件要翻好几个菜单的电脑活，一句话交给它。',
+  ['打开马维斯，登录四端同账号','先在效率模式试一句','再切本地模式，试一句碰文件的活','手机端发一句，看电脑端执不执行'],
+  ['帮我查一下这台电脑的配置：系统版本、内存、硬盘还剩多少，说人话列出来。','用本地模式，读一下我桌面那份【文件名】，告诉我它讲了什么，文件不要上传。','帮我把下载文件夹里三个月没动过的文件列出来，先别删，我要看一眼。'],
+  ['配置清单列出来了，不用自己翻系统设置','本地模式下文件没上传，回答正常','手机派活，电脑端有执行画面'],
+  ['两种模式都试过','碰过一次本地文件','知道敏感活该用哪种']);
+
+// 11 WorkBuddy 实操 准备
+add('第二期',`<div class="eb">WORKBUDDY / 开工前</div><h2>WorkBuddy：三条铁律 + 认屏幕</h2>
+<a href="${TOOL.wb.url}" target="_blank" class="tool"><span class="badge">${TOOL.wb.url.replace('https://','')} ↗ 点击打开</span></a>
+<div class="points">
+  <div class="point" style="--c:#FBBF24"><b>① 一次只让它干一件事</b><span>别一口气提五个要求。贪多，它哪件都干不好。</span></div>
+  <div class="point" style="--c:#FB7185"><b>② 重要文件先复制一份再给它</b><span>原件不要交给它试手。万一改错，你还有备份。</span></div>
+  <div class="point" style="--c:#34D399"><b>③ 它说"已完成"，你一定打开看一眼</b><span>别信嘴，信文件。看一眼是真的，才算完。</span></div>
+</div>
+<div class="eb" style="margin-top:30px">认屏幕：三个区，记住就不迷路</div>
+<div class="cards g3" style="margin-top:14px">
+  <div class="card" style="--c:#5EEAD4"><div class="k">左边栏</div><h3>任务都在这儿</h3>
+    <ul><li>看任务列表，按状态筛选</li><li>旧任务能点进去接着干</li><li>「空间」是你自己的文件夹，先用它</li><li>「项目」是能拉人进来的，新手先别碰</li></ul></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">中间对话区</div><h3>交代任务、看它干活</h3>
+    <ul><li>用自然语言说清你要什么</li><li>可以补文件、补背景、改要求</li><li>「+」菜单的开关决定它怎么干</li><li>三种模式：只看／先问再干／直接干</li></ul></div>
+  <div class="card" style="--c:#A78BFA"><div class="k">右边文件区</div><h3>素材和成品都在这儿</h3>
+    <ul><li>上传原始材料给它</li><li>产出文件在这个文件夹里</li><li>关键一步：先让它「看见」你的本地文件</li><li>做完一定打开成品看一眼</li></ul></div>
+</div>`);
+
+// 12 实操模板函数
+function practice(phase,title,goal,click,fill,see,checks){
+  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  const code=fill.map(x=>`<code>${x}</code>`).join('');
+  add(phase,`<div class="eb">PRACTICE / 边做边学</div><h2>${title}</h2><p class="sub">${goal}</p>
+  <div class="practice">
+    <div class="pcol" style="--c:#5EEAD4"><h4>① 点哪儿</h4><ul>${li(click)}</ul></div>
+    <div class="pcol" style="--c:#A78BFA"><h4>② 填什么 / 抄什么</h4>${code}</div>
+    <div class="pcol" style="--c:#34D399"><h4>③ 该看到什么</h4><ul>${li(see)}</ul></div>
+  </div>
+  <div class="pass">✓ 过关标准：${checks.join('　·　')}</div>`);
+}
+// WorkBuddy 界面图解
+add('第二期',`<div class="eb">SCREENSHOT / 界面图解</div><h2>WorkBuddy 长这样：三个区，一眼认出来</h2>
+<p class="sub">左边管任务、中间说话、右边出文件。认准这三个区，后面所有操作都不会迷路。</p>
+<div class="ui-mock">
+  <div class="win-bar"><i></i><i></i><i></i><em>WorkBuddy · 空间 / 我的第一个任务</em></div>
+  <div class="ui-body">
+    <div class="uip"><b>LEFT / 任务</b><span class="on">＋ 新建任务</span><span>空间（你的文件夹）</span><span>项目（团队）</span><span>历史任务</span><span>专家中心</span><span>技能市场</span></div>
+    <div class="uic">
+      <div class="bubble me">把当前文件夹里的所有 Excel 合并成一张表，按月份汇总。不要改原件，看不懂的标「待确认」。</div>
+      <div class="bubble">收到。我先看了文件夹，找到 6 个 Excel，正在按「月份」字段合并……<br>已生成：<b style="color:var(--cyan)">月度汇总表.xlsx</b></div>
+      <div class="tagline">↳ 它干活的过程会一步步显示在这里</div>
+    </div>
+    <div class="uir"><b>RIGHT / 文件</b>
+      <div class="file">📄 原始数据1.xlsx</div><div class="file">📄 原始数据2.xlsx</div>
+      <div class="file" style="color:var(--cyan)">📊 月度汇总表.xlsx（新）</div>
+      <div style="margin-top:10px;font-size:11.5px;color:var(--dim);line-height:1.5">做完一定打开这个文件看一眼</div>
+    </div>
+  </div>
+</div>
+<div class="ui-note">
+  <div><b>左边栏</b><br>任务都在这儿；「空间」是你自己的文件夹，先用它</div>
+  <div><b>中间对话区</b><br>用大白话说清要什么；「+」菜单的开关决定它怎么干</div>
+  <div><b>右边文件区</b><br>素材和成品都在这儿；关键一步是先让它看见你的文件</div>
+</div>
+<p class="note"><b style="color:var(--cyan);cursor:pointer" onclick="openPdf(0)">→ 打开 WorkBuddy 对照抄版手册（30 页，配 22 张真实界面图）</b>　·　<b style="color:var(--green);cursor:pointer" onclick="openApp('https://www.workbuddy.cn')">↗ 现在打开官网对一遍</b></p>`);
+
+practice('第二期','动手做：第一次用，装好、登录、设好存文件位置','第一次用先花 20 分钟把地基打好，后面才不卡。这一步偷懒，后面天天难受。',
+  ['打开官网 workbuddy.ai，下载安装','注册并登录','苹果用户跳过；Windows 用户改一下存文件的位置','看到路径变成你选的位置，这一步就成了'],
+  ['（按官网指引完成安装和登录，不用填任何指令）','Windows 存文件位置：点 设置 → 存文件位置 → 选一个你好找的文件夹（比如「桌面/AI成品」）','记住这个文件夹，后面所有成品都在这里找'],
+  ['软件能打开、账号是登录状态','存文件的位置指向你选的文件夹','你能找到「以后成品会出现在哪儿」'],
+  ['装好并登录','存文件位置设好','知道成品去哪找']);
+
+practice('第二期','动手做：让它"看见"你的文件','这是 WorkBuddy 最值钱的一课：它能不能读你本地文件，差别是天和地。',
+  ['把一份 Excel 放进设好的文件夹','在对话区上传或指定这个文件夹','把右边的原话粘进去发 it','打开新生成的文件核对'],
+  ['把当前文件夹里的所有 Excel 合并成一张表，按月份汇总，生成新文件。不要修改原始文件，看不懂的标"待确认"，不要自己猜。'],
+  ['生成了新 Excel，原件没被动','看不懂的地方标了"待确认"','你打开新文件核对过'],
+  ['成功合并出新表','原件没被改','你打开核对过']);
+
+// 13 五句可抄
+add('第二期',`<div class="eb">PROMPTS / 五句可抄</div><h2>这五句抄走，日常一大半活能交给它</h2>
+<p class="sub">每句里"不要…"那半句最值钱，别省。</p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#5EEAD4"><div class="k">① 整理表格</div><p>合并当前文件夹所有 Excel，按月份汇总成新表。<b style="color:#FB7185">不要改原件，看不懂的标"待确认"。</b></p></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">② 写报告</div><p>读文件夹里的数据，写月度经营分析（总额、同比、卖得最好的三个、异常点），输出 Word。</p></div>
+  <div class="card" style="--c:#A78BFA"><div class="k">③ 做 PPT</div><p>把刚才那份报告做成 10 页，给老板汇报用，简洁，每页标题不超过 15 字。</p></div>
+  <div class="card" style="--c:#FBBF24"><div class="k">④ 整理文件</div><p>按类型分到子文件夹，文件名改成"日期-内容"。<b style="color:#FB7185">只移动改名，不删任何文件、不改内容。</b></p></div>
+  <div class="card" style="--c:#34D399"><div class="k">⑤ 查资料写稿</div><p>查最近一个月（你的主题）三个热点，每个写 200 字解读，最后给三个能拍短视频的标题。</p></div>
+  <div class="card glow-card"><div class="k">提示词骨架</div><p><b>动作 + 材料 + 输出 + 约束</b>。先说要它干啥，再说用啥材料，然后要啥结果，最后加一句"不许乱来"。</p></div>
+</div>`);
+practice('第二期','动手做：再抄两句，整理文件和查资料','这两句专门对付「文件乱」和「没选题」——都是小白最常卡住的地方。',
+  ['想清楚是要整理文件，还是要找选题','把右边那句粘进去，括号里换成你的','文件那句：先看它列的清单，确认没删东西','查资料那句：核对一下热点是不是真的'],
+  ['④ 整理文件：把当前文件夹里的文件按类型分到子文件夹，文件名改成「日期-内容」。只移动改名，不要删任何文件，也不要改文件内容。','⑤ 查资料写稿：查最近一个月（你的主题）的三个热点，每个写 200 字解读，最后给三个能拍短视频的标题。','（提醒）它说「已完成」，你一定打开文件夹看一眼——别信嘴，信文件。'],
+  ['文件按类型分好了，名字是「日期-内容」','原件一个没少、内容没被改','热点和标题你扫一眼，能用'],
+  ['整理文件这句跑通了','原件没被删改','查资料的选题能用']);
+
+// 14 12 Skill
+add('第二期',`<div class="eb">SKILLS / 必装技能</div><h2>WorkBuddy 必装 12 个 Skill（上）1—6</h2>
+<p class="sub">办公 · 搜索 · 创作，按名字去技能市场装。每张卡下面那句话可以直接抄。</p>
+<div class="skl-grid" id="skillTags1"></div>
+<p class="note">讲课建议：现场装 humanizer-zh（去 AI 味），同一段文案先给它改、再自己改，学员立刻感受到差别。</p>`);
+
+add('第二期',`<div class="eb">SKILLS / 必装技能</div><h2>WorkBuddy 必装 12 个 Skill（下）7—12</h2>
+<p class="sub">体检 · 摘要 · 联网 · 跨平台，剩下六个。技能不用装全，先装你用得上的。</p>
+<div class="skl-grid" id="skillTags2"></div>
+<p class="note">装完必做一步：新开一段对话，把卡片里那句话发出去，确认它真按技能的流程走——没反应的等于没装。</p>`);
+add('第二期',`<div class="eb">PROMPT / 提示词写法</div><h2>提示词怎么写，它才不跑偏</h2>
+<p class="sub">看多了你会发现，好用的指令都有同一套骨架。</p>
+<p class="note" style="margin-top:6px"><b style="color:var(--cyan);cursor:pointer;font-size:16px" onclick="jumpKey('PMLIB')">→ 骨架懂了，去 100 条总库挑一条照着改</b></p>
+<div class="points">
+  <div class="point" style="--c:#5EEAD4"><b>四段骨架</b><span>动作（帮我做啥）+ 材料（用哪份）+ 输出（给成什么样）+ 约束（别干什么）。</span></div>
+  <div class="point" style="--c:#FB7185"><b>约束最值钱</b><span>「不自行修改日程」「信息不全先提问，不猜测」「没有记录的不编造」——这几句防它乱来。</span></div>
+  <div class="point" style="--c:#7DD3FC"><b>举个整句</b><span>读取今天日程和未办任务，按截止时间排序，只留今日事项，每项标预计用时；冲突提前提示，不自行修改日程。</span></div>
+  <div class="point" style="--c:#FBBF24"><b>小白口诀</b><span>先说要它干啥，再说用啥材料，然后说要啥结果，最后加一句「不许乱来」。</span></div>
+</div>`);
+
+practice('第二期','动手做：装一个 Skill，把常用流程存进去','技能不用装全。挑一个你最常干的事，找到对应技能，装好试一句。',
+  ['打开技能市场，搜索"整理"或"去 AI 味"','看说明，挑最适合新手的，点安装','装完新开一段对话，把右边那句粘进去','看它是不是真按技能流程走'],
+  ['帮我找一个适合新手、能整理表格数据的技能，推荐 3 个，说明各自适合什么情况、怎么装。','把下面这段 AI 写的文案改得更像人话，语气亲切，适合发公众号：【粘贴你的文案】'],
+  ['技能市场能看到搜索结果和安装按钮','装完的技能出现在"已安装"列表','试的那句话它按技能流程给了结果'],
+  ['至少装 1 个','试过一句确认生效','知道去哪找更多']);
+add('第二期',`<div class="eb">PROMPTS / 办公场景</div><h2>办公十大场景 · 指令速查（上）</h2>
+<p class="sub">100 条现成指令分十类，挑一条你明天就能用的。</p>
+<p class="note" style="margin-top:6px"><b style="color:var(--cyan);cursor:pointer;font-size:16px" onclick="jumpKey('PMLIB')">→ 打开 100 条提示词总库，点一条直接复制</b></p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#5EEAD4;cursor:pointer" onclick="pmOpen('个人工作台')"><h3>1 · 个人工作台</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>生成今日行动清单 · 规划本周重点 · 拆解复杂任务 · 生成下班前复盘</p></div>
+  <div class="card" style="--c:#7DD3FC;cursor:pointer" onclick="pmOpen('会议与协作')"><h3>2 · 会议与协作</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>生成决策型议程 · 记录转结构化纪要 · 提取会议行动项 · 会议结论摘要</p></div>
+  <div class="card" style="--c:#A78BFA;cursor:pointer" onclick="pmOpen('文档与知识库')"><h3>3 · 文档与知识库</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>压缩长文档 · 对比文档两个版本 · 流程转化 SOP · 生成内部 FAQ</p></div>
+  <div class="card" style="--c:#FBBF24;cursor:pointer" onclick="pmOpen('邮件与沟通')"><h3>4 · 邮件与沟通</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>撰写正式客户邮件 · 礼貌拒绝请求 · 温和催回复 · 项目启动通知</p></div>
+  <div class="card" style="--c:#34D399;cursor:pointer" onclick="pmOpen('项目推进')"><h3>5 · 项目推进</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>生成项目启动卡 · 制作里程碑计划 · 项目周报模板 · 项目复盘提纲</p></div>
+</div>`);
+add('第二期',`<div class="eb">PROMPTS / 办公场景</div><h2>办公十大场景 · 指令速查（下）</h2>
+<p class="sub">不用背，用的时候翻出来照抄，把括号换成你自己的事。</p>
+<p class="note" style="margin-top:6px"><b style="color:var(--cyan);cursor:pointer;font-size:16px" onclick="jumpKey('PMLIB')">→ 100 条全在这儿，可搜索可复制</b></p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#5EEAD4;cursor:pointer" onclick="pmOpen('数据与表格')"><h3>6 · 数据与表格</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>数据质量校验 · 定位数据异常波动 · 推荐适配图表 · 管理层数据摘要</p></div>
+  <div class="card" style="--c:#7DD3FC;cursor:pointer" onclick="pmOpen('内容与市场')"><h3>7 · 内容与市场</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>提炼目标用户画像 · 批量生成选题库 · 多版本标题改写 · 跨平台内容适配</p></div>
+  <div class="card" style="--c:#A78BFA;cursor:pointer" onclick="pmOpen('招聘与团队')"><h3>8 · 招聘与团队</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>撰写岗位 JD · 结构化面试题库 · 新人 30 天入职计划 · 团队技能矩阵</p></div>
+  <div class="card" style="--c:#FBBF24;cursor:pointer" onclick="pmOpen('财务与采购')"><h3>9 · 财务与采购</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>报销单据审核 · 供应商报价对比 · 三单匹配核对 · 采购合同核对清单</p></div>
+  <div class="card" style="--c:#34D399;cursor:pointer" onclick="pmOpen('研发与运维')"><h3>10 · 研发与运维</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>撰写技术方案文档 · 故障复盘报告 · 上线检查清单 · 版本发布公告</p></div>
+</div>`);
+// 100 条提示词总库
+add('第二期',`<div class="eb">PROMPT LIBRARY / 提示词总库</div><i data-k="PMLIB" style="display:none"></i><h2>100 条办公提示词，点一条就复制</h2>
+<p class="sub">10 类，每类 10 条。搜关键词或点分类，点一下就复制。</p>
+<div class="pm-bar">
+  <input class="pm-search" id="pmSearch" placeholder="搜关键词：表格 / 会议 / 邮件 / 标题 / 预算..." oninput="pmRender()">
+  <span class="chip" id="pmCount" style="white-space:nowrap">共 100 条</span>
+</div>
+<div class="pm-bar" id="pmChips"></div>
+<div class="pm-list" id="pmList"></div>
+<div id="pmToast" style="position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;
+  background:var(--cyan);color:#06231F;font-size:14px;font-weight:700;padding:10px 20px;border-radius:20px;
+  transition:.25s;pointer-events:none;z-index:900">已复制 ✓</div>`);
+
+practice('第二期','动手做：从十大场景抄一条，改成交给你自己的活','这 100 条不是让你背的。挑一条最贴你眼下的活，把括号里换成你的事。',
+  ['翻上面两页，圈出一条你明天就能用的','把指令里的【】换成你自己的身份和材料','发出去，看结果是不是你想要的','不好用就补一句要求，再发一次'],
+  ['读取今天日程和未办任务，按截止时间与业务影响排序，只保留今日事项，每项标注预计用时和下一步动作；冲突提前提示，不自行修改日程。','基于会议文字记录，提炼纪要，区分决议事项、待办事项、相关责任人；信息不全的地方标注，不要猜测。','（改法）把上面句子里的「今天」「会议记录」换成你自己的场景，其他别动。'],
+  ['它给的是清单，不是一大段话','你圈的那条真的用上了','不合适的地方你补了一句要求，再来一次'],
+  ['抄过至少 1 条','换成你自己的事','跑通或改到能用']);
+// 操作手册中心
+add('第二期',`<div class="eb">MANUALS / 操作手册</div><i data-k="MANUALS" style="display:none"></i><h2>三本对照抄版手册，一步一步照着做</h2>
+<p class="sub">每本都写清「点哪儿、填什么、该看到什么」。看到的不一样，就回去重做上一步。</p>
+<div class="man" id="manGrid"></div>
+<p class="note">用法：投屏时一边开课件、一边开 PDF，学到哪一步就翻到哪一页。学员手上也留一份，回家照着做。</p>`);
+
+add('第二期',`<div class="eb">ADVANCED / 进阶</div><h2>专家、专家团、技能：少干重复活的三件套</h2>
+<p class="sub">按需要挑，不用全学。</p>
+<div class="cards g3" style="margin-top:24px">
+  <div class="card" style="--c:#5EEAD4"><div class="k">专家</div><h3>给 AI 换个身份</h3>
+    <ul><li>在专家中心选一个领域专家</li><li>它懂那个行业的门道，答得更专业</li><li>写稿、分析、咨询都能用</li></ul></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">专家团</div><h3>像请了个外包团队</h3>
+    <ul><li>贵、慢，但交出来能直接给老板看</li><li>复杂任务用它，一次交付一整套</li><li>简单活别用，杀鸡不用牛刀</li></ul></div>
+  <div class="card" style="--c:#A78BFA"><div class="k">技能</div><h3>最能省重复劳动</h3>
+    <ul><li>把跑顺的流程存成一个技能</li><li>下次一句话调用，不用从头交代</li><li>踩坑提醒：先确认技能干了啥再启用</li></ul></div>
+</div>`);
+practice('第二期','动手做：让它每天自己干活','先把一件事手动跑顺，再设成定时任务。别一上来就设一堆。',
+  ['先手动把那件事跑通一次','确认效果和步骤都对','再去设置里建定时任务','第二天看它有没有自己产出'],
+  ['建一个定时任务，每天早 7 点出 5 篇口播文案，放进置顶对话。','（提醒）先手动跑一次，确认文案能用，再设成每天自动。','（检查）第二天早上打开置顶对话，看内容在不在、能不能用。'],
+  ['头天早上你手动跑过一次，结果能用','第二天它真的自己产出了','内容你扫一眼能用，不是一堆废话'],
+  ['手动跑通过','设好了定时任务','第二天验证过']);
+
+// 16 Harness
+add('第二期',`<div class="eb">HARNESS / 万物皆插件</div><h2>DeepSeek Harness：给大模型装上手脚</h2>
+<a href="${TOOL.harness.url}" target="_blank" class="tool"><span class="badge">${TOOL.harness.url.replace('https://','')} ↗ 点击打开</span></a>
+<div class="points" style="margin-top:20px">
+  <div class="point" style="--c:#FBBF24"><b>打个比方</b><span>大模型是个聪明的脑子，但没手。Harness 就是给它装上手脚和工具箱。</span></div>
+  <div class="point" style="--c:#5EEAD4"><b>万物皆插件</b><span>想让它多会一样本事？装个插件就行——读图、操作网页、记长期的事，都有现成插件。</span></div>
+  <div class="point" style="--c:#A78BFA"><b>模型无关</b><span>脑子可以换：DeepSeek、GPT 都能接。手脚是同一套，换脑子不用重学。</span></div>
+</div>
+<div class="cards g4" style="margin-top:18px">
+  <div class="card" style="--c:#FBBF24"><div class="k">01</div><h3>DSH Market</h3><p>插件市场，后面几个都在这儿装</p></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">02</div><h3>modelens</h3><p>让只认字的模型也能看图</p></div>
+  <div class="card" style="--c:#5EEAD4"><div class="k">03</div><h3>浏览器操作</h3><p>开网页、点按钮、填表</p></div>
+  <div class="card" style="--c:#A78BFA"><div class="k">04</div><h3>hindsight</h3><p>跨对话记住项目约定</p></div>
+</div>`);
+add('第二期',`<div class="eb">GLOSSARY / 五个词</div><h2>先搞懂 5 个词，不看也行但看了不踩坑</h2>
+<p class="sub">手册里讲了 7 个，小白先记这 5 个就够上手。</p>
+<div class="points">
+  <div class="point" style="--c:#FBBF24"><b>API / API Key</b><span>软件和模型之间的通信接口；API Key 就是钥匙——谁拿到都能花你的钱，别发群里。</span></div>
+  <div class="point" style="--c:#7DD3FC"><b>Base URL</b><span>告诉它把请求发到哪儿。用官方模型一般不用填，接自定义模型才填。</span></div>
+  <div class="point" style="--c:#A78BFA"><b>上下文压缩 / 缓存命中</b><span>前者是长对话装不下时自动压缩，后者是重复问题少花钱——都跟你的账单有关。</span></div>
+  <div class="point" style="--c:#34D399"><b>子智能体</b><span>能把一件事拆给几个 AI 并行干，提高效率——插件里能调并行数量。</span></div>
+</div>`);
+add('第二期',`<div class="eb">PLUGINS / 必装插件</div><h2>先装上这 8 个插件，Harness 才算能用</h2>
+<p class="sub">同样的 Harness，别人好用到飞起、你像半成品，差就差在插件市场。</p>
+<div class="cards g4" style="margin-top:26px">
+  <div class="card" style="--c:#FBBF24"><div class="k">01 市场</div><h3>DSH Market</h3><p>插件市场。按分类浏览、看下载量和评论，后面几个都在这儿一键装。</p></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">02 看世界</div><h3>modelens</h3><p>让只认字的模型也能看图：活动海报、菜单、商品截图都能读。</p></div>
+  <div class="card" style="--c:#5EEAD4"><div class="k">03 动手</div><h3>浏览器操作</h3><p>打开网页、点按钮、填表。过程实时显示，你能随时接手。</p></div>
+  <div class="card" style="--c:#A78BFA"><div class="k">04 记性</div><h3>hindsight</h3><p>长期记忆。跨对话记住项目约定和结论，下次接着干，不用从头解释。</p></div>
+  <div class="card" style="--c:#FBBF24"><div class="k">05 远程</div><h3>DSH-IN</h3><p>接进微信、飞书、钉钉：手机发消息，电脑上的它照样干活。</p></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">06 改文件</div><h3>DSH-Better Sidebar</h3><p>自带的预览只能看不能改；装它后能一边聊一边编辑文件。</p></div>
+  <div class="card" style="--c:#5EEAD4"><div class="k">07 后悔药</div><h3>DSH-Rewind</h3><p>对话回退。想撤回前面一条指令重新来？点回退，连文件修改一起恢复。</p></div>
+  <div class="card" style="--c:#34D399"><div class="k">08 看钱</div><h3>小金鱼记账</h3><p>界面角落常驻一只小金鱼，显示余额和当天花了多少，还能设预算预警。</p></div>
+</div>`);
+practice('第二期','动手做：装插件，让 Harness 真正好用','别的先不管，先把插件装上——这一步决定了它好不好用。',
+  ['打开左侧栏，点「插件」','先启用 DSH Market（插件市场）','在市场里按名字找到要装的，一键安装','每装一个，试一句话确认生效'],
+  ['（操作）左侧菜单 → 插件 → 立即启用 DSH Market，之后一键安装旁边就多了插件市场入口。','（试图片理解）给它一张商品截图，问：这张图里是什么产品、什么价位？','（提醒）API Key 谁拿到都能花你的钱，别发群里、别贴公开文档。'],
+  ['插件列表里能看到已启用的插件','给它图片，它真能读出内容','新对话里它记得之前说过的事'],
+  ['至少装了 3 个插件','试过一个真生效','API Key 没外泄']);
+add('第二期',`<div class="eb">SAVING / 省钱</div><h2>省 Token 的几条实在招</h2>
+<p class="sub">用 AI 不贵，但乱用会烧钱。这几条照着做，能省一大半。</p>
+<div class="cards g2" style="margin-top:24px">
+  <div class="card" style="--c:#FBBF24"><div class="k">先懂哪些词跟钱有关</div><h3>账单杀手就那几个</h3>
+    <ul><li>长上下文、反复重发都烧钱</li><li>上下文压缩能帮长对话瘦身</li><li>缓存命中：重复问题少花钱</li><li>小金鱼挂着，随时看花了多少</li></ul></div>
+  <div class="card" style="--c:#34D399"><div class="k">用的时候省着点</div><h3>不用贵的活别用贵的</h3>
+    <ul><li>整理格式、改错别字，用便宜模型</li><li>长文本先让便宜模型做摘要</li><li>一次把要求说清，别来回返工</li><li>设个每日预算，超了预警</li></ul></div>
+</div>`);
+
+// 17 作品展示（核心）
+add('第三期',`<div class="eb">CODEX / 代码助手</div><h2>Codex：不会写代码，也能让它写</h2>
+<a href="https://chatgpt.com/codex" target="_blank" class="tool"><span class="badge">chatgpt.com/codex ↗ 点击打开</span></a>
+<p class="sub" style="margin-top:14px">你不一定要会写，但一定要看懂——先看懂，再运行。</p>
+<div class="cards g2" style="margin-top:20px">
+  <div class="card" style="--c:#34D399"><div class="k">写 / 改代码</div><h3>从需求到测试一条龙</h3>
+    <ul><li>写脚本：读文件、批量处理数据</li><li>改重构、补测试、查性能、审代码</li><li>拿报错信息去问它，定位并改好</li></ul></div>
+  <div class="card" style="--c:#5EEAD4"><div class="k">解释 / 排查</div><h3>看不懂的代码让它讲</h3>
+    <ul><li>让它解释一段代码在做什么</li><li>问清会动哪些文件、会不会删除覆盖</li><li>自动跑 CI 告警，问题早发现</li></ul></div>
+  <div class="card" style="--c:#FBBF24"><div class="k">适合谁</div><h3>想把自己的活固化成工具的人</h3>
+    <p>批量改名、整理文件、提取数据、做小工具——这些重复动作，写成脚本就一劳永逸。</p></div>
+  <div class="card" style="--c:#FB7185"><div class="k">安全底线</div><h3>三句话护住你</h3>
+    <p>先看懂再运行；小样本先试；来路不明的代码不跑。它很快，但方向盘在你手里。</p></div>
+</div>`);
+practice('第三期','动手做：让 Codex 写个脚本跑通它','挑一件重复的电脑活，说清三件事：输入是什么、怎么处理、输出成什么。',
+  ['先装好 Codex，按手册一步步来','想一件重复的活（批量改名、整理文件都行）','把右边第一段粘进去，先别让它运行','看懂了，再拿小样本试跑'],
+  ['写一个脚本：读取【某文件夹】里的所有【某类文件】，提取【某字段】，输出成一个表格。先给我脚本，别直接运行，我要先看懂。','这段报错是什么意思？指出是哪一行的问题，给我改好的代码，并说明改了什么。','（安全提醒）来路不明的代码不要直接运行，先看懂它做什么、动了哪些文件。'],
+  ['它先给了脚本，没有自作主张运行','你能看懂这段代码要动哪些文件','小样本上跑通了，才拿去批量'],
+  ['脚本先看懂再运行','小样本跑通过','知道动了哪些文件']);
+add('第三期',`<div class="eb">REAL WORKS / 我做的真实作品</div><h2>这些，都是 AI 做出来的东西</h2>
+<p class="sub">讲一百遍「AI 能落地」，不如现场打开给学员看。主站 + 四个具体作品，点开就能演示——这就是现代上课方式。</p>
+<div id="workShowcase"></div>
+<p class="note">教学用法：每打开一个作品，让学员回答三个问题——它解决了谁的什么问题？用了哪些 AI 能力？换成你的行业能做什么？</p>`);
+
+// 18 三工具联动
+add('第三期',`<div class="eb">MY SITE / 拆开给你看</div><h2>haidashu.com.cn：一个站，六件东西</h2>
+<a href="https://haidashu.com.cn" target="_blank" class="tool"><span class="badge">haidashu.com.cn ↗ 点击打开</span></a>
+<p class="sub" style="margin-top:14px">一个人就是一支队伍——这六件东西，每件都替你把一段活干掉了。</p>
+<div class="cards g3" style="margin-top:20px">
+  <div class="card" style="--c:#FBBF24"><div class="k">01 动脑</div><h3>商业智脑问答</h3><p>不做 AI，做你的商业智脑：算清钱从哪来、公司怎么开、这单接不接。</p></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">02 上手</div><h3>AI 学习系统</h3><p>先干活后学习：四道题摸出你的卡点，不绕弯子。</p></div>
+  <div class="card" style="--c:#5EEAD4"><div class="k">03 动手</div><h3>AI 工具工厂</h3><p>说句人话，当场造出你的专属小工具。</p></div>
+  <div class="card" style="--c:#A78BFA"><div class="k">04 有现成的就用</div><h3>案例库</h3><p>13 个能跑通的原版：中文法律智库、金策、报价助手……点开就能摸。</p></div>
+  <div class="card" style="--c:#34D399"><div class="k">05 拿来就发</div><h3>素材库</h3><p>12 条能直接发的文案：朋友圈 7 条、私信 3 条、结尾和报价单。</p></div>
+  <div class="card" style="--c:#FB7185"><div class="k">06 变现</div><h3>产品体系</h3><p>九个模块一套班子，从免费清单到定制搭建。</p></div>
+</div>
+<p class="note">教学用法：这一页就是「一个人也能做出这么个站」最好的证据。讲完让学员回答——你手上哪六件事，也能做成这样的六件套？</p>`);
+add('第三期',`<div class="eb">INTEGRATION / 综合实战</div><h2>三个工具串成一个流程</h2>
+<p class="sub">复杂任务不是找一个万能工具，是让几个工具配合。</p>
+<div class="cards g3" style="margin-top:24px">
+  <div class="card" style="--c:#5EEAD4"><div class="k">编排</div><h3>WorkBuddy</h3><p>管文件、管步骤、出成品。提取要点→汇总报告→沉淀成模板。</p></div>
+  <div class="card" style="--c:#FBBF24"><div class="k">本地推理</div><h3>DeepSeek Harness</h3><p>批量处理素材，数据不外流。万物皆插件，按需扩展。</p></div>
+  <div class="card" style="--c:#34D399"><div class="k">程序那段</div><h3>Codex</h3><p>写批处理脚本、查错重构。先看懂再运行，注意安全。</p></div>
+</div>
+<div class="point" style="--c:#A78BFA;margin-top:22px"><b>毕业作业</b><span>拿出你自己的一批素材，产出"一份成稿 + 一张清单"，三个工具各用上，说清每步怎么做的、卡在哪、怎么改的。</span></div>`);
+practice('第三期','动手做：毕业作业 · 用自己的材料走完一整遍','这是整门课的毕业作业：拿出看得见的东西，才算真学会。',
+  ['自选一批你自己的原始素材','WorkBuddy 提取要点、汇总成报告','需要本地批量就交给 Harness','需要程序那段让 Codex 补，脚本先小样本验证'],
+  ['我有一批【什么样的素材】，目标是产出【一份成稿 + 一张清单】。请按「提取要点 → 汇总成报告 → 需要程序的地方标注出来」三步走，每步做完告诉我输出是什么，等我确认再往下。','把这份材料按提纲归并，产出带结论和数据的成稿；数字和引用单独列一张表，标出需要我核实的地方。'],
+  ['三个工具你都用了，各干各的部分','产出了一份清单 + 一份成稿','你能说清每一步怎么做的、卡在哪、怎么改的'],
+  ['三工具都用上','有清单 + 成稿','说得出每步做法']);
+
+// 19 排错安全
+add('第三期',`<div class="eb">TROUBLESHOOT / 排错与安全</div><h2>出问题怎么办：按顺序来，别慌</h2>
+<div class="cards g2" style="margin-top:24px">
+  <div class="card" style="--c:#FB7185"><div class="k">四类常见故障</div><h3>先看现象对号入座</h3>
+    <ul><li>任务中断：看过程区，缩小区块重跑</li><li>乱码／格式错：明确指定编码和格式</li><li>模型加载失败：核对显存与文件完整性</li><li>卡顿闪退：关掉并发，看资源占用</li></ul></div>
+  <div class="card" style="--c:#34D399"><div class="k">固定排查顺序</div><h3>别跳步</h3>
+    <ul><li>先确认是不是环境问题</li><li>再确认是不是你的输入问题</li><li>最后才怀疑是模型问题</li><li>三条底线：资料不外传、AI 产出人工审、脚本小样本先跑</li></ul></div>
+</div>`);
+
+// 20 结尾
+add('第三期',`<div class="eb">CASE BANK / 案例库</div><h2>100 种用 AI 赚钱的方法，挑一条今天动手</h2>
+<p class="sub">10 大类，每条写清干什么、三步怎么做、第一笔钱从哪来、最容易栽的坑。不会技术、没团队也能挑一条。</p>
+<div class="cards g5" style="margin-top:24px">
+  <div class="card" style="--c:#FBBF24"><div class="k">01</div><h3>内容代做</h3><p>写稿、剪片、做号</p></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">02</div><h3>知识付费</h3><p>把跑通的方法做成课</p></div>
+  <div class="card" style="--c:#5EEAD4"><div class="k">03</div><h3>效率工具</h3><p>给小店做小应用</p></div>
+  <div class="card" style="--c:#A78BFA"><div class="k">04</div><h3>本地服务</h3><p>帮实体店做线上</p></div>
+  <div class="card" style="--c:#34D399"><div class="k">05</div><h3>垂直咨询</h3><p>法律、财务、教培</p></div>
+  <div class="card" style="--c:#FB7185"><div class="k">06</div><h3>电商文案</h3><p>详情页、主图、直播脚本</p></div>
+  <div class="card" style="--c:#FBBF24"><div class="k">07</div><h3>数据整理</h3><p>报表、对账、清洗</p></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">08</div><h3>翻译改写</h3><p>外贸、跨境、本地化</p></div>
+  <div class="card" style="--c:#5EEAD4"><div class="k">09</div><h3>招聘外包</h3><p>JD、题库、初筛</p></div>
+  <div class="card" style="--c:#A78BFA"><div class="k">10</div><h3>交付陪跑</h3><p>带着别人跑一遍</p></div>
+</div>
+<p class="note">100 条完整版在 haidashu.com.cn 的案例库，点开单独看。课上只需要让大家挑一条——挑完就能动手。</p>`);
+
+add('收尾前',`<div class="eb">HOMEWORK / 每期作业</div><h2>三期作业：学完一期，交一样看得见的东西</h2>
+<p class="sub">不交作业等于没学。每期只要求一样成品，做完就算过关。</p>
+<div class="cards g3" style="margin-top:24px">
+  <div class="card" style="--c:#5EEAD4"><div class="k">第一期作业</div><h3>一张清单</h3>
+    <ul><li>列出你手上重复 3 次以上的活</li><li>分成「它能干／你拍板」两栏</li><li>挑一件这周真的开跑</li></ul></div>
+  <div class="card" style="--c:#7DD3FC"><div class="k">第二期作业</div><h3>三个跑通的任务</h3>
+    <ul><li>WorkBuddy：合并一次 Excel 出新表</li><li>马维斯：查一次电脑配置或找文件</li><li>Harness：装 3 个插件并试通一个</li></ul></div>
+  <div class="card" style="--c:#A78BFA"><div class="k">第三期作业</div><h3>一份成稿 + 一张清单</h3>
+    <ul><li>用自己的素材走完三工具联动</li><li>产出一份成稿、一张数据清单</li><li>说清每步做法、卡在哪、怎么改</li></ul></div>
+</div>`);
+add('收尾',`<div class="center">
+  <div class="eb" style="margin-bottom:28px">THE END / 收尾</div>
+  <h1 style="font-size:clamp(38px,5vw,68px)">把重复的事交给 AI</h1>
+  <div class="lead" style="font-size:clamp(20px,2.4vw,32px)">你干要负责的活</div>
+  <div style="margin-top:40px;color:var(--muted);font-size:16px;line-height:2;text-align:center">
+    一个人就是一支队伍——不是你会所有工具，是你知道让谁干什么。<br>
+    不要追着钱跑，要追着"别人不知道的事"跑。<br>
+    先让自己值钱，再谈赚钱。
+  </div>
+  <div style="margin-top:44px" class="mini-tags"><span>课程答疑</span><span>案例复用</span><span>后续更新</span></div>
+</div>`);
+
+// ---------- 渲染（防御式：核心翻页优先，数据填充各自兜底）----------
+const _errors=[];
+function safe(label,fn){try{fn()}catch(e){_errors.push(label+':'+e.message)}}
+
+const stage=document.getElementById('stage');
+
+// 1) 先生成所有 slide（核心）
+S.forEach((s,i)=>{
+  const d=document.createElement('div');d.className='slide';d.dataset.i=i;
+  d.innerHTML=s.html;stage.appendChild(d);
+});
+const slides=[...document.querySelectorAll('.slide')];
+document.getElementById('total').textContent=slides.length;
+let cur=0;
+function go(n){
+  n=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('active',i===n));
+  cur=n;
+  document.getElementById('cur').textContent=n+1;
+  document.getElementById('bar').style.width=((n+1)/slides.length*100)+'%';
+  document.getElementById('phaseChip').textContent=S[n].phase;
+  document.getElementById('prev').disabled=n===0;
+  document.getElementById('next').disabled=n===slides.length-1;
+  slides[n].scrollTop=0;
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('btnToc').onclick=()=>go(1);
+document.getElementById('btnFull').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  if(e.key.toLowerCase()==='f'){document.getElementById('btnFull').click()}
+  if(e.key==='Home'){go(0)}if(e.key==='End'){go(slides.length-1)}
+});
+go(0);
+
+// 2) 数据填充（失败不影响翻页）
+const cmp=[
+  ['WorkBuddy<br><span style="font-size:12px;color:#7DD3FC;font-weight:400">腾讯</span>','全场景 AI 工作台','一句话下任务，自己拆步骤、调工具，交付完整成果','写文档做分析、查资料出报告、自动做 PPT、建网站应用、批量整理本地文件','100+ 领域专家、多模型、打通腾讯办公生态'],
+  ['马维斯 Marvis<br><span style="font-size:12px;color:#7DD3FC;font-weight:400">腾讯</span>','操作系统级 AI 管家','把整台电脑变成能对话的对象，一句话调用、查找、调整系统设置','查配置清垃圾、按内容搜文件、改设置修网络、监控机票、手机远程接管电脑','预置 6 个 Agent、隐私模式文件 0 上传、跨端协同'],
+  ['豆包<br><span style="font-size:12px;color:#7DD3FC;font-weight:400">字节跳动</span>','全民级 AI 助手','写作、PPT、数据分析、画图视频、深度调研，还能操作电脑','写周报方案、一句话出 PPT、传表格出图表、生海报视频、定时查资料','中文体验顺、多端同步、1.5 亿月活、上手零门槛'],
+  ['DeepSeek Harness<br><span style="font-size:12px;color:#7DD3FC;font-weight:400">深度求索</span>','开源 AI 智能体框架','万物皆插件：给大模型装上手脚，模型无关、一切皆插件','办公整理、写代码改仓库、查资料核对来源、跑后台任务、装插件扩展','MIT 开源、3 万+ 插件、全程轨迹可查、能换 40 家模型'],
+  ['Codex<br><span style="font-size:12px;color:#7DD3FC;font-weight:400">OpenAI</span>','AI 编程智能体','端到端搞软件：从需求、写代码到测试审查交付','做功能、改重构、补测试、查性能、审代码、自动跑 CI 告警','多智能体并行、角色插件与技能、IDE/命令行/网页都能用']
+];
+safe('cmp',()=>{
+  let h='';
+  for(let i=0;i<cmp.length;i++){
+    h+='<tr style="border-bottom:1px solid var(--line);background:'+(i%2?'rgba(255,255,255,.02)':'transparent')+'">';
+    for(let j=0;j<cmp[i].length;j++){
+      h+='<td style="padding:11px 11px;vertical-align:top;line-height:1.5;color:'+(j===0?'#fff':'var(--text)')+';font-weight:'+(j===0?700:400)+'">'+cmp[i][j]+'</td>';
+    }
+    h+='</tr>';
+  }
+  document.getElementById('cmpBody').innerHTML=h;
+});
+safe('tools',()=>{
+  let h='';
+  Object.keys(TOOL).forEach(k=>{
+    const t=TOOL[k];
+    h+='<a href="'+t.url+'" target="_blank" rel="noopener" class="tool"><div class="card" style="--c:'+t.c+';height:100%">'+
+       '<div class="k">'+t.from+'</div><h3>'+t.name+'</h3>'+
+       '<ul>'+t.pts.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+       '<div class="curl" style="color:'+t.c+'">↗ '+t.url.replace('https://','')+'</div></div></a>';
+  });
+  document.getElementById('toolCards').innerHTML=h;
+});
+const SKILLS=[
+['find-skills','找技能','帮我找适合做数据整理和网页抓取的技能，推荐最适合新手的 3 个，说明适用场景和装法。'],
+['agent-browser','浏览器操作','打开目标网页，提取核心信息，按标题／链接／摘要整理成清单，输出可复制结果。'],
+['skill-creator','造技能','帮我创建一个用于公众号选题整理的技能，能提炼标题方向、目标人群、内容结构，输出统一格式。'],
+['self-improving','自进化','根据历史任务结果持续优化输出格式；发现我反复改同类内容，自动总结偏好并调整后续输出。'],
+['memory-setup','记忆配置','请为我配置长期记忆：我的角色是【你的身份】，常用场景是【你的活】，输出风格简洁实用。'],
+['humanizer-zh','去 AI 味','把下面这段 AI 文案改得更自然、口语化，保持原意，语气亲切，适合公众号或通知。'],
+['skill-scanner','技能体检','请对我的技能做体检：检查运行状态、报错原因、兼容问题，给出修复建议和优化方案。'],
+['summarize','长文摘要','请对这份文档做摘要：提炼核心观点、关键数据、主要结论、行动建议，用条理清晰的要点列出。'],
+['Web Search','联网搜索','围绕【主题】联网搜索最新信息，汇总核心观点和参考链接，注明来源，整理成表格。'],
+['guizang PPT','网页 PPT','把这份提纲做成一份网页 PPT，风格简洁，每页一个观点，重点内容高亮。'],
+['Agent-Reach','跨平台搜','围绕【主题】在知乎、公众号、行业网站批量搜索，汇总观点、案例和链接，整理成表格。'],
+['Web Access','浏览器扩展','给浏览器加网页总结扩展：打开任意文章后，一键提取核心内容并生成简要摘要。']
+];
+const sklCard=s=>'<div class="skl"><div class="skl-h"><span class="skl-nm">'+s[0]+
+  '</span><span class="skl-tg">'+s[1]+'</span></div><div class="skl-cp">'+s[2]+'</div></div>';
+safe('skills',()=>{
+  document.getElementById('skillTags1').innerHTML=SKILLS.slice(0,6).map(sklCard).join('');
+  document.getElementById('skillTags2').innerHTML=SKILLS.slice(6).map(sklCard).join('');
+});
+safe('works',()=>{
+  const main=WORKS.filter(w=>w.wide)[0];
+  const rest=WORKS.filter(w=>!w.wide);
+  let bh='';
+  if(main){
+    bh='<a class="work-banner" href="'+main.url+'" target="_blank" rel="noopener">'+
+       '<span class="wb-icon" style="color:'+main.c+'">'+main.icon+'</span>'+
+       '<div><h3>'+main.name+'</h3><p>'+main.desc+'</p></div>'+
+       '<span class="wb-open">↗ 打开演示</span></a>';
+  }
+  let h='';
+  rest.forEach(w=>{
+    const link=w.url?'<a class="open" href="'+w.url+'" target="_blank" rel="noopener">↗ 打开演示</a>'
+      :'<a class="open" href="javascript:void(0)" onclick="openOnepass()">↗ 点开看效果</a>';
+    h+='<div class="work"><div class="thumb" style="background:linear-gradient(135deg,'+w.c+'22,#0B1020);color:'+w.c+'">'+
+       '<span class="status '+(w.status==='live'?'st-live':'st-local')+'">'+w.statusText+'</span>'+
+       w.icon+'<span>'+w.tag+'</span></div>'+
+       '<div class="body"><h3>'+w.name+'</h3><p>'+w.desc+'</p>'+link+'</div></div>';
+  });
+  document.getElementById('workShowcase').innerHTML=bh+'<div class="work-grid">'+h+'</div>';
+});
+
+/* ===== 应用直达 ===== */
+safe('apps',()=>{
+  let h='';
+  APPS.forEach((a,i)=>{
+    const manLink = a.man>=0
+      ? '<a href="javascript:void(0)" onclick="openPdf('+a.man+')">📕 操作手册</a>'
+      : '<a href="javascript:void(0)" style="opacity:.45;cursor:default">📕 暂无手册</a>';
+    h+='<div class="app-c" style="border-color:'+a.c+'55">'+
+       '<div class="ai" style="color:'+a.c+'">'+a.i+'</div>'+
+       '<h3>'+a.n+'</h3><p>'+a.say+'</p>'+
+       '<a class="hot" href="'+a.site+'" target="_blank" rel="noopener">↗ 打开官网</a>'+
+       manLink+'</div>';
+  });
+  document.getElementById('appGrid').innerHTML=h;
+});
+
+/* ===== 操作手册中心 ===== */
+safe('manual',()=>{
+  let h='';
+  MANUALS.forEach((m,i)=>{
+    h+='<div class="man-c" style="border-color:'+m.c+'55">'+
+       '<h3 style="color:'+m.c+'">'+m.name+'</h3>'+
+       '<div class="meta">'+m.meta+'</div>'+
+       '<ol>'+m.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+       '<a class="man-btn g" href="'+pdfHref(i)+'" target="_blank" rel="noopener">📕 打开 PDF 照着做</a>'+
+       '</div>';
+  });
+  document.getElementById('manGrid').innerHTML=h;
+});
+
+/* ===== 100 条提示词总库 ===== */
+let PM_VIEW=[], PM_CAT='全部';
+function pmToast(msg){
+  const t=document.getElementById('pmToast'); if(!t) return;
+  t.textContent=msg; t.style.opacity='1'; t.style.transform='translateX(-50%) translateY(0)';
+  clearTimeout(window.__pmT); window.__pmT=setTimeout(()=>{t.style.opacity='0';
+    t.style.transform='translateX(-50%) translateY(20px)';},1400);
+}
+function pmRender(){
+  const q=(document.getElementById('pmSearch').value||'').trim();
+  PM_VIEW=P_LIB.filter(x=>(PM_CAT==='全部'||x[0]===PM_CAT)&&(!q||(x[0]+x[1]+x[2]).indexOf(q)>=0));
+  document.getElementById('pmList').innerHTML=PM_VIEW.length?PM_VIEW.map((p,i)=>
+    '<div class="pm" onclick="pmCopy('+i+')"><div class="pm-c">'+p[0]+' · '+p[1]+'</div>'+
+    '<div class="pm-t">'+p[2]+'</div><div class="pm-hint">点一下复制</div></div>').join('')
+    :'<div style="color:var(--dim);font-size:15px;padding:20px">没搜到，换个词试试</div>';
+  document.getElementById('pmCount').textContent='当前 '+PM_VIEW.length+' 条 / 共 '+P_LIB.length+' 条';
+}
+function pmOpen(cat){
+  PM_CAT=cat;
+  const box=document.getElementById('pmChips');
+  if(box){ box.querySelectorAll('.pm-chip').forEach(c=>c.classList.toggle('on', c.dataset.c===cat)); }
+  jumpKey('PMLIB');
+  pmRender();
+}
+function pmPick(el){
+  document.querySelectorAll('.pm-chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on'); PM_CAT=el.dataset.c; pmRender();
+}
+function pmCopy(i){
+  const txt=PM_VIEW[i][2];
+  const ok=()=>{pmToast('已复制，去粘吧 ✓');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok).catch(()=>pmFallback(txt,ok));
+  }else{pmFallback(txt,ok);}
+}
+function pmFallback(txt,cb){
+  const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy');cb();}catch(e){pmToast('复制失败，手动选一下文字');}
+  document.body.removeChild(ta);
+}
+safe('prompts',()=>{
+  const cats=['全部'].concat([...new Set(P_LIB.map(x=>x[0]))]);
+  document.getElementById('pmChips').innerHTML=cats.map(c=>
+    '<span class="pm-chip'+(c==='全部'?' on':'')+'" data-c="'+c+'" onclick="pmPick(this)">'+c+'</span>').join('');
+  pmRender();
+});
+
+const tocItems=[
+  ['01','大模型基础 + AI 能干什么','大模型到底是啥'],
+  ['02','五个工具横向对比','五个工具，一人顶一支队伍'],
+  ['03','马维斯：管电脑 + 实操','马维斯：把整台电脑'],
+  ['04','WorkBuddy：让文件开口 + 实操','WorkBuddy：三条铁律'],
+  ['05','必装 Skill + 五句可抄','WorkBuddy 必装 12 个 Skill'],
+  ['06','Harness：万物皆插件','DeepSeek Harness：给大模型'],
+  ['07','Codex：不会写代码也能用','Codex：不会写代码'],
+  ['08','我的真实作品展示','这些，都是 AI 做出来的东西'],
+  ['09','主站六件套 + 案例库','haidashu.com.cn：一个站'],
+  ['10','综合联动 + 排错 + 作业','三个工具串成一个流程'],
+  ['11','应用直达 + 界面图解','五个工具，一键直达'],
+  ['12','三本对照抄版手册','三本对照抄版手册']
+];
+safe('toc',()=>{
+  document.getElementById('tocGrid').innerHTML=tocItems.map(t=>
+    '<a onclick="go('+S.findIndex(x=>x.html.indexOf(t[2])>=0)+')"><div class="no">'+t[0]+'</div><div><h3>'+t[1]+'</h3><p>点击跳到这一页</p></div></a>').join('');
+});
+if(_errors.length)document.title='[部分填充失败:'+_errors.join('|')+']';
+</script>
+</body>
+</html>
