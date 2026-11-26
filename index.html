@@ -40,7 +40,10 @@
   .brand small{color:var(--dim);font-weight:400;font-size:12px;margin-left:6px}
   .h-actions{display:flex;gap:10px;align-items:center}
   .chip{font-family:var(--mono);font-size:11px;color:var(--blue);border:1px solid var(--line);
-    padding:6px 12px;border-radius:20px;letter-spacing:.5px}
+    padding:6px 12px;border-radius:20px;letter-spacing:.5px;
+    background:rgba(255,255,255,.055);line-height:1.5}
+  button.chip{color:var(--muted);cursor:pointer;transition:.18s}
+  button.chip:hover{background:rgba(255,163,95,.16);border-color:#FFA35F;color:#FFD48A}
   #kouChip{white-space:nowrap;flex-shrink:0}
   .icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--card);
     color:var(--text);cursor:pointer;font-size:16px;display:grid;place-items:center;transition:.2s}
@@ -288,8 +291,110 @@
   .slide .eb{color:#FFAE7E}
 
 
-  /* 章节过渡页 */
-  .chapter{display:flex;flex-direction:column;justify-content:center;height:100%;max-width:960px}
+
+  /* ===== 案例预览弹层（点开就能看，不用下载） ===== */
+  .case-modal{position:fixed;inset:0;z-index:1000;background:rgba(10,6,20,.98);display:none;flex-direction:column}
+  .case-modal.show{display:flex}
+  .case-bar{height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+    padding:0 24px;border-bottom:1px solid rgba(255,150,215,.2);
+    background:linear-gradient(180deg,rgba(46,30,74,.96),rgba(28,19,52,.92));color:#FFF7F2;font-size:15px}
+  .case-bar b{color:#FFA35F}
+  .case-pg{font-family:var(--mono);font-size:14px;color:#B8A6D0}
+  .case-pg b{color:#FFA35F;font-size:17px}
+  .case-close{background:rgba(255,255,255,.08);border:1px solid rgba(255,150,215,.3);color:#FFF7F2;
+    padding:8px 18px;border-radius:9px;cursor:pointer;font-size:13.5px;font-family:inherit}
+  .case-close:hover{border-color:#FF7FC4;color:#FF7FC4}
+  .case-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;min-height:0}
+  .case-stage .pv{position:relative;width:100%;max-width:1280px;aspect-ratio:16/9;background:#fff;
+    overflow:hidden;container-type:size;--u:1cqw;border-radius:6px;box-shadow:0 22px 70px rgba(0,0,0,.62)}
+  .case-stage .pv p{margin:0}
+  .case-nav{height:58px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+    padding:0 24px;border-top:1px solid rgba(255,150,215,.16)}
+  .case-nav button{background:var(--card);border:1px solid var(--line);color:var(--text);
+    padding:9px 22px;border-radius:9px;cursor:pointer;font-size:14.5px;font-family:inherit}
+  .case-nav button:hover{border-color:#FFA35F;color:#FFA35F}
+  .case-nav button:disabled{opacity:.3;cursor:not-allowed}
+  .case-hint{font-size:12.5px;color:#8A78A8}
+
+  /* 案例卡（缩略图 + 标题） */
+  .case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+  .case-card{border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden;
+    cursor:pointer;transition:.22s;display:flex;flex-direction:column}
+  .case-card:hover{border-color:#FF7FC4;transform:translateY(-3px);box-shadow:0 16px 44px rgba(0,0,0,.45)}
+  .case-thumb{aspect-ratio:16/9;background:#111;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;container-type:size;--u:1cqw}
+  .case-thumb .pv2{position:relative;width:100%;height:100%;overflow:hidden;container-type:size;--u:1cqw}
+  .case-thumb p{margin:0}
+  .case-body{padding:14px 16px;flex:1;display:flex;flex-direction:column}
+  .case-body h3{font-size:16.5px;color:var(--white);line-height:1.4;margin-bottom:6px}
+  .case-body .cmeta{font-size:12.5px;color:var(--dim);font-family:var(--mono);margin-bottom:10px}
+  .case-body .cgo{margin-top:auto;font-size:13.5px;color:#FFA35F;font-weight:600}
+
+  /* 企业能力表 */
+  .cap-table{width:100%;border-collapse:collapse;font-size:15px;margin-top:18px}
+  .cap-table th{text-align:left;padding:12px 14px;background:#3A2A58;color:#FFD48A;
+    font-weight:600;border-bottom:1px solid var(--line)}
+  .cap-table td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);line-height:1.6;vertical-align:top}
+  .cap-table td:first-child{color:var(--white);font-weight:600;width:29%;white-space:nowrap}
+  .cap-table tr:hover td{background:rgba(255,163,95,.05)}
+
+  /* 100 种活 */
+  .hustle-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .hustle-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin-top:16px}
+  .hz{border:1px solid var(--line);background:var(--card);border-radius:11px;padding:11px 14px;
+    display:flex;gap:10px;align-items:flex-start;transition:.15s}
+  .hz:hover{border-color:#FFA35F}
+  .hz .hn{font-family:var(--mono);font-size:11px;color:#8A78A8;flex-shrink:0;padding-top:2px;width:24px}
+  .hz .ht{font-size:14.5px;color:var(--white);font-weight:600;line-height:1.4}
+  .hz .hd{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+
+  /* ===== 图册墙（十二本配图册） ===== */
+  .diary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:12px;margin-top:18px}
+  .diary-card{border:1px solid var(--line);background:var(--card);border-radius:13px;overflow:hidden;
+    cursor:pointer;transition:.22s;display:flex;flex-direction:column}
+  .diary-card:hover{border-color:#FF7FC4;transform:translateY(-4px);box-shadow:0 18px 46px rgba(0,0,0,.5)}
+  .dc-cover{aspect-ratio:4/5;background:#0F0A1C;position:relative;overflow:hidden}
+  .dc-cover img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .dc-n{position:absolute;right:7px;bottom:7px;background:rgba(12,7,22,.84);
+    border:1px solid rgba(255,150,215,.32);color:#FFD48A;font-family:var(--mono);
+    font-size:11px;padding:2px 8px;border-radius:20px}
+  .dc-idx{position:absolute;left:0;top:0;background:linear-gradient(135deg,#FFA35F,#FF7A4D);
+    color:#2A1035;font-family:var(--mono);font-size:11px;font-weight:700;
+    padding:3px 9px;border-radius:0 0 10px 0}
+  .dc-body{padding:9px 11px 12px}
+  .dc-body h3{font-size:13px;line-height:1.42;color:var(--white);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dc-tag{font-size:10.5px;color:#FFA35F;font-family:var(--mono);margin-top:4px}
+  .diary-modal .case-stage{padding:14px;overflow:auto}
+  .dstage{height:100%;display:flex;align-items:center;justify-content:center;width:100%}
+  .dstage img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;
+    box-shadow:0 22px 70px rgba(0,0,0,.62);background:#fff;cursor:zoom-in}
+  .dstage.zoom{display:block;height:auto;text-align:center;padding:4px 0}
+  .dstage.zoom img{max-width:none;max-height:none;width:100%;height:auto;cursor:zoom-out}
+  .dstage .dloading{color:#8A78A8;font-size:14px}
+
+  /* 教学页里插的图册小横条 */
+  .dstrip{display:flex;align-items:center;gap:14px;margin:16px 0 2px;padding:10px 14px 10px 10px;
+    max-width:820px;border:1px solid rgba(255,150,215,.22);border-radius:12px;
+    background:linear-gradient(100deg,rgba(255,163,95,.09),rgba(255,127,196,.05));
+    cursor:pointer;transition:.18s}
+  .dstrip:hover{border-color:#FFA35F;transform:translateX(3px)}
+  .dstrip img{width:104px;aspect-ratio:4/5;object-fit:cover;object-position:top center;
+    border-radius:6px;background:#0F0A1C;box-shadow:0 6px 18px rgba(0,0,0,.5);flex-shrink:0}
+  .dstrip .ds-t{font-size:13px;color:var(--muted);line-height:1.55;min-width:0}
+  .dstrip .ds-t b{display:block;font-size:15px;color:#FFD48A;margin-bottom:4px}
+  .dstrip .ds-go{margin-left:auto;font-size:13px;color:#FFA35F;font-weight:700;white-space:nowrap}
+
+  /* 底栏浮动图册入口（每页跟着换，不挡正文） */
+  .float-book{display:none;align-items:center;gap:7px;padding:5px 13px 5px 6px;border-radius:22px;
+    border:1px solid rgba(255,150,215,.38);background:linear-gradient(120deg,rgba(62,40,100,.97),rgba(38,23,68,.97));
+    color:#FFD48A;font-family:inherit;font-size:12.5px;cursor:pointer;transition:.18s;white-space:nowrap}
+  .float-book:hover{border-color:#FFA35F;transform:translateY(-1px)}
+  .float-book img{width:19px;height:24px;object-fit:cover;border-radius:3px;display:block}
+  .fbico{color:#FFA35F;font-size:15px;line-height:1}
+  .float-book b{color:#FFA35F;font-family:var(--mono);font-size:12px}
+
+  /* 章节过渡页 */  .chapter{display:flex;flex-direction:column;justify-content:center;height:100%;max-width:960px}
   .ch-num{font-family:var(--mono);font-size:13px;letter-spacing:5px;color:#FF9EDB;margin-bottom:20px;
     display:flex;align-items:center;gap:12px}
   .ch-num::after{content:'';flex:0 0 60px;height:1px;background:linear-gradient(90deg,#FF9EDB,transparent)}
@@ -424,7 +529,7 @@
 
   /* 窄屏：收起两个内容跳转 chip，保证关卡和翻页不被挤 */
   @media (max-width:1080px){
-    .h-actions .chip:nth-child(4),.h-actions .chip:nth-child(5){display:none}
+    .h-actions .chip:nth-child(4),.h-actions .chip:nth-child(5),.h-actions .chip:nth-child(6){display:none}
   }
   /* 窄屏：内容区收紧、三栏改单栏，保证字能看清 */
   @media (max-width:900px){
@@ -446,6 +551,7 @@
       <span class="chip" id="phaseChip">第一期</span>
       <button class="chip" style="cursor:pointer" title="关卡地图" onclick="jumpGate()">关卡地图</button>
       <button class="chip" style="cursor:pointer" title="100 条提示词" onclick="jumpKey('PMLIB')">100 条提示词</button>
+      <button class="chip" style="cursor:pointer" title="十二本图册" onclick="jumpKey('DIARY')">12 本图册</button>
       <button class="chip" style="cursor:pointer" title="三本操作手册" onclick="go(S.findIndex(x=>x.html.indexOf('三本照抄版说明书')>=0))">操作手册</button>
       <button class="icon-btn" id="btnToc" title="目录">☰</button>
       <button class="icon-btn" id="btnFull" title="全屏">⛶</button>
@@ -460,8 +566,37 @@
       <button id="next">下一页 ›</button>
     </div>
     <span class="hint">键盘 ← → 翻页 · 空格下一页 · F 全屏</span>
+    <button class="float-book" id="floatBook"></button>
     <span class="foot-brand">海大叔 AI 新媒体工作室</span>
   </footer>
+</div>
+
+<div class="case-modal" id="caseModal">
+  <div class="case-bar">
+    <span id="caseTitle">案例</span>
+    <span class="case-pg">第 <b id="caseCur">1</b> / <span id="caseTot">1</span> 页</span>
+    <button class="case-close" onclick="caseClose()">关闭 ✕</button>
+  </div>
+  <div class="case-stage" id="caseStage"></div>
+  <div class="case-nav">
+    <button id="casePrev" onclick="caseGo(-1)">‹ 上一页</button>
+    <span class="case-hint">键盘 ← → 翻页 · Esc 关闭 · 原件在「真实案例-海大叔」文件夹</span>
+    <button id="caseNext" onclick="caseGo(1)">下一页 ›</button>
+  </div>
+</div>
+
+<div class="case-modal diary-modal" id="diaryModal">
+  <div class="case-bar">
+    <span id="diaryTitle">图册</span>
+    <span class="case-pg">第 <b id="diaryCur">1</b> / <span id="diaryTot">1</span> 页</span>
+    <button class="case-close" onclick="diaryClose()">关闭 ✕</button>
+  </div>
+  <div class="case-stage" id="diaryStage"></div>
+  <div class="case-nav">
+    <button id="diaryPrev" onclick="diaryGo(-1)">‹ 上一页</button>
+    <span class="case-hint">键盘 ← → 翻页 · Esc 关闭 · 图册在「日记图册」文件夹</span>
+    <button id="diaryNext" onclick="diaryGo(1)">下一页 ›</button>
+  </div>
 </div>
 
 <div class="demo-modal" id="demoModal">
@@ -472,6 +607,8 @@
   <iframe id="demoFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
 </div>
 
+<script src="案例预览/cases.js"></script>
+<script src="日记图册/diary.js"></script>
 <script>
 const ONEPASS_B64="PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9InpoLUNOIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xIj4KPHRpdGxlPua1t+Wkp+WPlOWHuueJh+WPsCDCtyDlt6XkvZzlj7Dljp/lnos8L3RpdGxlPgo8c3R5bGU+CiAgOnJvb3R7LS1iZzojZjVmN2ZhOy0tY2FyZDojZmZmOy0tbGluZTojZTNlOGVmOy0taW5rOiMxZjI5Mzc7LS1zdWI6IzZiNzI4MDstLWJsdWU6IzI1NjNlYjstLWFtYmVyOiNiNDUzMDk7LS1ncmVlbjojMTU4MDNkOy0tcmVkOiNiOTFjMWN9CiAgKntib3gtc2l6aW5nOmJvcmRlci1ib3h9CiAgYm9keXttYXJnaW46MDtiYWNrZ3JvdW5kOnZhcigtLWJnKTtjb2xvcjp2YXIoLS1pbmspO2ZvbnQ6MTVweC8xLjcgLWFwcGxlLXN5c3RlbSwiUGluZ0ZhbmcgU0MiLCJIaXJhZ2lubyBTYW5zIEdCIixzYW5zLXNlcmlmfQogIC53cmFwe21heC13aWR0aDoxMTIwcHg7bWFyZ2luOjAgYXV0bztwYWRkaW5nOjI2cHggMjBweCA2MHB4fQogIGhlYWRlcntkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2dhcDoxNnB4O2ZsZXgtd3JhcDp3cmFwO21hcmdpbi1ib3R0b206MThweH0KICBoMXtmb250LXNpemU6MjJweDttYXJnaW46MDtsZXR0ZXItc3BhY2luZzouNXB4fQogIC50YWd7YmFja2dyb3VuZDojZWVmMmZmO2NvbG9yOiMzNzMwYTM7Ym9yZGVyOjFweCBzb2xpZCAjYzdkMmZlO2JvcmRlci1yYWRpdXM6OTk5cHg7cGFkZGluZzozcHggMTJweDtmb250LXNpemU6MTJweH0KICAubm90aWNle2JhY2tncm91bmQ6I2ZmZmJlYjtib3JkZXI6MXB4IHNvbGlkICNmY2QzNGQ7Ym9yZGVyLWxlZnQ6NHB4IHNvbGlkICNmNTllMGI7Ym9yZGVyLXJhZGl1czo4cHg7cGFkZGluZzoxMnB4IDE2cHg7Zm9udC1zaXplOjEzcHg7Y29sb3I6Izc4MzUwZjttYXJnaW4tYm90dG9tOjIwcHh9CiAgLmdyaWR7ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczoxLjM1ZnIgMWZyO2dhcDoxOHB4O2FsaWduLWl0ZW1zOnN0YXJ0fQogIEBtZWRpYShtYXgtd2lkdGg6ODYwcHgpey5ncmlke2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnJ9fQogIC5jYXJke2JhY2tncm91bmQ6dmFyKC0tY2FyZCk7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjEycHg7cGFkZGluZzoyMHB4O2JveC1zaGFkb3c6MCAxcHggM3B4IHJnYmEoMTYsMjQsNDAsLjA0KX0KICAuY2FyZCBoMntmb250LXNpemU6MTZweDttYXJnaW46MCAwIDE0cHh9CiAgbGFiZWx7ZGlzcGxheTpibG9jaztmb250LXNpemU6MTNweDtjb2xvcjp2YXIoLS1zdWIpO21hcmdpbjoxMnB4IDAgNXB4fQogIHRleHRhcmVhLHNlbGVjdCxpbnB1dHt3aWR0aDoxMDAlO2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7Ym9yZGVyLXJhZGl1czo4cHg7cGFkZGluZzoxMHB4IDEycHg7Zm9udDppbmhlcml0O2JhY2tncm91bmQ6I2ZmZjtjb2xvcjp2YXIoLS1pbmspfQogIHRleHRhcmVhe21pbi1oZWlnaHQ6MTMycHg7cmVzaXplOnZlcnRpY2FsfQogIC5yb3d7ZGlzcGxheTpmbGV4O2dhcDoxMHB4O2FsaWduLWl0ZW1zOmNlbnRlcjtmbGV4LXdyYXA6d3JhcH0KICAucm93Pip7ZmxleDoxfQogIGJ1dHRvbntmb250OmluaGVyaXQ7Ym9yZGVyOjA7Ym9yZGVyLXJhZGl1czo4cHg7cGFkZGluZzoxMXB4IDE4cHg7Y3Vyc29yOnBvaW50ZXJ9CiAgLnByaW1hcnl7YmFja2dyb3VuZDp2YXIoLS1ibHVlKTtjb2xvcjojZmZmO2ZvbnQtd2VpZ2h0OjYwMH0KICAucHJpbWFyeTpob3ZlcntiYWNrZ3JvdW5kOiMxZDRlZDh9CiAgLmdob3N0e2JhY2tncm91bmQ6I2YxZjVmOTtjb2xvcjp2YXIoLS1pbmspO2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSl9CiAgLnByaWNle2Rpc3BsYXk6ZmxleDtqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjthbGlnbi1pdGVtczpiYXNlbGluZTtib3JkZXItdG9wOjFweCBkYXNoZWQgdmFyKC0tbGluZSk7bWFyZ2luLXRvcDoxNnB4O3BhZGRpbmctdG9wOjE0cHh9CiAgLnByaWNlIGJ7Zm9udC1zaXplOjIycHg7Y29sb3I6dmFyKC0tYW1iZXIpfQogIC5iYWx7Zm9udC1zaXplOjMwcHg7Zm9udC13ZWlnaHQ6NzAwO2NvbG9yOnZhcigtLWdyZWVuKTtsZXR0ZXItc3BhY2luZzouNXB4fQogIC50aWVyc3tkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOnJlcGVhdCgzLDFmcik7Z2FwOjhweDttYXJnaW46MTJweCAwfQogIC50aWVycyBidXR0b257YmFja2dyb3VuZDojZjhmYWZjO2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7Y29sb3I6dmFyKC0taW5rKX0KICAudGllcnMgYnV0dG9uOmhvdmVye2JvcmRlci1jb2xvcjp2YXIoLS1ibHVlKX0KICB0YWJsZXt3aWR0aDoxMDAlO2JvcmRlci1jb2xsYXBzZTpjb2xsYXBzZTtmb250LXNpemU6MTNweH0KICB0aCx0ZHt0ZXh0LWFsaWduOmxlZnQ7cGFkZGluZzo4cHggNnB4O2JvcmRlci1ib3R0b206MXB4IHNvbGlkIHZhcigtLWxpbmUpfQogIHRoe2NvbG9yOnZhcigtLXN1Yik7Zm9udC13ZWlnaHQ6NTAwfQogIC5tdXRlZHtjb2xvcjp2YXIoLS1zdWIpO2ZvbnQtc2l6ZToxMnB4fQogIC5va3tjb2xvcjp2YXIoLS1ncmVlbil9Lndhcm57Y29sb3I6dmFyKC0tcmVkKX0KICBkZXRhaWxze21hcmdpbi10b3A6MThweH0KICBzdW1tYXJ5e2N1cnNvcjpwb2ludGVyO2ZvbnQtd2VpZ2h0OjYwMDtwYWRkaW5nOjEwcHggMH0KICAua3Bpe2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KDQsMWZyKTtnYXA6MTBweDttYXJnaW46MTJweCAwfQogIC5rcGkgZGl2e2JhY2tncm91bmQ6I2Y4ZmFmYztib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JvcmRlci1yYWRpdXM6OHB4O3BhZGRpbmc6MTJweDt0ZXh0LWFsaWduOmNlbnRlcn0KICAua3BpIHNwYW57ZGlzcGxheTpibG9jaztmb250LXNpemU6MTJweDtjb2xvcjp2YXIoLS1zdWIpfQogIC5rcGkgYntmb250LXNpemU6MThweH0KICB1bHttYXJnaW46OHB4IDA7cGFkZGluZy1sZWZ0OjIwcHg7Zm9udC1zaXplOjEzcHh9CiAgbGl7bWFyZ2luOjVweCAwfQogIC5mb290e21hcmdpbi10b3A6MjJweDtmb250LXNpemU6MTJweDtjb2xvcjp2YXIoLS1zdWIpO2xpbmUtaGVpZ2h0OjEuOX0KPC9zdHlsZT4KPC9oZWFkPgo8Ym9keT4KPGRpdiBjbGFzcz0id3JhcCI+CiAgPGhlYWRlcj4KICAgIDxoMT7mtbflpKflj5Tlh7rniYflj7AgPHNwYW4gY2xhc3M9Im11dGVkIj7CtyDkuIDplK7lh7rniYflt6XkvZzlj7A8L3NwYW4+PC9oMT4KICAgIDxzcGFuIGNsYXNzPSJ0YWciPuWOn+Wei+a8lOekuiDCtyDmnKrmjqXnnJ/lrp7mlK/ku5ggwrcg5pyq5o6l55Sf5oiQ5o6l5Y+jPC9zcGFuPgogIDwvaGVhZGVyPgoKICA8ZGl2IGNsYXNzPSJub3RpY2UiPgogICAg6L+Z5LiA54mI5Y+q5oqK44CM55So5oi355yL5Yiw5LuA5LmI44CB6ZKx5oCO5LmI6LWw44CN5pGG5Ye65p2l57uZ5Lq655yL77yM5a6D5LiN5Lya5omj6ZKx44CB5LiN5Lya55Sf5oiQ6KeG6aKR44CB5LiN5Lya6L+e5Lu75L2V5aSW6YOo5o6l5Y+j44CCCiAgICDpobXpnaLph4znmoTkvZnpop3jgIHorqLljZXpg73mmK/mnKzmnLrmvJTnpLrmlbDmja7jgILnnJ/mraPnmoTmlLbpkrHlkozlh7rniYfvvIzpnIDopoHlkI7pnaLkuInku7bkuovlhYjnoa7orqTvvIjop4HpobXpnaLlupXpg6jvvInjgIIKICA8L2Rpdj4KCiAgPGRpdiBjbGFzcz0iZ3JpZCI+CiAgICA8c2VjdGlvbiBjbGFzcz0iY2FyZCI+CiAgICAgIDxoMj7ikaAg6LS05paH5qGI77yM5LiA6ZSu5Ye654mHPC9oMj4KICAgICAgPGxhYmVsIGZvcj0ic2NyaXB0Ij7lj6Pmkq3mlofmoYjvvIjkuIDooYzkuIDlj6XvvIznn63lj6Xmm7Tlpb3vvIk8L2xhYmVsPgogICAgICA8dGV4dGFyZWEgaWQ9InNjcmlwdCI+5b6I5aSa5Lq65LiA6L+bQUnotZvpgZPvvIznrKzkuIDku7bkuovlsLHmmK/lvIDkvJrlkZjjgIIK6ZKx6Iqx5Ye65Y675LiA5aSn5oqK77yM54mH5a2Q5rKh5Ye65Yeg5p2h44CCCuW3ruWIq+S4jeWcqOaKgOacr++8jOWcqOiuoei0ueaWueW8j+OAgjwvdGV4dGFyZWE+CiAgICAgIDxkaXYgY2xhc3M9InJvdyI+CiAgICAgICAgPGRpdj4KICAgICAgICAgIDxsYWJlbCBmb3I9InN0eWxlIj7nlLvpnaLosIPmgKc8L2xhYmVsPgogICAgICAgICAgPHNlbGVjdCBpZD0ic3R5bGUiPgogICAgICAgICAgICA8b3B0aW9uIHZhbHVlPSJTMSI+5piO5Lqu56eR5oqA55m9IMK3IOiusuW3peWFt+aWueazlTwvb3B0aW9uPgogICAgICAgICAgICA8b3B0aW9uIHZhbHVlPSJTMiI+5pqW6LCD55Sf5rS757qq5a6eIMK3IOiusuS6uuiusuaXpeWtkDwvb3B0aW9uPgogICAgICAgICAgICA8b3B0aW9uIHZhbHVlPSJTMyI+5bmy5YeA5L+h5oGv5Zu+IMK3IOiusuaVsOWtl+WvueavlDwvb3B0aW9uPgogICAgICAgICAgICA8b3B0aW9uIHZhbHVlPSJTNSI+55m95aSp5a6e5ouNIMK3IOiusuWfjuW4gjwvb3B0aW9uPgogICAgICAgICAgPC9zZWxlY3Q+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdj4KICAgICAgICAgIDxsYWJlbCBmb3I9InZvaWNlIj7phY3pn7M8L2xhYmVsPgogICAgICAgICAgPHNlbGVjdCBpZD0idm9pY2UiPgogICAgICAgICAgICA8b3B0aW9uPua1t+Wkp+WPlOacrOS6uumfs+iJsu+8iOmcgOacrOS6uuaOiOadg++8iTwvb3B0aW9uPgogICAgICAgICAgICA8b3B0aW9uPuezu+e7n+mfs+iJsjwvb3B0aW9uPgogICAgICAgICAgPC9zZWxlY3Q+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJyb3ciIHN0eWxlPSJtYXJnaW4tdG9wOjE2cHgiPgogICAgICAgIDxidXR0b24gY2xhc3M9InByaW1hcnkiIG9uY2xpY2s9InJ1bkRlbW8oKSI+5LiA6ZSu5Ye654mHPC9idXR0b24+CiAgICAgICAgPGJ1dHRvbiBjbGFzcz0iZ2hvc3QiIG9uY2xpY2s9ImRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdsb2cnKS5pbm5lckhUTUw9JyciPua4heepuuiusOW9lTwvYnV0dG9uPgogICAgICA8L2Rpdj4KICAgICAgPGRpdiBpZD0ibG9nIiBzdHlsZT0ibWFyZ2luLXRvcDoxNHB4Ij48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0icHJpY2UiPgogICAgICAgIDxzcGFuIGNsYXNzPSJtdXRlZCI+5pys5p2h5ZSu5Lu377yI6ICB5p2/5a6a77yJPC9zcGFuPgogICAgICAgIDxiPsKlIDxzcGFuIGlkPSJwcmljZSI+Mi41MDwvc3Bhbj48L2I+CiAgICAgIDwvZGl2PgogICAgICA8cCBjbGFzcz0ibXV0ZWQiPueUqOaIt+WcqOi/meS4gOWxj+WPqueci+WIsOOAjOaWh+ahiCDihpIg5oiQ54mH44CN77yM55yL5LiN5Yiw5LiK5ri45qih5Z6L44CB5a+G6ZKl44CB5Y2V5Lu344CB5o6l5Y+j5Zyw5Z2A44CC6L+Z5Lqb5YWo6YOo55WZ5Zyo5pyN5Yqh56uv44CCPC9wPgogICAgPC9zZWN0aW9uPgoKICAgIDxzZWN0aW9uIGNsYXNzPSJjYXJkIj4KICAgICAgPGgyPuKRoSDmiJHnmoTkvZnpop3kuI7lhYXlgLw8L2gyPgogICAgICA8ZGl2IGNsYXNzPSJiYWwiIGlkPSJiYWxhbmNlIj7CpSAzMC4wMDwvZGl2PgogICAgICA8cCBjbGFzcz0ibXV0ZWQiPuS9memineaMieadoeaJo++8jOS4gOadoSDCpTIuNTA8L3A+CiAgICAgIDxkaXYgY2xhc3M9InRpZXJzIj4KICAgICAgICA8YnV0dG9uIG9uY2xpY2s9InJlY2hhcmdlKDEwKSI+5YWFIMKlMTA8L2J1dHRvbj4KICAgICAgICA8YnV0dG9uIG9uY2xpY2s9InJlY2hhcmdlKDMwKSI+5YWFIMKlMzA8L2J1dHRvbj4KICAgICAgICA8YnV0dG9uIG9uY2xpY2s9InJlY2hhcmdlKDEwMCkiPuWFhSDCpTEwMDwvYnV0dG9uPgogICAgICA8L2Rpdj4KICAgICAgPHAgY2xhc3M9Im11dGVkIiBpZD0icGF5SGludCI+5YWF5YC85oyJ6ZKu5piv5ryU56S677yM54K55Ye75Y+q5pS55pys5py65pWw5a2X77yM5LiN5Lya55yf55qE5pS26ZKx44CCPC9wPgogICAgICA8aDIgc3R5bGU9Im1hcmdpbi10b3A6MjJweCI+6K6i5Y2V5rWB5rC0PC9oMj4KICAgICAgPHRhYmxlPgogICAgICAgIDx0aGVhZD48dHI+PHRoPuaXtumXtDwvdGg+PHRoPumhueebrjwvdGg+PHRoPumHkeminTwvdGg+PC90cj48L3RoZWFkPgogICAgICAgIDx0Ym9keSBpZD0ib3JkZXJzIj48L3Rib2R5PgogICAgICA8L3RhYmxlPgogICAgPC9zZWN0aW9uPgogIDwvZGl2PgoKICA8ZGV0YWlscyBjbGFzcz0iY2FyZCIgb3Blbj4KICAgIDxzdW1tYXJ5PuKRoiDogIHmnb/lkI7lj7DvvIjliKvkurrnnIvkuI3liLDov5nkuIDlsY/vvIk8L3N1bW1hcnk+CiAgICA8ZGl2IGNsYXNzPSJrcGkiPgogICAgICA8ZGl2PjxzcGFuPueUqOaIt+WFheWAvOWQiOiuoTwvc3Bhbj48YiBpZD0ia0luIj7CpTAuMDA8L2I+PC9kaXY+CiAgICAgIDxkaXY+PHNwYW4+5Ye654mH5p2h5pWwPC9zcGFuPjxiIGlkPSJrTiI+MDwvYj48L2Rpdj4KICAgICAgPGRpdj48c3Bhbj7lt7Lku5jkuIrmuLjmiJDmnKw8L3NwYW4+PGIgaWQ9ImtDb3N0Ij7CpTAuMDA8L2I+PC9kaXY+CiAgICAgIDxkaXY+PHNwYW4+6LSm6Z2i5q+b5YipPC9zcGFuPjxiIGlkPSJrR2FpbiI+wqUwLjAwPC9iPjwvZGl2PgogICAgPC9kaXY+CiAgICA8dWw+CiAgICAgIDxsaT7lrp7mtYvmiJDmnKzvvJrlm5vmnaHmiJDniYflhbEgwqU0LjMxNTPvvIzlubPlnYcgPGI+wqUxLjA4L+adoTwvYj7vvJvmqKHlnosgNzIwcCDmjInnp5IgwqUwLjAxODUxOeOAgjwvbGk+CiAgICAgIDxsaT7llK7ku7cgwqUyLjUwIOaXtuavm+WIqSDCpTEuNDIv5p2h77yb5ZSu5Lu3IMKlMy4wMCDml7bmr5vliKkgwqUxLjkyL+adoeOAgjxzcGFuIGNsYXNzPSJtdXRlZCI+77yI57qv5YeP5rOV77yM5pyq5omj6YCa6YGT6LS544CB6YCA5qy+44CB56iO44CB5pyN5Yqh5Zmo77yJPC9zcGFuPjwvbGk+CiAgICAgIDxsaT7nlKjmiLflhYXkuobmsqHoirHlroznmoTpkrHmmK88Yj7mrKDnlKjmiLfnmoTmnI3liqE8L2I+77yM5LiN5piv5bey57uP6LWa5Yiw55qE6ZKx44CCPC9saT4KICAgICAgPGxpPuS4iua4uOi0puWPt+imgeWFiOWeq+mSseWFheWAvO+8jOeUqOaIt+aJjeWHuuW+l+S6hueJh++8m+S9memineS4jei2s+S8muWFqOe6v+WBnOaRhu+8jOaJgOS7peimgeeVmeWuieWFqOWeq+OAgjwvbGk+CiAgICA8L3VsPgogICAgPHAgY2xhc3M9Im11dGVkIiBpZD0idXBzdHJlYW0iPuS4iua4uOWHuuWPo++8muacjeWKoeerr+S7o+aMgeWvhumSpSDihpIg57uf5LiA5o+Q5LqkIOKGkiDnu5/kuIDorrDmiJDmnKzjgILliY3nq6/kuI3lh7rnjrDku7vkvZXkuIrmuLjlrZfmoLfjgII8L3A+CiAgPC9kZXRhaWxzPgoKICA8ZGl2IGNsYXNzPSJjYXJkIiBzdHlsZT0ibWFyZ2luLXRvcDoxOHB4Ij4KICAgIDxoMj7ikaMg55yf6KaB5LiK57q/77yM5YWI56Gu6K6k6L+Z5LiJ5Lu25LqLPC9oMj4KICAgIDx1bD4KICAgICAgPGxpPjxiPuW5s+WPsOadoeasvjwvYj7vvJrnnJ/nnJ/vvI9aWkFJIOeahOacjeWKoeadoeasvuaYr+WQpuWFgeiuuOaKiiBBUEkg6IO95Yqb5omT5YyF6L2s5ZSu57uZ56ys5LiJ5pa544CC5oiR5Zyo5YW25YWs5byA5o6l5Y+j5paH5qGj6YeM5rKh5pyJ5p+l5Yiw5piO56Gu5p2h5qy+77yM6L+Z5LiA6aG5PGI+5oiR5LiN55+l6YGTPC9iPu+8jOmcgOimgeWQkeW5s+WPsOaWueehruiupOOAgjwvbGk+CiAgICAgIDxsaT48Yj7mlLbpkrHotYTotKg8L2I+77ya5Zyo57q/5YWF5YC86ZyA6KaB5pSv5LuY6YCa6YGT5ZKM57uP6JCl5Li75L2T77yM6LS5546H44CB57uT566X5ZGo5pyf44CB6YCA5qy+6KeE5YiZ6YO95b6X5oyJ562+57qm57uT5p6c566X77yM5oiR546w5Zyo5LiN55+l6YGT5YW35L2T5pWw5a2X44CCPC9saT4KICAgICAgPGxpPjxiPuWjsOmfs+aOiOadgzwvYj7vvJrpu5jorqTpn7PoibLmmK/mtbflpKflj5TmnKzkurrnmoTlo7DnurnjgILliKvkurrnlKjlroPlh7rniYfvvIzpnIDopoHmnKzkurrkuabpnaLmjojmnYPvvJvmjaLmiJDliKvkurroh6rlt7HnmoTlo7Dpn7PvvIzlr7nmlrnopoHlhYjlvZUgNjAg56eS5qC35pys5YGa5aSN5Yi744CCPC9saT4KICAgIDwvdWw+CiAgICA8cCBjbGFzcz0ibXV0ZWQiPuaIkeeahOW7uuiuru+8muWFiOi3s+i/h+WcqOe6v+aUr+S7mO+8jOeUqOOAjOWFkeaNouegge+8j+a/gOa0u+eggeOAjeWwj+iMg+WbtOivleWNlu+8jOmqjOivgeacieayoeacieS6uuaEv+aEj+S4uiDCpTIuNSDkuIDmnaHku5jpkrHvvIzlho3mjqXmlK/ku5jpgJrpgZPjgII8L3A+CiAgPC9kaXY+CgogIDxkaXYgY2xhc3M9ImZvb3QiPgogICAg5Y+v6aqM6K+B77ya5oiQ5pysIMKlMS4wOC/mnaHjgIHljZXku7cgwqUwLjAxODUxOS/np5LjgIHlm5vmnaHlhbEgwqU0LjMxNTPvvIzlnYfmnaXoh6rmnKzmnLrlubPlj7DotKbljZXkuI7pkrHljIXlrp7mtYvjgII8YnI+CiAgICDmvJTnpLrlgYforr7vvJrllK7ku7cgwqUyLjUwIC8gwqUzLjAwIOaYr+iAgeadv+WPo+i/sOWumuS7t++8m+S9memineOAgeiuouWNleOAgeavm+WIqeS4uumhtemdouWGheaooeaLn+iuoeeul++8jOS4jeS7o+ihqOecn+WunuS6pOaYk+OAgjxicj4KICAgIOacqumqjOivge+8muW5s+WPsOi9rOWUruiuuOWPr+OAgeaUr+S7mOi0ueeOh+OAgeecn+WunumcgOaxguWtmOWcqOS4juWQpu+8jOmhtemdouS4jeS9nOS7u+S9leaJv+ivuuOAggogIDwvZGl2Pgo8L2Rpdj4KCjxzY3JpcHQ+CiAgdmFyIGJhbCA9IDMwLCBpbmNvbWUgPSAwLCBjb3VudCA9IDAsIGNvc3QgPSAwOwogIHZhciBQUklDRSA9IDIuNTAsIENPU1QgPSAxLjA4OwogIHZhciBvcmRlcnMgPSBbXTsKICBmdW5jdGlvbiBmbXQobil7IHJldHVybiAnwqUnICsgbi50b0ZpeGVkKDIpOyB9CiAgZnVuY3Rpb24gdGltZSgpeyByZXR1cm4gbmV3IERhdGUoKS50b0xvY2FsZVRpbWVTdHJpbmcoJ3poLUNOJyx7aG91cjonMi1kaWdpdCcsbWludXRlOicyLWRpZ2l0JyxzZWNvbmQ6JzItZGlnaXQnfSk7IH0KICBmdW5jdGlvbiByZW5kZXIoKXsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdiYWxhbmNlJykudGV4dENvbnRlbnQgPSBmbXQoYmFsKTsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdrSW4nKS50ZXh0Q29udGVudCA9IGZtdChpbmNvbWUpOwogICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2tOJykudGV4dENvbnRlbnQgPSBjb3VudDsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdrQ29zdCcpLnRleHRDb250ZW50ID0gZm10KGNvc3QpOwogICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2tHYWluJykudGV4dENvbnRlbnQgPSBmbXQoaW5jb21lIC0gY29zdCk7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnb3JkZXJzJykuaW5uZXJIVE1MID0gb3JkZXJzLmxlbmd0aAogICAgICA/IG9yZGVycy5zbGljZSgpLnJldmVyc2UoKS5tYXAoZnVuY3Rpb24obyl7IHJldHVybiAnPHRyPjx0ZD4nK28udCsnPC90ZD48dGQ+JytvLm5hbWUrJzwvdGQ+PHRkIGNsYXNzPSInKyhvLnY+MD8nb2snOid3YXJuJykrJyI+Jysoby52PjA/JysnOicnKStmbXQoby52KSsnPC90ZD48L3RyPic7IH0pLmpvaW4oJycpCiAgICAgIDogJzx0cj48dGQgY29sc3Bhbj0iMyIgY2xhc3M9Im11dGVkIj7ov5jmsqHmnInorqLljZU8L3RkPjwvdHI+JzsKICB9CiAgZnVuY3Rpb24gcmVjaGFyZ2Uodil7CiAgICBiYWwgKz0gdjsgaW5jb21lICs9IHY7CiAgICBvcmRlcnMucHVzaCh7dDp0aW1lKCksIG5hbWU6J+i0puaIt+WFheWAvCcsIHY6dn0pOwogICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3BheUhpbnQnKS50ZXh0Q29udGVudCA9ICfmvJTnpLrmqKHlvI/vvJrlt7LmioogJytmbXQodikrJyDliqDliLDmnKzmnLrkvZnpop3vvIzmsqHmnInlj5HnlJ/nnJ/lrp7mlLbmrL7jgIInOwogICAgcmVuZGVyKCk7CiAgfQogIGZ1bmN0aW9uIHJ1bkRlbW8oKXsKICAgIGlmKGJhbCA8IFBSSUNFKXsgYWxlcnQoJ+S9memineS4jei2s++8jOivt+WFiOWFheWAvO+8iOa8lOekuu+8iScpOyByZXR1cm47IH0KICAgIHZhciBzdGVwcyA9IFsn5paH5qGI5YiG5q615a6M5oiQJywn6YWN6Z+z55Sf5oiQ5LitJywn6YCQ5q615Ye655S76Z2iJywn5a2X5bmV54On5Yi25a6M5oiQJywn5oiQ54mH5Y+v5LiL6L29J107CiAgICB2YXIgYm94ID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2xvZycpOwogICAgYm94LmlubmVySFRNTCA9ICc8ZGl2IGNsYXNzPSJtdXRlZCIgaWQ9InN0ZXAiPuW8gOWni+WkhOeQhuKApjwvZGl2Pic7CiAgICB2YXIgaSA9IDA7CiAgICB2YXIgdGltZXIgPSBzZXRJbnRlcnZhbChmdW5jdGlvbigpewogICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc3RlcCcpLnRleHRDb250ZW50ID0gKGkrMSkgKyAnLycgKyBzdGVwcy5sZW5ndGggKyAnIMK3ICcgKyBzdGVwc1tpXTsKICAgICAgaSsrOwogICAgICBpZihpID49IHN0ZXBzLmxlbmd0aCl7CiAgICAgICAgY2xlYXJJbnRlcnZhbCh0aW1lcik7CiAgICAgICAgYmFsIC09IFBSSUNFOyBjb3VudCsrOyBjb3N0ICs9IENPU1Q7CiAgICAgICAgb3JkZXJzLnB1c2goe3Q6dGltZSgpLCBuYW1lOiflh7rniYfkuIDmnaHvvIjnuqY1MOenku+8iScsIHY6LVBSSUNFfSk7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3N0ZXAnKS5pbm5lckhUTUwgPSAnPHNwYW4gY2xhc3M9Im9rIj7inJMg5oiQ54mH5bey55Sf5oiQ77yI5ryU56S677yJ44CC5omjICcrZm10KFBSSUNFKSsn77yM5pys5qyh5LiK5ri45oiQ5pys57qmICcrZm10KENPU1QpKyfjgII8L3NwYW4+JzsKICAgICAgICByZW5kZXIoKTsKICAgICAgfQogICAgfSwgNTUwKTsKICB9CiAgcmVuZGVyKCk7Cjwvc2NyaXB0Pgo8L2JvZHk+CjwvaHRtbD4K";
 function openOnepass(){
@@ -696,6 +833,118 @@ add('开场',`<div class="eb">CONTENTS / 课程地图</div><h2>今天这么学�
 <p class="sub">不按书从第一页念。你手上哪件事最烦，就先学哪件。每一页都有能点的东西，都有一个马上能上手的小动作。</p>
 <div class="toc" id="tocGrid"></div>`);
 
+// 抢先看 · 总览
+add('开场',`<div class="eb">START HERE / 先看东西</div><i data-k="HUB" style="display:none"></i>
+<h2>先别听我讲，先看东西</h2>
+<p class="sub">下面这几样全是我一个人用 AI 做出来的。你先看看"能做到什么程度"，再决定学哪一段。</p>
+<div class="cards g3" style="margin-top:22px">
+  <div class="card" style="--c:#FFA35F;cursor:pointer" onclick="jumpKey('SITE')"><div class="k">01 · 先看站</div>
+    <h3>我自己的站：haidashu.com.cn</h3><p>一个站，六件东西：问答、学习、造工具、案例、素材、卖货。点进去自己翻。</p></div>
+  <div class="card" style="--c:#7EE0FF;cursor:pointer" onclick="jumpKey('WORKS')"><div class="k">02 · 再看东西</div>
+    <h3>我做出的四个东西</h3><p>法律智库、金策、报价助手……全在线上跑着，点开就能用，不是截图。</p></div>
+  <div class="card" style="--c:#FF7FC4;cursor:pointer" onclick="jumpKey('CASES')"><div class="k">03 · 客户交付</div>
+    <h3>五份真交付，能翻页看</h3><p>酒店、文旅庄园、律所两套方案、档案系统。八十几页，点开在网页里翻。</p></div>
+  <div class="card" style="--c:#6FE8B8;cursor:pointer" onclick="jumpKey('CORP')"><div class="k">04 · 企业能用它干啥</div>
+    <h3>一家公司能上的十五件事</h3><p>从整体规划到离线智能体、商圈系统、学校档案，一项一项写清具体是什么。</p></div>
+  <div class="card" style="--c:#FFD48A;cursor:pointer" onclick="jumpKey('HUSTLE')"><div class="k">05 · 一个人能干多少</div>
+    <h3>一百种拿它挣钱的活</h3><p>分十类，每条一句话说清干什么、怎么开口要钱。挑一条今天就能动。</p></div>
+  <div class="card glow-card"><div class="k">06 · 然后才是方法</div>
+    <h3>看完再回头学，不着急</h3><p>知道能做到什么程度，学的时候才知道自己在学哪一步、为什么学。</p></div>
+</div>
+<p class="note">这一页看完，心里应该有个大概：这东西能干到什么份上、我缺的是哪一块。</p>`);
+
+add('开场',`<div class="eb">MY SITE / 拆开给你看</div><i data-k="SITE" style="display:none"></i><h2>haidashu.com.cn：一个站，六件东西</h2>
+<a href="https://haidashu.com.cn" target="_blank" class="tool"><span class="badge">haidashu.com.cn ↗ 点击打开</span></a>
+<p class="sub" style="margin-top:14px">一个人干一支队伍的活——这六件东西，每件都替你顶掉了一段活。</p>
+<div class="cards g3" style="margin-top:20px">
+  <div class="card" style="--c:#FFD48A"><div class="k">01 帮你算</div><h3>商业问答</h3><p>不跟你聊虚的：钱从哪来、公司怎么开、这单到底接不接。</p></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">02 带你学</div><h3>AI 学习系统</h3><p>先问你四道题，摸清你卡在哪，再告诉你去学哪一节。不绕弯子。</p></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">03 给你造</div><h3>工具工厂</h3><p>你说人话，它当场给你造一个只给你用的小工具。</p></div>
+  <div class="card" style="--c:#FF7FC4"><div class="k">04 现成的</div><h3>案例库</h3><p>13 个真能用的：中文法律智库、金策、报价助手……点开就能摸。</p></div>
+  <div class="card" style="--c:#6FE8B8"><div class="k">05 抄了就发</div><h3>素材库</h3><p>12 条能直接发的：朋友圈 7 条、私信 3 条，还有收尾话和报价单。</p></div>
+  <div class="card" style="--c:#FF8195"><div class="k">06 怎么收钱</div><h3>卖什么、卖多少钱</h3><p>从免费的清单到上门定制，一共九档，看你手上有什么就先卖什么。</p></div>
+</div>
+<p class="note">上课怎么用：这一页就是「一个人也能做出这么个站」的证据。讲完问一句——你手上那六件事，能不能也摆成这样六块？</p>`);
+
+add('开场',`<div class="eb">REAL WORKS / 我做出的东西</div><i data-k="WORKS" style="display:none"></i><h2>这些，都是 AI 做出来的东西</h2>
+<p class="sub">嘴上说十遍「AI 真能干活」，不如当场打开给人看。主站加四个我自己做的东西，点开就能演示。</p>
+<div id="workShowcase"></div>
+<p class="note">上课怎么用：每打开一个，让人回答三个问题——这是给谁解决什么麻烦？用了哪几样 AI 本事？换成你那一行，能做成啥？</p>`);
+
+// 五份真交付（点开翻页看）
+add('开场',`<div class="eb">REAL DELIVERY / 真交付</div><i data-k="CASES" style="display:none"></i>
+<h2>这五份，是给客户交过的东西</h2>
+<p class="sub">不是效果图，是真交出去的方案。点开就在网页里翻，一页一页看，不用下载。</p>
+<div class="case-grid">
+  <div class="case-card" data-case="hotel" onclick="caseOpen('hotel')">
+    <div class="case-thumb"></div>
+    <div class="case-body"><h3>白鱼口理想湾 · 野奢酒店</h3>
+      <div class="cmeta">13 页</div>
+      <div class="cgo">点开翻页看 →</div></div></div>
+  <div class="case-card" data-case="wenlv" onclick="caseOpen('wenlv')">
+    <div class="case-thumb"></div>
+    <div class="case-body"><h3>大石板咖 · 文旅融合庄园规划</h3>
+      <div class="cmeta">18 页</div>
+      <div class="cgo">点开翻页看 →</div></div></div>
+  <div class="case-card" data-case="law-ai" onclick="caseOpen('law-ai')">
+    <div class="case-thumb"></div>
+    <div class="case-body"><h3>律所 AI 大模型本地化方案</h3>
+      <div class="cmeta">18 页</div>
+      <div class="cgo">点开翻页看 →</div></div></div>
+  <div class="case-card" data-case="law-run" onclick="caseOpen('law-run')">
+    <div class="case-thumb"></div>
+    <div class="case-body"><h3>律所一体化数字办公 · 技术陪跑</h3>
+      <div class="cmeta">18 页</div>
+      <div class="cgo">点开翻页看 →</div></div></div>
+  <div class="case-card" data-case="archive" onclick="caseOpen('archive')">
+    <div class="case-thumb"></div>
+    <div class="case-body"><h3>声像档案管理系统札记</h3>
+      <div class="cmeta">19 页</div>
+      <div class="cgo">点开翻页看 →</div></div></div>
+</div>
+<p class="note">这五份加起来八十六页。做的时候都没请设计师、没雇人——一个人，几个工具，几天时间。<b style="color:#FFA35F">原件也在「真实案例-海大叔」文件夹里，想改随便改。</b></p>`);
+
+// 企业能上的 15 件事
+add('开场',`<div class="eb">FOR BUSINESS / 企业能用它干啥</div><i data-k="CORP" style="display:none"></i>
+<h2>一家公司能上的十五件事</h2>
+<p class="sub">从「先规划一下」到「整条业务线自动化」，我把能接的活按顺序列全了。你想切哪一段都行。</p>
+<table class="cap-table">
+<thead><tr><th style="width:29%">能做什么</th><th>具体是什么</th></tr></thead>
+<tbody>
+<tr><td>企业 AI 整体规划</td><td>先看你现在用啥、哪几件活天天重复、数据散在哪，给你出一张「先做哪几件」的配置单。</td></tr>
+<tr><td>企业智能体搭建</td><td>用 WorkBuddy、DeepSeek、Hunyuan、Marvis、Codex，搭能回客户、出报表、跑流程的 AI 员工，装好调到能用。</td></tr>
+<tr><td>企业智能体培训</td><td>上门内训，教你们的人自己造、自己改、自己调，往后不用一直找我。</td></tr>
+<tr><td>数字员工 · 岗位 AI 化</td><td>把客服、销售、运营、财务天天干的重复活，做成岗位上的 AI 员工。</td></tr>
+<tr><td>企业知识库</td><td>制度、话术、SOP、产品资料收进库里，员工张嘴问就能答。</td></tr>
+<tr><td>AI 工作流自动化</td><td>到点自己跑活、出日报、整理数据，不用人守着。</td></tr>
+<tr><td>网站 · 小程序 · 应用</td><td>说出需求就能做出来，给企业做成点开就能用的东西。</td></tr>
+<tr><td>GEO · 生成式引擎优化</td><td>让人拿 AI 搜「本地哪家做得好」的时候，答案里出现你；把该做的结构做对，不承诺排名。</td></tr>
+<tr><td>离线智能体</td><td>完全不联网的局域网 AI 员工，只跑在企业自己的内网里，数据不出厂。</td></tr>
+<tr><td>商圈管理系统</td><td>大商圈那一摊：商户、客流、活动、账目，收拢到一套系统里管。</td></tr>
+<tr><td>学校资源管理系统</td><td>学校的相片、档案、资源统一归档，要找的时候搜得到。</td></tr>
+<tr><td>舆情与风险词典系统</td><td>企业的风险词、网上的舆情，先筛一遍、标出来，出一张清单。</td></tr>
+<tr><td>后端数据分析</td><td>为企业做后端的数据分析，把散着的数据理成能看的账和表。</td></tr>
+<tr><td>优化整合管理系统</td><td>把企业已有的流程、工具、资料整到一套里，少几个地方来回切。</td></tr>
+<tr><td>长期陪跑与维保</td><td>版本更新、随时答疑、每年一次流程复查，让东西一直好用。</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:16px">顺序有讲究：<b style="color:#FFA35F">整体规划 → 智能体搭建 → 员工培训</b>，这三步走完，公司自己就能往下长。剩下的按需点。</p>
+<div class="dstrip" data-d="d07"></div>`);
+
+// 一个人能干的一百种活
+add('开场',`<div class="eb">FOR ONE PERSON / 一个人能干多少</div><i data-k="HUSTLE" style="display:none"></i>
+<h2>一百种拿 AI 干的活，挑一条今天就能开张</h2>
+<p class="sub">分十类。每条都写清了干什么、怎么开口要钱。点分类筛，看到顺眼的记下来。</p>
+<div class="hustle-tabs" id="hzTabs"></div>
+<div class="hustle-list" id="hzList"></div>
+<p class="note" id="hzTip" style="margin-top:16px">一百条不用都看。挑一条你手上本来就有材料的，那是最容易成的。</p>`);
+
+// 十二本图册（点开翻页看）
+add('开场',`<div class="eb">PICTURE BOOKS / 平时画的图</div><i data-k="DIARY" style="display:none"></i>
+<h2>十二本图册，两百多张，点开就能翻</h2>
+<p class="sub">这都是平时一条一条画出来发给学生的知识图。你不用记，挑一本对你有用的，翻完了就知道下一步学哪。</p>
+<div class="diary-grid" id="diaryGrid"></div>
+<p class="note">怎么用：讲到哪个工具、哪类活，就顺手翻对应的那本给学生看——图比嘴快。<b style="color:#FFA35F">十二本加起来两百五十多张，原件都在「日记图册」文件夹里，要哪张直接拿。</b></p>`);
+
 // 3 关卡地图
 GATE('开场');
 
@@ -762,7 +1011,8 @@ add('第一期',`<div class="eb">AI IN BUSINESS / 公司里怎么用</div><h2>�
     <ul><li>一口气写完：产品介绍、朋友圈、短视频口播稿</li><li>几十份材料扔进去，让它挑重点、列成表</li><li>按你给的提纲写报告，数据和结论都带上</li><li>做 PPT、写文档、一段话改成五个平台的版本</li></ul></div>
   <div class="card" style="--c:#7EE0FF"><div class="k">管人和管事这块</div><h3>谁该跟、啥时候办，它替你盯着</h3>
     <ul><li>客户信息整理好，到点提醒你跟进，不漏单</li><li>常见问题它先答，谁答都是同一套说法</li><li>日报周报、数据汇总，到点自己跑</li><li>内容定时出好，你只管发出去</li></ul></div>
-</div>`);
+</div>
+<div class="dstrip" data-d="d03"></div>`);
 
 // 6 AI 能干什么（个人）
 add('第一期',`<div class="eb">AI FOR YOU / 一个人的时候</div><h2>一个人干的时候，拿它干啥（二）</h2>
@@ -772,7 +1022,8 @@ add('第一期',`<div class="eb">AI FOR YOU / 一个人的时候</div><h2>一个
     <ul><li>帮你把话问清：它反过来问你，问到你答不上来</li><li>批量写稿：一句话扩成七百字，还是你那口气</li><li>一条改五版：同一个意思，改成五个平台的说法</li><li>帮你看数：三个数就告诉你哪一段掉了人</li><li>弄个门面：名字、简介、封面一次给你十套</li></ul></div>
   <div class="card" style="--c:#FFD48A"><div class="k">四步走，千万别跳</div><h3>一个人也能开张</h3>
     <ul><li>先接小活：写稿、剪片、做号，有一个人信你就够</li><li>再卖服务：咨询、代做、陪着跑，把它做成固定流程</li><li>然后卖课：自己真跑通了才卖，没跑通别急着开课</li><li>最后卖货：自己的货或供应链，最沉，放最后</li><li>想试水就先卖 9.9 的试用装，看有没有人真掏钱</li></ul></div>
-</div>`);
+</div>
+<div class="dstrip" data-d="d01"></div>`);
 // 算账器
 add('第一期',`<div class="eb">HOW MUCH / 算笔账</div>
 <h2>你一年白扔了多少时间？拖两下滑块就知道</h2>
@@ -914,7 +1165,8 @@ add('第二期',`<div class="eb">WORKBUDDY / 开工前</div><h2>WorkBuddy：三�
     <ul><li>用自然语言说清你要什么</li><li>可以补文件、补背景、改要求</li><li>「+」菜单的开关决定它怎么干</li><li>三种模式：只看／先问再干／直接干</li></ul></div>
   <div class="card" style="--c:#FF7FC4"><div class="k">右边文件区</div><h3>素材和成品都在这儿</h3>
     <ul><li>上传原始材料给它</li><li>产出文件在这个文件夹里</li><li>关键一步：先让它「看见」你的本地文件</li><li>做完一定打开成品看一眼</li></ul></div>
-</div>`);
+</div>
+<div class="dstrip" data-d="d02"></div>`);
 
 // 12 实操模板函数
 function practice(phase,title,goal,click,fill,see,checks){
@@ -1050,7 +1302,8 @@ add('第二期',`<div class="eb">WHAT GOES WRONG / 翻车现场</div>
 add('第二期',`<div class="eb">SKILLS / 技能</div><h2>先装这 12 个技能（上）1—6</h2>
 <p class="sub">整理、查资料、写东西这三类。去技能市场按名字搜，卡片上那句话能直接抄。</p>
 <div class="skl-grid" id="skillTags1"></div>
-<p class="note">现场装 humanizer-zh（去 AI 味）：同一段文案先让它改一遍，你自己再改一遍，两下一对就知道差别在哪。</p>`);
+<p class="note">现场装 humanizer-zh（去 AI 味）：同一段文案先让它改一遍，你自己再改一遍，两下一对就知道差别在哪。</p>
+<div class="dstrip" data-d="d11"></div>`);
 
 add('第二期',`<div class="eb">SKILLS / 技能</div><h2>还剩六个（下）7—12</h2>
 <p class="sub">查毛病、做总结、联网、跨平台。别贪多，用得上的先装。</p>
@@ -1094,7 +1347,8 @@ add('第二期',`<div class="eb">PROMPTS / 办公场景</div><h2>办公十大场
   <div class="card" style="--c:#FF7FC4;cursor:pointer" onclick="pmOpen('文档与知识库')"><h3>3 · 文档与知识库</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>压缩长文档 · 对比文档两个版本 · 流程转化 SOP · 生成内部 FAQ</p></div>
   <div class="card" style="--c:#FFD48A;cursor:pointer" onclick="pmOpen('邮件与沟通')"><h3>4 · 邮件与沟通</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>撰写正式客户邮件 · 礼貌拒绝请求 · 温和催回复 · 项目启动通知</p></div>
   <div class="card" style="--c:#6FE8B8;cursor:pointer" onclick="pmOpen('项目推进')"><h3>5 · 项目推进</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>生成项目启动卡 · 制作里程碑计划 · 项目周报模板 · 项目复盘提纲</p></div>
-</div>`);
+</div>
+<div class="dstrip" data-d="d04"></div>`);
 add('第二期',`<div class="eb">PROMPTS / 办公场景</div><h2>办公十大场景 · 指令速查（下）</h2>
 <p class="sub">不用背，用的时候翻出来照抄，把括号换成你自己的事。</p>
 <p class="note" style="margin-top:6px"><b style="color:var(--cyan);cursor:pointer;font-size:16px" onclick="jumpKey('PMLIB')">→ 100 条全在这儿，可搜索可复制</b></p>
@@ -1104,7 +1358,8 @@ add('第二期',`<div class="eb">PROMPTS / 办公场景</div><h2>办公十大场
   <div class="card" style="--c:#FF7FC4;cursor:pointer" onclick="pmOpen('招聘与团队')"><h3>8 · 招聘与团队</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>撰写岗位 JD · 结构化面试题库 · 新人 30 天入职计划 · 团队技能矩阵</p></div>
   <div class="card" style="--c:#FFD48A;cursor:pointer" onclick="pmOpen('财务与采购')"><h3>9 · 财务与采购</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>报销单据审核 · 供应商报价对比 · 三单匹配核对 · 采购合同核对清单</p></div>
   <div class="card" style="--c:#6FE8B8;cursor:pointer" onclick="pmOpen('研发与运维')"><h3>10 · 研发与运维</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>撰写技术方案文档 · 故障复盘报告 · 上线检查清单 · 版本发布公告</p></div>
-</div>`);
+</div>
+<div class="dstrip" data-d="d12"></div>`);
 // 100 条提示词总库
 add('第二期',`<div class="eb">PROMPT LIBRARY / 现成的话</div><i data-k="PMLIB" style="display:none"></i><h2>100 句话摆在这儿，点一下就复制</h2>
 <p class="sub">分十类，每类十条。搜个词，或者点分类，看到顺手的直接复制走。</p>
@@ -1116,7 +1371,8 @@ add('第二期',`<div class="eb">PROMPT LIBRARY / 现成的话</div><i data-k="P
 <div class="pm-list" id="pmList"></div>
 <div id="pmToast" style="position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;
   background:var(--cyan);color:#2A1035;font-size:14px;font-weight:700;padding:10px 20px;border-radius:20px;
-  transition:.25s;pointer-events:none;z-index:900">已复制 ✓</div>`);
+  transition:.25s;pointer-events:none;z-index:900">已复制 ✓</div>
+<div class="dstrip" data-d="d06"></div>`);
 
 practice('第二期','动手做：从十大场景抄一条，改成交给你自己的活','这 100 条不是让你背的。挑一条最贴你眼下的活，把括号里换成你的事。',
   ['翻上面两页，圈出一条你明天就能用的','把指令里的【】换成你自己的身份和材料','发出去，看结果是不是你想要的','不好用就补一句要求，再发一次'],
@@ -1138,7 +1394,8 @@ add('第二期',`<div class="eb">ADVANCED / 进阶</div><h2>专家、专家团�
     <ul><li>贵、慢，但交出来能直接给老板看</li><li>复杂任务用它，一次交付一整套</li><li>简单活别用，杀鸡不用牛刀</li></ul></div>
   <div class="card" style="--c:#FF7FC4"><div class="k">技能</div><h3>最能省重复劳动</h3>
     <ul><li>把跑顺的流程存成一个技能</li><li>下次一句话调用，不用从头交代</li><li>踩坑提醒：先确认技能干了啥再启用</li></ul></div>
-</div>`);
+</div>
+<div class="dstrip" data-d="d08"></div>`);
 practice('第二期','动手做：让它每天自己干活','先把一件事手动跑顺，再设成定时任务。别一上来就设一堆。',
   ['先手动把那件事跑通一次','确认效果和步骤都对','再去设置里建定时任务','第二天看它有没有自己产出'],
   ['建一个定时任务，每天早 7 点出 5 篇口播文案，放进置顶对话。','（提醒）先手动跑一次，确认文案能用，再设成每天自动。','（检查）第二天早上打开置顶对话，看内容在不在、能不能用。'],
@@ -1191,7 +1448,8 @@ add('第二期',`<div class="eb">SAVING / 省钱</div><h2>这么用，一个月�
     <ul><li>长上下文、反复重发都烧钱</li><li>上下文压缩能帮长对话瘦身</li><li>缓存命中：重复问题少花钱</li><li>小金鱼挂着，随时看花了多少</li></ul></div>
   <div class="card" style="--c:#6FE8B8"><div class="k">用的时候省着点</div><h3>不值钱的活，别用贵模型干</h3>
     <ul><li>整理格式、改错别字，用便宜模型</li><li>长文本先让便宜模型做摘要</li><li>一次把要求说清，别来回返工</li><li>设个每日预算，超了预警</li></ul></div>
-</div>`);
+</div>
+<div class="dstrip" data-d="d09"></div>`);
 
 // 第二期 · 随堂测
 CHECK('第二期','第二期随堂测：三个工具真上手了没有','四道题全是实操里踩过的坑，答完你就知道哪一步还没打牢。',
@@ -1232,30 +1490,15 @@ add('第三期',`<div class="eb">CODEX / 代码助手</div><h2>Codex：不会写
     <p>批量改名、整理文件、抠数据、做个小工具——这些一天干一遍的活，写成脚本就只用干一次。</p></div>
   <div class="card" style="--c:#FF8195"><div class="k">安全这条线</div><h3>三句话护住你</h3>
     <p>先看懂再按运行；先拿一小份试；别人给你的代码不要直接跑。它跑得是快，可方向盘得在你手里。</p></div>
-</div>`);
+</div>
+<div class="dstrip" data-d="d05"></div>`);
 practice('第三期','动手做：让 Codex 写个脚本跑通它','挑一件你反复干的电脑活，说清三件事：拿什么当材料、要它怎么弄、最后交什么给我。',
   ['先把 Codex 装上，照着说明书一步一步来','想一件你反复干的活（批量改名、整理文件都行）','把右边第一段粘进去，先别让它跑','看懂了，再拿一小份试着跑'],
   ['写一个脚本：读取【某文件夹】里的所有【某类文件】，提取【某字段】，输出成一个表格。先给我脚本，别直接运行，我要先看懂。','这段报错是什么意思？指出是哪一行的问题，给我改好的代码，并说明改了什么。','（安全提醒）来路不明的代码不要直接运行，先看懂它做什么、动了哪些文件。'],
   ['它先把脚本给你了，没自己乱跑','你能说出这段代码会动哪些文件','拿一小份跑通了，才敢上全部'],
   ['脚本先看懂再运行','小样本跑通过','知道动了哪些文件']);
-add('第三期',`<div class="eb">REAL WORKS / 我做的真实作品</div><h2>这些，都是 AI 做出来的东西</h2>
-<p class="sub">嘴上说十遍「AI 真能干活」，不如当场打开给人看。主站加四个我自己做的东西，点开就能演示。</p>
-<div id="workShowcase"></div>
-<p class="note">上课怎么用：每打开一个，让人回答三个问题——这是给谁解决什么麻烦？用了哪几样 AI 本事？换成你那一行，能做成啥？</p>`);
 
 // 18 三工具联动
-add('第三期',`<div class="eb">MY SITE / 拆开给你看</div><h2>haidashu.com.cn：一个站，六件东西</h2>
-<a href="https://haidashu.com.cn" target="_blank" class="tool"><span class="badge">haidashu.com.cn ↗ 点击打开</span></a>
-<p class="sub" style="margin-top:14px">一个人干一支队伍的活——这六件东西，每件都替你顶掉了一段活。</p>
-<div class="cards g3" style="margin-top:20px">
-  <div class="card" style="--c:#FFD48A"><div class="k">01 帮你算</div><h3>商业问答</h3><p>不跟你聊虚的：钱从哪来、公司怎么开、这单到底接不接。</p></div>
-  <div class="card" style="--c:#7EE0FF"><div class="k">02 带你学</div><h3>AI 学习系统</h3><p>先问你四道题，摸清你卡在哪，再告诉你去学哪一节。不绕弯子。</p></div>
-  <div class="card" style="--c:#FFA35F"><div class="k">03 给你造</div><h3>工具工厂</h3><p>你说人话，它当场给你造一个只给你用的小工具。</p></div>
-  <div class="card" style="--c:#FF7FC4"><div class="k">04 现成的</div><h3>案例库</h3><p>13 个真能用的：中文法律智库、金策、报价助手……点开就能摸。</p></div>
-  <div class="card" style="--c:#6FE8B8"><div class="k">05 抄了就发</div><h3>素材库</h3><p>12 条能直接发的：朋友圈 7 条、私信 3 条，还有收尾话和报价单。</p></div>
-  <div class="card" style="--c:#FF8195"><div class="k">06 怎么收钱</div><h3>卖什么、卖多少钱</h3><p>从免费的清单到上门定制，一共九档，看你手上有什么就先卖什么。</p></div>
-</div>
-<p class="note">上课怎么用：这一页就是「一个人也能做出这么个站」的证据。讲完问一句——你手上那六件事，能不能也摆成这样六块？</p>`);
 add('第三期',`<div class="eb">INTEGRATION / 三个一起用</div><h2>三个工具串起来，一件活从头干到尾</h2>
 <p class="sub">复杂的事，不是找一个什么都能干的工具，是让几个工具各干各的那一段。</p>
 <div class="cards g3" style="margin-top:24px">
@@ -1263,7 +1506,8 @@ add('第三期',`<div class="eb">INTEGRATION / 三个一起用</div><h2>三个�
   <div class="card" style="--c:#FFD48A"><div class="k">在你电脑上跑</div><h3>DeepSeek Harness</h3><p>成批处理素材，东西不出你电脑。缺什么装个插件就行。</p></div>
   <div class="card" style="--c:#6FE8B8"><div class="k">写脚本那段</div><h3>Codex</h3><p>重复太多就写个脚本，错了让它查。先看懂再跑。</p></div>
 </div>
-<div class="point" style="--c:#FF7FC4;margin-top:22px"><b>毕业作业</b><span>拿你自己的一批材料，做出「一份成稿 + 一张清单」，三个工具都得用上。做完还得说清：每步怎么弄的、卡在哪、后来怎么改好的。</span></div>`);
+<div class="point" style="--c:#FF7FC4;margin-top:22px"><b>毕业作业</b><span>拿你自己的一批材料，做出「一份成稿 + 一张清单」，三个工具都得用上。做完还得说清：每步怎么弄的、卡在哪、后来怎么改好的。</span></div>
+<div class="dstrip" data-d="d10"></div>`);
 practice('第三期','动手做：毕业作业 · 用自己的材料走完一整遍','这是整门课的毕业作业：手上得有一样看得见的东西，才算真学会。',
   ['挑一批你自己的材料','WorkBuddy 挑要点、汇成报告','要成批处理就交给 Harness','要写脚本那段让 Codex 补，先拿一小份试'],
   ['我有一批【什么样的素材】，目标是产出【一份成稿 + 一张清单】。请按「提取要点 → 汇总成报告 → 需要程序的地方标注出来」三步走，每步做完告诉我输出是什么，等我确认再往下。','把这份材料按提纲归并，产出带结论和数据的成稿；数字和引用单独列一张表，标出需要我核实的地方。'],
@@ -1286,21 +1530,7 @@ add('第三期',`<div class="eb">TROUBLESHOOT / 出问题了</div><h2>出岔子�
 </div>`);
 
 // 20 结尾
-add('第三期',`<div class="eb">CASE BANK / 能干点什么挣钱</div><h2>一百种拿 AI 挣钱的活，挑一条今天就开始</h2>
-<p class="sub">分十类，每条都写了：干什么、三步怎么走、第一笔钱谁给、最容易栽哪儿。不会技术、没人帮忙也能挑一条。</p>
-<div class="cards g5" style="margin-top:24px">
-  <div class="card" style="--c:#FFD48A"><div class="k">01</div><h3>内容代做</h3><p>写稿、剪片、做号</p></div>
-  <div class="card" style="--c:#7EE0FF"><div class="k">02</div><h3>知识付费</h3><p>把跑通的方法做成课</p></div>
-  <div class="card" style="--c:#FFA35F"><div class="k">03</div><h3>效率工具</h3><p>给小店做小应用</p></div>
-  <div class="card" style="--c:#FF7FC4"><div class="k">04</div><h3>本地服务</h3><p>帮实体店做线上</p></div>
-  <div class="card" style="--c:#6FE8B8"><div class="k">05</div><h3>垂直咨询</h3><p>法律、财务、教培</p></div>
-  <div class="card" style="--c:#FF8195"><div class="k">06</div><h3>电商文案</h3><p>详情页、主图、直播脚本</p></div>
-  <div class="card" style="--c:#FFD48A"><div class="k">07</div><h3>数据整理</h3><p>报表、对账、清洗</p></div>
-  <div class="card" style="--c:#7EE0FF"><div class="k">08</div><h3>翻译改写</h3><p>外贸、跨境、本地化</p></div>
-  <div class="card" style="--c:#FFA35F"><div class="k">09</div><h3>招聘外包</h3><p>JD、题库、初筛</p></div>
-  <div class="card" style="--c:#FF7FC4"><div class="k">10</div><h3>交付陪跑</h3><p>带着别人跑一遍</p></div>
-</div>
-<p class="note">100 条完整版在 haidashu.com.cn 的案例库，点开单独看。课上只需要让大家挑一条——挑完就能动手。</p>`);
+
 
 add('收尾前',`<div class="eb">HOMEWORK / 每期作业</div><h2>三期作业：学完一期，交一样看得见的东西</h2>
 <p class="sub">不交作业等于没学。每期只要求一样成品，做完就算过关。</p>
@@ -1365,12 +1595,38 @@ function go(n){
   document.getElementById('prev').disabled=n===0;
   document.getElementById('next').disabled=n===slides.length-1;
   slides[n].scrollTop=0;
+  paintBookBtn(n);
+}
+/* 右下角浮动图册入口：这一页配了图册才出现 */
+function paintBookBtn(n){
+  const fb=document.getElementById('floatBook'); if(!fb) return;
+  const el=slides[n] && slides[n].querySelector('.dstrip[data-d]');
+  const a=el && window.DIARY && DIARY[el.dataset.d];
+  if(!a){ fb.style.display='none'; fb.onclick=null; return; }
+  const k=el.dataset.d;
+  fb.style.display='flex';
+  fb.innerHTML='<span class="fbico">▤</span><span>配一本图册</span><b>'+a.n+' 页</b>';
+  fb.onclick=()=>diaryOpen(k);
 }
 document.getElementById('prev').onclick=()=>go(cur-1);
 document.getElementById('next').onclick=()=>go(cur+1);
 document.getElementById('btnToc').onclick=()=>go(1);
 document.getElementById('btnFull').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
 document.addEventListener('keydown',e=>{
+  var _dm=document.getElementById('diaryModal');
+  if(_dm && _dm.classList.contains('show')){
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();diaryGo(1);return}
+    if(e.key==='ArrowLeft'){e.preventDefault();diaryGo(-1);return}
+    if(e.key==='Escape'){e.preventDefault();diaryClose();return}
+    return;
+  }
+  var _cm=document.getElementById('caseModal');
+  if(_cm && _cm.classList.contains('show')){
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();caseGo(1);return}
+    if(e.key==='ArrowLeft'){e.preventDefault();caseGo(-1);return}
+    if(e.key==='Escape'){e.preventDefault();caseClose();return}
+    return;
+  }
   if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}
   if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
   if(e.key.toLowerCase()==='f'){document.getElementById('btnFull').click()}
@@ -1898,11 +2154,262 @@ window.calcRun=calcRun; window.genCopy=genCopy;
 try{
   var _pm=location.search.match(/[?&]p=(\d+)/);
   if(_pm){ var _pn=Math.max(0,Math.min(slides.length-1,+_pm[1]-1)); go(_pn); }
+  var _km=location.search.match(/[?&]k=([A-Za-z0-9_]+)/);
+  if(_km){ jumpKey(_km[1]); }
+  var _dm2=location.search.match(/[?&]d=(d\d\d)/);
+  if(_dm2){ setTimeout(()=>diaryOpen(_dm2[1]),120); }
+  var _cm2=location.search.match(/[?&]case=([a-z\-]+)/);
+  if(_cm2){ setTimeout(()=>caseOpen(_cm2[1]),120); }
 }catch(e){}
 
 safe('interactive',()=>{
   sortRender(); calcRun(); crashRender(); genRenderChips(); genRenderText();
 });
+
+
+/* ========== 5) 案例预览：点开就能看 ========== */
+let CASE_SLUG=null, CASE_P=1;
+function caseOpen(slug){
+  if(!window.CASES || !CASES[slug]){
+    alert('这个案例的预览图没跟课件放在一起。把「案例预览」文件夹和这个 html 放在同一层目录就行。');
+    return;
+  }
+  CASE_SLUG=slug; CASE_P=1;
+  document.getElementById('caseTitle').textContent=CASES[slug].title;
+  document.getElementById('caseTot').textContent=CASES[slug].pages.length;
+  document.getElementById('caseModal').classList.add('show');
+  caseRender();
+}
+function caseRender(){
+  const c=CASES[CASE_SLUG]; if(!c) return;
+  const pg=c.pages[CASE_P-1]; if(!pg) return;
+  document.getElementById('caseCur').textContent=CASE_P;
+  document.getElementById('caseTitle').textContent=c.title;
+  const el=document.getElementById('caseStage');
+  el.innerHTML = '<div class="pv">' + (pg.kind==='img'
+    ? '<img src="'+pg.src+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">'
+    : pg.html) + '</div>';
+  document.getElementById('casePrev').disabled = (CASE_P<=1);
+  document.getElementById('caseNext').disabled = (CASE_P>=c.pages.length);
+}
+function caseGo(d){
+  const c=CASES[CASE_SLUG]; if(!c) return;
+  const n=CASE_P+d;
+  if(n<1||n>c.pages.length) return;
+  CASE_P=n; caseRender();
+}
+function caseClose(){ document.getElementById('caseModal').classList.remove('show'); }
+window.caseOpen=caseOpen; window.caseGo=caseGo; window.caseClose=caseClose;
+
+/* 案例卡缩略图：用第 1 页缩小版当封面 */
+function renderCaseThumbs(){
+  document.querySelectorAll('[data-case]').forEach(el=>{
+    const slug=el.dataset.case, box=el.querySelector('.case-thumb');
+    if(!box||!window.CASES||!CASES[slug]) return;
+    const pg=CASES[slug].pages[0];
+    box.innerHTML = pg.kind==='img'
+      ? '<img src="'+pg.src+'" style="width:100%;height:100%;object-fit:cover">'
+      : '<div class="pv2" style="transform:none">'+pg.html+'</div>';
+    const m=el.querySelector('.cmeta');
+    if(m) m.textContent = CASES[slug].pages.length + ' 页 · 点开翻页看';
+  });
+}
+
+safe('caseThumbs',renderCaseThumbs);
+
+/* ========== 6) 十二本图册：墙 + 翻页查看器 ========== */
+let DIARY_SLUG=null, DIARY_P=1;
+function diaryOpen(s){
+  if(!window.DIARY || !DIARY[s]){
+    alert('图册没跟课件放在一起。把「日记图册」文件夹和这个 html 放在同一层目录就行。');
+    return;
+  }
+  DIARY_SLUG=s; DIARY_P=1; window.DIARY_T0=Date.now();
+  document.getElementById('diaryTitle').textContent=DIARY[s].title;
+  document.getElementById('diaryTot').textContent=DIARY[s].n;
+  document.getElementById('diaryModal').classList.add('show');
+  document.getElementById('diaryStage').scrollTop=0;
+  diaryRender();
+}
+function diaryRender(){
+  const a=DIARY[DIARY_SLUG]; if(!a) return;
+  document.getElementById('diaryCur').textContent=DIARY_P;
+  const el=document.getElementById('diaryStage');
+  el.innerHTML='<div class="dstage"><span class="dloading">正在打开第 '+DIARY_P+' 页…</span></div>';
+  const im=new Image();
+  im.onload=()=>{ if(DIARY_SLUG&&DIARY_P){
+    el.innerHTML='<div class="dstage" onclick="diaryZoom(this)"><img src="'+im.src+'" alt=""></div>';
+  } };
+  im.onerror=()=>{ el.innerHTML='<div class="dstage"><span class="dloading">这一页没找到，检查「日记图册」文件夹</span></div>'; };
+  im.src=DIARY_SRC(DIARY_SLUG,DIARY_P);
+  document.getElementById('diaryPrev').disabled=(DIARY_P<=1);
+  document.getElementById('diaryNext').disabled=(DIARY_P>=a.n);
+}
+function diaryGo(d){
+  const a=DIARY[DIARY_SLUG]; if(!a) return;
+  const n=DIARY_P+d;
+  if(n<1||n>a.n) return;
+  DIARY_P=n; diaryRender();
+}
+function diaryClose(){ document.getElementById('diaryModal').classList.remove('show'); DIARY_SLUG=null; }
+function diaryZoom(el){
+  if(Date.now()-(window.DIARY_T0||0)<450) return;   // 防开弹层那一下误触
+  el.classList.toggle('zoom');
+  if(el.classList.contains('zoom')) document.getElementById('diaryStage').scrollTop=0;
+}
+window.diaryZoom=diaryZoom;
+window.diaryOpen=diaryOpen; window.diaryGo=diaryGo; window.diaryClose=diaryClose;
+
+function renderDiaryGrid(){
+  const box=document.getElementById('diaryGrid');
+  if(!box||!window.DIARY) return;
+  let h='';
+  Object.keys(DIARY).forEach((k,i)=>{
+    const a=DIARY[k];
+    h+='<div class="diary-card" onclick="diaryOpen(\''+k+'\')">'
+      +'<div class="dc-cover"><img src="'+DIARY_SRC(k,1)+'" alt="" loading="lazy">'
+      +'<span class="dc-idx">'+(i+1)+'</span>'
+      +'<span class="dc-n">'+a.n+' 页</span></div>'
+      +'<div class="dc-body"><h3>'+a.title+'</h3><div class="dc-tag">'+a.tag+'</div></div></div>';
+  });
+  box.innerHTML=h;
+}
+safe('diaryGrid',renderDiaryGrid);
+
+/* 教学页里的小横条：3 张缩略 + 一句话，点了进查看器 */
+function renderDstrips(){
+  document.querySelectorAll('.dstrip[data-d]').forEach(el=>{
+    const k=el.dataset.d, a=window.DIARY&&DIARY[k];
+    if(!a) return;
+    /* 只放封面一张：A4 图缩到 40 多像素只剩灰噪点，三张看着像同一张 */
+    el.innerHTML='<img src="'+DIARY_SRC(k,1)+'" alt="">'
+      +'<div class="ds-t"><b>配一本图册：'+a.title+'</b>'+a.desc+'</div>'
+      +'<div class="ds-go">共 '+a.n+' 页 · 点开翻 →</div>';
+    el.onclick=()=>diaryOpen(k);
+  });
+}
+safe('dstrips',renderDstrips);
+
+/* ========== 7) 一个人能干的一百种活 ========== */
+const HZ_CATS=['全部','写东西','做图做视频','做表算账','做资料','做网站小程序','接单交付','教人陪跑','招人管人','卖货找客户','自己省时间'];
+const HZ=[
+ ['写东西','公众号推文代写','一周三篇，按篇收，300–800/篇'],
+ ['写东西','短视频口播稿','一次出 20 条，包月 2000 起'],
+ ['写东西','商品详情页文案','一个链接 200，批量再谈'],
+ ['写东西','小红书笔记批量出','一天 10 条，包月 1500'],
+ ['写东西','企业宣传册文字','一本 3000–8000'],
+ ['写东西','简历改写 + 面试话术','一份 300，加话术 500'],
+ ['写东西','招投标文件初稿','一份 2000 起，急单加价'],
+ ['写东西','公司制度 / SOP 起草','一套 1500'],
+ ['写东西','年终总结代写','一份 300–500，年底最忙'],
+ ['写东西','婚礼寿宴致辞','一份 200，人情单好接'],
+ ['做图做视频','电商主图套图','一套 5 张 300'],
+ ['做图做视频','海报 / 活动图','一张 100–300'],
+ ['做图做视频','头像 / 形象照','一组 9 张 99'],
+ ['做图做视频','短视频剪辑','一条 150–300，包月更划算'],
+ ['做图做视频','口播视频一条龙','稿+配音+字幕+成片，500/条'],
+ ['做图做视频','企业宣传视频','一条 3000 起'],
+ ['做图做视频','PPT 美化','一页 30–50'],
+ ['做图做视频','产品 3D 展示图','一张 500'],
+ ['做图做视频','户型 / 房型效果图','一张 300'],
+ ['做图做视频','白板讲解动画','一分钟 800'],
+ ['做表算账','Excel 表格清洗','一份 300 起'],
+ ['做表算账','财务报表模板','一套 500'],
+ ['做表算账','销售数据看板','一个 1500'],
+ ['做表算账','进销存台账搭建','一套 2000'],
+ ['做表算账','工资表 / 考勤自动算','一套 800'],
+ ['做表算账','报销单据整理','一批 500'],
+ ['做表算账','对账单核对','一份 500，量大加价'],
+ ['做表算账','客户名单清洗去重','一万条 300'],
+ ['做表算账','库存盘点表','一套 600'],
+ ['做表算账','经营月报自动生成','一个月 1000，按订阅收'],
+ ['做资料','企业知识库搭建','一套 5000 起'],
+ ['做资料','产品手册电子化','一本 2000'],
+ ['做资料','老合同扫描归档','一批 800'],
+ ['做资料','会议录音转纪要','一场 200'],
+ ['做资料','培训视频转文字稿','一小时 150'],
+ ['做资料','客服话术库','一套 1500'],
+ ['做资料','行业资料汇编','一份 800'],
+ ['做资料','法规政策跟踪简报','月费 500'],
+ ['做资料','档案管理系统','一套 8000 起'],
+ ['做资料','照片 / 声像资料整理','一批 1500'],
+ ['做网站小程序','个人主页 / 作品集站','一个 1500'],
+ ['做网站小程序','企业官网','一个 3000–8000'],
+ ['做网站小程序','微信小程序','一个 5000 起'],
+ ['做网站小程序','活动报名页','一个 500'],
+ ['做网站小程序','产品报价计算器','一个 800'],
+ ['做网站小程序','门店预约小程序','一个 3000'],
+ ['做网站小程序','内部审批小工具','一个 2000'],
+ ['做网站小程序','数据查询小工具','一个 1500'],
+ ['做网站小程序','问卷收集 + 自动分析','一套 800'],
+ ['做网站小程序','网站维护年费','一年 1200/站'],
+ ['接单交付','上门装 AI 工作台','一次 800'],
+ ['接单交付','企业 AI 内训','半天 3000 起'],
+ ['接单交付','AI 整体规划咨询','一次 2000'],
+ ['接单交付','岗位 AI 化改造','一个岗位 5000'],
+ ['接单交付','内网 / 离线 AI 部署','一套 1.5 万起'],
+ ['接单交付','智能客服搭建','一套 8000'],
+ ['接单交付','GEO 优化','一季度 6000 起'],
+ ['接单交付','舆情监控方案','一套 1 万起'],
+ ['接单交付','商圈管理系统','一套 3 万起'],
+ ['接单交付','长期陪跑维保','一年 1.2 万起'],
+ ['教人陪跑','一对一 AI 陪跑','一小时 300'],
+ ['教人陪跑','小白 AI 入门班','一期 999/人'],
+ ['教人陪跑','家长 AI 辅导课','一期 599'],
+ ['教人陪跑','老师 AI 备课班','一期 899'],
+ ['教人陪跑','老板 AI 小班','一人 3000'],
+ ['教人陪跑','企业内训师培养','一期 8000'],
+ ['教人陪跑','学员作品集辅导','一期 1500'],
+ ['教人陪跑','付费社群年费','一年 365'],
+ ['教人陪跑','训练营带班','一期 1299'],
+ ['教人陪跑','教材 / 课件授权','一套 2000'],
+ ['招人管人','岗位 JD 代写','一份 200'],
+ ['招人管人','简历筛选','一百份 500'],
+ ['招人管人','面试题库搭建','一套 800'],
+ ['招人管人','面试记录整理','一批 300'],
+ ['招人管人','新员工培训手册','一本 1500'],
+ ['招人管人','员工手册 / 制度汇编','一套 2000'],
+ ['招人管人','绩效考核表设计','一套 1200'],
+ ['招人管人','离职交接清单','一份 300'],
+ ['招人管人','招聘海报 + 文案','一套 300'],
+ ['招人管人','按岗位初筛候选人','一岗 800'],
+ ['卖货找客户','朋友圈文案 30 条','一批 300'],
+ ['卖货找客户','私信话术包','一套 500'],
+ ['卖货找客户','朋友圈配图 30 张','一批 500'],
+ ['卖货找客户','老客户唤醒短信','一批 300'],
+ ['卖货找客户','直播脚本','一场 800'],
+ ['卖货找客户','团购活动方案','一份 1000'],
+ ['卖货找客户','门店地推物料','一套 600'],
+ ['卖货找客户','客户回访话术','一套 400'],
+ ['卖货找客户','渠道招商 PPT','一份 2000'],
+ ['卖货找客户','报价单 / 合同模板','一套 500'],
+ ['自己省时间','每天出 5 条选题','自用，一天省 1 小时'],
+ ['自己省时间','文件批量改名整理','自用，一次省半天'],
+ ['自己省时间','照片批量压缩归类','自用，素材不再乱'],
+ ['自己省时间','录音转文字归档','自用，找东西不用听'],
+ ['自己省时间','网页内容抓下来整理','自用，资料一次收齐'],
+ ['自己省时间','竞品价格每天自动盯','自用；做成服务 500/月'],
+ ['自己省时间','行业早报自动生成','自用；做成服务 300/月'],
+ ['自己省时间','票据发票自动归档','自用，报账不再翻箱'],
+ ['自己省时间','周报自动生成','自用，周五不用熬'],
+ ['自己省时间','重复操作录成脚本','自用，一次省一辈子']
+];
+let HZ_CAT='全部';
+function hzRender(){
+  const tabs=document.getElementById('hzTabs'), list=document.getElementById('hzList');
+  if(!tabs||!list) return;
+  tabs.innerHTML=HZ_CATS.map(c=>'<button class="gchip'+(c===HZ_CAT?' on':'')+'" onclick="hzPick(\''+c+'\')">'
+    +c+(c==='全部'?' 100':' '+HZ.filter(x=>x[0]===c).length)+'</button>').join('');
+  const rows=HZ_CAT==='全部'?HZ:HZ.filter(x=>x[0]===HZ_CAT);
+  list.innerHTML=rows.map((r,i)=>{
+    const n=HZ.indexOf(r)+1;
+    return '<div class="hz"><span class="hn">'+String(n).padStart(3,'0')+'</span><div>'
+      +'<div class="ht">'+r[1]+'</div><div class="hd">'+r[2]+'</div></div></div>';
+  }).join('');
+}
+function hzPick(c){ HZ_CAT=c; hzRender(); }
+window.hzPick=hzPick;
+safe('hustle',hzRender);
 
 if(_errors.length)document.title='[部分填充失败:'+_errors.join('|')+']';
 </script>
