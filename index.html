@@ -6,10 +6,10 @@
 <title>AI 应用实战课 · 引擎版（18 关实操闭环）· 海大叔 AI 新媒体工作室</title>
 <style>
   :root{
-    --bg:#080C18; --bg2:#0B1020; --card:#151D33; --card2:#1B2440;
-    --cyan:#5EEAD4; --blue:#7DD3FC; --purple:#A78BFA; --gold:#FBBF24;
-    --green:#34D399; --red:#FB7185; --white:#F5F7FF; --text:#DCE3F5;
-    --muted:#9AA6C4; --dim:#6B7696; --line:#26324F; --glow:rgba(91,140,255,.35);
+    --bg:#140E25; --bg2:#1C1334; --card:#241842; --card2:#2F2050;
+    --cyan:#FFA35F; --blue:#7EE0FF; --purple:#FF7FC4; --gold:#FFD48A;
+    --green:#6FE8B8; --red:#FF8195; --white:#FFF7F2; --text:#EDE2F7;
+    --muted:#B8A6D0; --dim:#8A78A8; --line:#42305F; --glow:rgba(255,150,220,.35);
     --mono:'SF Mono',ui-monospace,'JetBrains Mono',Menlo,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -21,18 +21,20 @@
   }
   /* 背景光晕 */
   .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .aurora::before,.aurora::after{content:'';position:absolute;border-radius:50%;filter:blur(110px);opacity:.5}
-  .aurora::before{width:760px;height:760px;background:#2b2f7d;top:-280px;left:-160px}
-  .aurora::after{width:680px;height:680px;background:#123a63;bottom:-300px;right:-140px}
-  .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.25;
-    background-image:linear-gradient(rgba(120,150,220,.07) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(120,150,220,.07) 1px,transparent 1px);
+  .aurora::before,.aurora::after{content:'';position:absolute;border-radius:50%;filter:blur(150px);opacity:.42}
+  .aurora::before{width:820px;height:820px;background:radial-gradient(circle,#FF3D9A,#8B1E6B 52%,transparent 74%);top:-380px;left:-260px}
+  .aurora::after{width:760px;height:760px;background:radial-gradient(circle,#7C3DFF,#3B1480 52%,transparent 74%);bottom:-400px;right:-240px}
+  .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.95;
+    background-image:linear-gradient(rgba(180,150,255,.075) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(180,150,255,.075) 1px,transparent 1px);
     background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%)}
 
   /* 布局 */
   .app{position:relative;z-index:2;height:100vh;display:flex;flex-direction:column}
   header{height:60px;display:flex;align-items:center;justify-content:space-between;
-    padding:0 34px;border-bottom:1px solid var(--line);background:rgba(8,12,24,.72);backdrop-filter:blur(12px)}
+    padding:0 34px;border-bottom:1px solid rgba(255,150,215,.16);
+    background:linear-gradient(180deg,rgba(46,30,74,.95),rgba(28,19,52,.86));backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(200,160,255,.06),0 8px 28px rgba(0,0,0,.32)}
   .brand{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--white)}
   .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
   .brand small{color:var(--dim);font-weight:400;font-size:12px;margin-left:6px}
@@ -73,7 +75,7 @@
     border-radius:18px;padding:22px 24px;position:relative;overflow:hidden;transition:.25s}
   .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
     background:linear-gradient(90deg,transparent,var(--c,var(--blue)),transparent);opacity:.7}
-  .card:hover{transform:translateY(-4px);border-color:var(--c,var(--blue));box-shadow:0 10px 40px rgba(0,0,0,.4),0 0 26px rgba(91,140,255,.15)}
+  .card:hover{transform:translateY(-4px);border-color:var(--c,var(--blue));box-shadow:0 10px 40px rgba(40,10,60,.35),0 0 26px rgba(255,150,220,.15)}
   .card .k{font-family:var(--mono);font-size:13px;color:var(--c,var(--cyan));letter-spacing:1px;margin-bottom:9px}
   .card h3{font-size:22px;color:var(--white);margin-bottom:9px;font-weight:700}
   .card p{font-size:16px;color:var(--muted);line-height:1.65}
@@ -86,7 +88,7 @@
   .card .cta:hover{background:var(--c,var(--cyan));color:var(--bg)}
   a.tool{text-decoration:none;color:inherit;display:block}
   a.tool .card{cursor:pointer}
-  .glow-card{border-color:var(--purple);box-shadow:0 0 34px rgba(167,139,250,.18)}
+  .glow-card{border-color:var(--purple);box-shadow:0 0 34px rgba(255,127,196,.18)}
   /* 五工具紧凑卡 */
   .cards.g5 .card{padding:16px 15px}
   .cards.g5 .card h3{font-size:19px;margin-bottom:2px}
@@ -108,17 +110,17 @@
   .pcol ul{list-style:none}.pcol li{font-size:16px;line-height:1.65;color:var(--text);
     padding:7px 0 7px 18px;position:relative;border-bottom:1px dashed rgba(255,255,255,.06)}
   .pcol li::before{content:'›';position:absolute;left:0;color:var(--c);font-weight:700}
-  .pcol code{display:block;background:#0E1528;border:1px solid var(--line);border-radius:9px;
-    padding:11px 13px;font-size:15px;line-height:1.7;color:#C7D6F5;margin:8px 0;
+  .pcol code{display:block;background:#1D1533;border:1px solid var(--line);border-radius:9px;
+    padding:11px 13px;font-size:15px;line-height:1.7;color:#E4D6F5;margin:8px 0;
     font-family:inherit;word-break:break-word}
-  .pass{margin-top:14px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);
+  .pass{margin-top:14px;background:rgba(111,232,184,.1);border:1px solid rgba(111,232,184,.35);
     border-radius:10px;padding:11px 16px;color:var(--green);font-size:15px}
 
   /* 作品展示 */
   .showcase{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
   .work{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);
     display:flex;flex-direction:column;transition:.25s}
-  .work:hover{border-color:var(--purple);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  .work:hover{border-color:var(--purple);transform:translateY(-3px);box-shadow:0 12px 40px rgba(40,10,60,.35)}
   .work .thumb{height:112px;position:relative;display:flex;align-items:center;justify-content:center;
     font-family:var(--mono);font-size:30px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.9)}
   .work .thumb span{position:absolute;bottom:10px;left:16px;font-size:11px;color:rgba(255,255,255,.7);letter-spacing:1px}
@@ -135,11 +137,12 @@
   .work.wide h3{font-size:22px}
   .work.wide p{font-size:14px}
   .work .status{font-size:11px;font-family:var(--mono);padding:3px 9px;border-radius:12px;position:absolute;top:12px;right:12px}
-  .st-live{background:rgba(52,211,153,.18);color:#6EE7B7;border:1px solid rgba(52,211,153,.4)}
-  .st-local{background:rgba(251,191,36,.16);color:#FCD34D;border:1px solid rgba(251,191,36,.4)}
+  .st-live{background:rgba(111,232,184,.18);color:#6EE7B7;border:1px solid rgba(111,232,184,.4)}
+  .st-local{background:rgba(255,212,138,.16);color:#FFD98A;border:1px solid rgba(255,212,138,.4)}
 
   /* 底部导航 */
-  footer{height:58px;border-top:1px solid var(--line);background:rgba(8,12,24,.8);
+  footer{height:58px;border-top:1px solid rgba(255,150,215,.14);
+    background:linear-gradient(0deg,rgba(46,30,74,.95),rgba(28,19,52,.86));
     backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 34px;flex-shrink:0}
   .nav{display:flex;gap:10px;align-items:center}
   .nav button{border:1px solid var(--line);background:var(--card);color:var(--text);
@@ -161,9 +164,9 @@
   .toc p{color:var(--muted);font-size:13px;line-height:1.45}
 
   .badge{display:inline-block;font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:12px;
-    background:rgba(125,211,252,.12);color:var(--blue);border:1px solid rgba(125,211,252,.3);margin-left:8px}
-  .badge.g{background:rgba(52,211,153,.12);color:var(--green);border-color:rgba(52,211,153,.3)}
-  .badge.p{background:rgba(167,139,250,.12);color:var(--purple);border-color:rgba(167,139,250,.3)}
+    background:rgba(126,224,255,.12);color:var(--blue);border:1px solid rgba(126,224,255,.3);margin-left:8px}
+  .badge.g{background:rgba(111,232,184,.12);color:var(--green);border-color:rgba(111,232,184,.3)}
+  .badge.p{background:rgba(255,127,196,.12);color:var(--purple);border-color:rgba(255,127,196,.3)}
   .note{font-size:15px;color:var(--dim);margin-top:18px;line-height:1.6}
   .big-num{font-family:var(--mono);font-size:clamp(80px,12vw,150px);font-weight:800;line-height:1;
     background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;
@@ -175,10 +178,10 @@
   
   .work-banner{display:flex;align-items:center;gap:20px;padding:16px 22px;margin-top:22px;
     border:1px solid var(--purple);border-radius:16px;text-decoration:none;color:inherit;
-    background:linear-gradient(100deg,rgba(167,139,250,.14),var(--card));transition:.2s}
-  .work-banner:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(167,139,250,.2)}
+    background:linear-gradient(100deg,rgba(255,127,196,.14),var(--card));transition:.2s}
+  .work-banner:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(255,127,196,.2)}
   .work-banner .wb-icon{font-family:var(--mono);font-size:40px;font-weight:800;flex-shrink:0;
-    width:70px;height:70px;display:grid;place-items:center;border-radius:14px;background:rgba(251,191,36,.12)}
+    width:70px;height:70px;display:grid;place-items:center;border-radius:14px;background:rgba(255,212,138,.12)}
   .work-banner h3{color:var(--white);font-size:19px;margin-bottom:4px}
   .work-banner p{color:var(--muted);font-size:13px;line-height:1.5}
   .work-banner .wb-open{flex-shrink:0;color:var(--cyan);font-size:13px;border:1px solid var(--cyan);
@@ -196,7 +199,7 @@
   .skl .skl-no{font-family:var(--mono);font-size:13px;color:var(--cyan)}
   .skl .skl-nm{font-size:17px;color:var(--white);font-weight:700}
   .skl .skl-tg{font-size:13px;color:var(--purple);margin-left:auto}
-  .skl .skl-cp{font-size:14.5px;line-height:1.6;color:#C7D6F5;background:#0E1528;
+  .skl .skl-cp{font-size:14.5px;line-height:1.6;color:#E4D6F5;background:#1D1533;
     border:1px solid var(--line);border-radius:9px;padding:9px 11px}
 
   /* ===== 提示词总库 ===== */
@@ -207,7 +210,7 @@
   .pm-chip{font-size:13.5px;padding:7px 13px;border-radius:20px;border:1px solid var(--line);background:var(--card);
     color:var(--muted);cursor:pointer;transition:.15s}
   .pm-chip:hover{border-color:var(--blue);color:var(--blue)}
-  .pm-chip.on{border-color:var(--cyan);color:var(--cyan);background:rgba(94,234,212,.1)}
+  .pm-chip.on{border-color:var(--cyan);color:var(--cyan);background:rgba(255,154,108,.1)}
   .pm-list{margin-top:12px;flex:1;min-height:260px;overflow:auto;display:grid;grid-template-columns:repeat(2,1fr);
     gap:9px;align-content:start;padding-right:4px}
   .pm-list::-webkit-scrollbar{width:6px}.pm-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
@@ -243,9 +246,9 @@
   .app-c a:hover{border-color:var(--cyan)}
   .app-c a.hot{border-color:var(--cyan);color:var(--cyan)}
   /* ===== 界面示意图 ===== */
-  .ui-mock{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px;background:#0E1528;flex-shrink:0}
-  .ui-mock .win-bar{height:30px;background:#1B2440;display:flex;align-items:center;gap:7px;padding:0 12px}
-  .ui-mock .win-bar i{width:9px;height:9px;border-radius:50%;background:#39456b;display:block}
+  .ui-mock{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px;background:#1D1533;flex-shrink:0}
+  .ui-mock .win-bar{height:30px;background:#38281F;display:flex;align-items:center;gap:7px;padding:0 12px}
+  .ui-mock .win-bar i{width:9px;height:9px;border-radius:50%;background:#6B4E3C;display:block}
   .ui-mock .win-bar em{font-style:normal;font-size:11px;color:var(--dim);margin-left:8px;font-family:var(--mono)}
   .ui-mock .ui-body{display:grid;grid-template-columns:210px 1fr 260px;height:264px}
   .ui-mock .uip{border-right:1px solid var(--line);padding:11px 13px;font-size:12.5px;color:var(--muted);overflow:hidden}
@@ -255,7 +258,7 @@
   .ui-mock .uic{padding:12px 16px;display:flex;flex-direction:column;gap:8px}
   .ui-mock .uic .bubble{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;
     font-size:12.5px;color:var(--text);line-height:1.55}
-  .ui-mock .uic .bubble.me{background:rgba(94,234,212,.09);border-color:rgba(94,234,212,.35)}
+  .ui-mock .uic .bubble.me{background:rgba(255,154,108,.09);border-color:rgba(255,154,108,.35)}
   .ui-mock .uic .tagline{font-size:11px;color:var(--dim);font-family:var(--mono)}
   .ui-mock .uir{border-left:1px solid var(--line);padding:11px 13px;font-size:12.5px;color:var(--muted)}
   .ui-mock .uir b{color:var(--purple);display:block;font-size:11.5px;margin-bottom:7px;font-family:var(--mono);letter-spacing:1px}
@@ -263,56 +266,130 @@
   .ui-note{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;flex-shrink:0}
   .ui-note div{font-size:13px;color:var(--muted);line-height:1.5;border-left:2px solid var(--cyan);padding-left:10px}
   .ui-note b{color:var(--white)}
-.demo-modal{position:fixed;inset:0;z-index:999;background:rgba(4,8,18,.97);display:none;flex-direction:column}
+.demo-modal{position:fixed;inset:0;z-index:999;background:rgba(20,14,12,.97);display:none;flex-direction:column}
   .demo-modal.show{display:flex}
   .demo-bar{height:54px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
-    padding:0 22px;background:#111a30;border-bottom:1px solid var(--line);color:var(--text);font-size:14px}
+    padding:0 22px;background:#2C1F46;border-bottom:1px solid var(--line);color:var(--text);font-size:14px}
   .demo-bar b{color:var(--cyan)}
   .demo-bar button{background:var(--card);border:1px solid var(--line);color:var(--text);
     padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;transition:.2s}
   .demo-bar button:hover{border-color:var(--cyan);color:var(--cyan)}
   .demo-modal iframe{flex:1;width:100%;border:0;background:#fff}
 
+
+  /* 大标题暖金渐变（不影响卡片内小标题） */
+  .slide > h1,.slide > h2{
+    background:linear-gradient(96deg,#FFF9F4 0%,#FFE3B0 42%,#FF9EDB 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .slide .center h1,.slide .center .lead{background:none;-webkit-text-fill-color:currentColor}
+  .slide .center h1{color:#FFF9F4}
+  .slide .sub{color:#C0AEDA}
+  .slide .eb{color:#FFAE7E}
+
+
+  /* 章节过渡页 */
+  .chapter{display:flex;flex-direction:column;justify-content:center;height:100%;max-width:960px}
+  .ch-num{font-family:var(--mono);font-size:13px;letter-spacing:5px;color:#FF9EDB;margin-bottom:20px;
+    display:flex;align-items:center;gap:12px}
+  .ch-num::after{content:'';flex:0 0 60px;height:1px;background:linear-gradient(90deg,#FF9EDB,transparent)}
+  .chapter h1{font-size:clamp(32px,4.4vw,58px);line-height:1.22;color:#FFF9F4;margin-bottom:22px;font-weight:800}
+  .ch-lead{font-size:18px;line-height:1.85;color:var(--muted);max-width:780px}
+  .ch-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .ch-list span{font-size:14.5px;color:var(--text);border:1px solid var(--line);border-radius:22px;
+    padding:8px 17px;background:var(--card)}
+
+  /* ===== 互动组件：分拣游戏 / 算账器 / 提示词生成器 / 翻车现场 ===== */
+  .game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .g-card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:15px 17px;transition:.2s}
+  .g-card:hover{border-color:rgba(255,154,108,.4)}
+  .g-q{font-size:15.5px;color:var(--white);line-height:1.5;margin-bottom:12px;min-height:46px}
+  .g-btns{display:flex;gap:8px}
+  .g-btn{flex:1;border:1px solid var(--line);background:#251B3D;color:var(--text);border-radius:9px;
+    padding:9px 0;font-size:14px;cursor:pointer;font-family:inherit;transition:.15s}
+  .g-btn:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+  .g-btn.right{border-color:var(--green);background:rgba(111,232,184,.18);color:#B9F7DA}
+  .g-btn.wrong{border-color:var(--red);background:rgba(255,129,149,.18);color:#FFD3DC}
+  .g-btn:disabled{cursor:default;opacity:.55}
+  .g-btn.right:disabled,.g-btn.wrong:disabled{opacity:1}
+  .g-exp{font-size:13.5px;line-height:1.65;color:var(--muted);margin-top:10px;display:none}
+  .g-exp.show{display:block}
+  .g-score{margin-top:16px;font-size:15px;color:var(--gold);font-weight:600}
+
+  .calc{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin-top:20px}
+  .calc-box{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px 22px}
+  .calc-box .cl{font-size:14.5px;color:var(--muted);margin-bottom:6px}
+  .calc-box input[type=range]{width:100%;accent-color:var(--cyan);margin:4px 0 16px;height:5px}
+  .calc-num{font-family:var(--mono);font-size:20px;color:var(--cyan);margin-bottom:14px}
+  .calc-out{font-size:15px;line-height:2.1;color:var(--text)}
+  .calc-out b{font-size:29px;color:var(--gold);font-family:var(--mono);margin:0 3px}
+  .calc-tip{font-size:13.5px;color:var(--dim);line-height:1.7;margin-top:12px}
+
+  .gen-row{margin-top:15px}
+  .gt{font-size:14.5px;color:var(--muted);margin-bottom:9px}
+  .gchips{display:flex;flex-wrap:wrap;gap:8px}
+  .gchip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:20px;
+    padding:8px 16px;font-size:14px;cursor:pointer;font-family:inherit;transition:.15s}
+  .gchip:hover{border-color:var(--cyan)}
+  .gchip.on{border-color:var(--cyan);background:rgba(255,154,108,.18);color:var(--cyan);font-weight:600}
+  .gen-out{margin-top:18px;border:1px solid rgba(255,154,108,.35);background:#1D1533;border-radius:12px;
+    padding:16px 19px;font-size:15.5px;line-height:1.85;color:var(--text);min-height:62px}
+  .gen-actions{display:flex;gap:10px;margin-top:12px;align-items:center}
+  .gen-copy{background:linear-gradient(135deg,#FFA35F,#FF7A4D);color:#2A1035;font-weight:700;
+    border:0;padding:11px 22px;border-radius:10px;cursor:pointer;font-size:15px;font-family:inherit}
+  .gen-copy:hover{filter:brightness(1.08)}
+
+  .crash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .crash{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px 18px;
+    cursor:pointer;transition:.2s}
+  .crash:hover{border-color:var(--red);transform:translateY(-2px)}
+  .crash.open{border-color:rgba(255,129,149,.5);background:rgba(255,129,149,.07)}
+  .crash .ct{font-size:15.5px;color:var(--white);line-height:1.5;font-weight:600}
+  .crash .cm{font-size:12.5px;color:var(--dim);margin-top:6px;font-family:var(--mono)}
+  .crash .cb{font-size:14px;line-height:1.75;color:var(--muted);margin-top:10px;display:none}
+  .crash.open .cb{display:block}
+  .crash .cb b{color:var(--green)}
+
   /* ========== 引擎层：关卡 / 随堂测 / 真机桥 / 关卡地图 ========== */
   .kou-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;
-    letter-spacing:1.6px;color:var(--gold);border:1px solid rgba(251,191,36,.42);
-    background:rgba(251,191,36,.1);padding:5px 13px;border-radius:20px;margin-bottom:13px}
+    letter-spacing:1.6px;color:var(--gold);border:1px solid rgba(255,212,138,.42);
+    background:rgba(255,212,138,.1);padding:5px 13px;border-radius:20px;margin-bottom:13px}
   .kou-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
   .pass-row{display:flex;align-items:center;gap:14px;margin-top:13px;flex-wrap:wrap;flex-shrink:0}
-  .pass-btn{background:linear-gradient(135deg,rgba(52,211,153,.2),rgba(94,234,212,.12));
-    border:1px solid rgba(52,211,153,.55);color:#A7F3D0;padding:11px 24px;border-radius:10px;
+  .pass-btn{background:linear-gradient(135deg,rgba(111,232,184,.2),rgba(255,154,108,.12));
+    border:1px solid rgba(111,232,184,.55);color:#B9F7DA;padding:11px 24px;border-radius:10px;
     cursor:pointer;font-size:15.5px;font-family:inherit;font-weight:600;transition:.2s}
-  .pass-btn:hover{background:rgba(52,211,153,.28);box-shadow:0 0 20px rgba(52,211,153,.35)}
-  .pass-btn.ok{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.3);color:rgba(167,243,208,.7);cursor:default}
+  .pass-btn:hover{background:rgba(111,232,184,.28);box-shadow:0 0 20px rgba(111,232,184,.35)}
+  .pass-btn.ok{background:rgba(111,232,184,.1);border-color:rgba(111,232,184,.3);color:rgba(167,243,208,.7);cursor:default}
   .pass-state{font-size:13.5px;color:var(--dim)}
   /* 悬浮过关按钮：实操页右下角常驻，不用滚到底 */
   .float-pass{position:absolute;right:26px;bottom:22px;z-index:30;
-    background:linear-gradient(135deg,#34D399,#5EEAD4);color:#04231B;font-weight:800;
+    background:linear-gradient(135deg,#6FE8B8,#FFA35F);color:#2A1035;font-weight:800;
     font-size:15px;padding:13px 24px;border:0;border-radius:999px;cursor:pointer;font-family:inherit;
-    box-shadow:0 8px 28px rgba(52,211,153,.42);transition:.2s}
-  .float-pass:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(52,211,153,.55)}
-  .float-pass.ok{background:rgba(52,211,153,.14);color:#A7F3D0;font-weight:600;
-    border:1px solid rgba(52,211,153,.45);box-shadow:none;cursor:default}
+    box-shadow:0 8px 28px rgba(111,232,184,.42);transition:.2s}
+  .float-pass:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(111,232,184,.55)}
+  .float-pass.ok{background:rgba(111,232,184,.14);color:#B9F7DA;font-weight:600;
+    border:1px solid rgba(111,232,184,.45);box-shadow:none;cursor:default}
 
   /* 随堂测 */
   .qbox{border:1px solid var(--line);border-radius:14px;padding:17px 20px;background:var(--card);margin-top:14px}
   .qtitle{font-size:17.5px;color:var(--white);line-height:1.55;margin-bottom:13px;font-weight:600}
-  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#0E1528;
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#1D1533;
     color:var(--text);padding:12px 16px;border-radius:10px;font-size:16px;margin-bottom:9px;
     cursor:pointer;font-family:inherit;transition:.15s;line-height:1.5}
-  .opt:hover:not(:disabled){border-color:var(--blue);background:#111B33}
-  .opt.right{border-color:var(--green);background:rgba(52,211,153,.14);color:#A7F3D0}
-  .opt.wrong{border-color:var(--red);background:rgba(251,113,133,.14);color:#FECDD3}
+  .opt:hover:not(:disabled){border-color:var(--blue);background:#251B3D}
+  .opt.right{border-color:var(--green);background:rgba(111,232,184,.14);color:#B9F7DA}
+  .opt.wrong{border-color:var(--red);background:rgba(255,129,149,.14);color:#FFD3DC}
   .opt:disabled{cursor:default}
-  .why{font-size:15px;color:var(--green);background:rgba(52,211,153,.09);
-    border:1px solid rgba(52,211,153,.3);border-radius:9px;padding:11px 15px;margin-top:6px;
+  .why{font-size:15px;color:var(--green);background:rgba(111,232,184,.09);
+    border:1px solid rgba(111,232,184,.3);border-radius:9px;padding:11px 15px;margin-top:6px;
     display:none;line-height:1.65}
   .why.show{display:block}
 
   /* 真机桥 */
   .drop{margin-top:18px;border:2px dashed var(--line);border-radius:16px;padding:32px 20px;
     text-align:center;background:var(--card);transition:.2s;cursor:pointer;flex-shrink:0}
-  .drop:hover,.drop.hot{border-color:var(--cyan);background:rgba(94,234,212,.07)}
+  .drop:hover,.drop.hot{border-color:var(--cyan);background:rgba(255,154,108,.07)}
   .dic{font-size:36px;margin-bottom:10px}
   .drop p{font-size:16px;color:var(--muted);line-height:1.6}
   .drop b{color:var(--cyan)}
@@ -320,8 +397,8 @@
   .verdict{margin-top:14px;border-radius:12px;padding:14px 18px;font-size:15px;
     line-height:1.8;display:none;flex-shrink:0}
   .verdict.show{display:block}
-  .verdict.pass{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.42);color:#A7F3D0}
-  .verdict.fail{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.42);color:#FECDD3}
+  .verdict.pass{background:rgba(111,232,184,.1);border:1px solid rgba(111,232,184,.42);color:#B9F7DA}
+  .verdict.fail{background:rgba(255,129,149,.1);border:1px solid rgba(255,129,149,.42);color:#FFD3DC}
   .verdict .vrow{display:flex;gap:9px}
   .verdict .vrow>span:first-child{width:16px;flex-shrink:0}
 
@@ -335,15 +412,15 @@
     border-radius:10px;padding:9px 12px;background:var(--card);cursor:pointer;
     transition:.18s;min-width:0}
   .gate-item:hover{border-color:var(--cyan);background:var(--card2)}
-  .gate-item.on{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.08)}
+  .gate-item.on{border-color:rgba(111,232,184,.5);background:rgba(111,232,184,.08)}
   .gi-n{font-family:var(--mono);font-size:11.5px;color:var(--dim);flex-shrink:0}
   .gate-item.on .gi-n{color:var(--green)}
   .gi-t{font-size:13.5px;color:var(--text);flex:1;line-height:1.35;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .gate-item.on .gi-t{color:#A7F3D0}
-  .gi-b{font-family:var(--mono);font-size:10.5px;color:var(--purple);border:1px solid rgba(167,139,250,.35);
+  .gate-item.on .gi-t{color:#B9F7DA}
+  .gi-b{font-family:var(--mono);font-size:10.5px;color:var(--purple);border:1px solid rgba(255,127,196,.35);
     border-radius:9px;padding:2px 7px;flex-shrink:0;align-self:center}
-  .gate-item.on .gi-b{color:var(--green);border-color:rgba(52,211,153,.4)}
+  .gate-item.on .gi-b{color:var(--green);border-color:rgba(111,232,184,.4)}
 
   /* 窄屏：收起两个内容跳转 chip，保证关卡和翻页不被挤 */
   @media (max-width:1080px){
@@ -365,11 +442,11 @@
   <header>
     <div class="brand"><span class="dot"></span>AI 应用实战课 <small>可交互课件 · 边做边学边落地</small></div>
     <div class="h-actions">
-      <span class="chip" id="kouChip" style="color:var(--gold);border-color:rgba(251,191,36,.45)">关卡 0 / 18</span>
+      <span class="chip" id="kouChip" style="color:var(--gold);border-color:rgba(255,212,138,.45)">关卡 0 / 18</span>
       <span class="chip" id="phaseChip">第一期</span>
       <button class="chip" style="cursor:pointer" title="关卡地图" onclick="jumpGate()">关卡地图</button>
       <button class="chip" style="cursor:pointer" title="100 条提示词" onclick="jumpKey('PMLIB')">100 条提示词</button>
-      <button class="chip" style="cursor:pointer" title="三本操作手册" onclick="go(S.findIndex(x=>x.html.indexOf('三本对照抄版手册')>=0))">操作手册</button>
+      <button class="chip" style="cursor:pointer" title="三本操作手册" onclick="go(S.findIndex(x=>x.html.indexOf('三本照抄版说明书')>=0))">操作手册</button>
       <button class="icon-btn" id="btnToc" title="目录">☰</button>
       <button class="icon-btn" id="btnFull" title="全屏">⛶</button>
     </div>
@@ -424,37 +501,37 @@ function jumpKey(k){
 }
 function closeOnepass(){document.getElementById('demoModal').classList.remove('show')}
 const TOOL={
-  wb:{name:'WorkBuddy',url:'https://www.workbuddy.cn',c:'#5EEAD4',from:'腾讯 · 全场景 AI 工作台',
+  wb:{name:'WorkBuddy',url:'https://www.workbuddy.cn',c:'#FFA35F',from:'腾讯 · 全场景 AI 工作台',
     desc:'一句话下任务，自己拆步骤、调工具，直接交付文档/表格/PPT',
     pts:['一句话交代任务，自己拆步骤、调工具','直接交给你文档、表格、PPT','100+ 领域专家、多模型、打通腾讯办公生态']},
-  marvis:{name:'马维斯 Marvis',url:'https://marvis.qq.com',c:'#7DD3FC',from:'腾讯 · 操作系统级 AI 管家',
+  marvis:{name:'马维斯 Marvis',url:'https://marvis.qq.com',c:'#7EE0FF',from:'腾讯 · 操作系统级 AI 管家',
     desc:'操作系统级 AI 管家，管电脑、找文件、手机远程接管',
     pts:['把电脑变成能对话的对象','查配置、清垃圾、按内容找文件、手机远程接管','预置 6 个 Agent、本地模式文件 0 上传']},
-  doubao:{name:'豆包',url:'https://www.doubao.com/chat/',c:'#A78BFA',from:'字节跳动 · 全民级 AI 助手',
+  doubao:{name:'豆包',url:'https://www.doubao.com/chat/',c:'#FF7FC4',from:'字节跳动 · 全民级 AI 助手',
     desc:'写方案、做 PPT、分析表格、画图视频，上手零门槛',
     pts:['写方案、做 PPT、分析表格、生成图片视频','深度调研、操作电脑、手机远程派活','中文体验顺、多端同步、上手零门槛']},
-  harness:{name:'DeepSeek Harness',url:'https://www.deepseek.com/',c:'#FBBF24',from:'深度求索 · 开源智能体框架',
+  harness:{name:'DeepSeek Harness',url:'https://www.deepseek.com/',c:'#FFD48A',from:'深度求索 · 开源智能体框架',
     desc:'万物皆插件，给大模型装上手脚，模型无关、一切皆插件',
     pts:['万物皆插件——给大模型装上手脚','能办公、写代码、查资料，还能自己扩展','MIT 开源、3 万+ 插件、能换 40 家模型']},
-  codex:{name:'Codex',url:'https://chatgpt.com/codex',c:'#34D399',from:'OpenAI · AI 编程智能体',
+  codex:{name:'Codex',url:'https://chatgpt.com/codex',c:'#6FE8B8',from:'OpenAI · AI 编程智能体',
     desc:'从需求到代码到测试一条龙，多智能体并行做真项目',
     pts:['从需求到代码到测试一条龙','多个智能体并行干活，适合真做项目','IDE／命令行／网页都能用']}
 };
 const WORKS=[
   {name:'海大叔 · AI 新媒体 IP 智慧生态',url:'https://haidashu.com.cn',
-   c:'#FBBF24',icon:'海',tag:'主站',status:'live',statusText:'可打开',wide:true,
+   c:'#FFD48A',icon:'海',tag:'主站',status:'live',statusText:'可打开',wide:true,
    desc:'主站入口，也是这整套课最好的活案例：一个人就是一支队伍——商业智脑问答、AI 学习、工具工厂、案例库、素材库、产品体系六件套。12 个 Skill 已上架、2 个收入过万、3 个进腾讯下载榜前六、14,405 套模板入库。所有作品都从这里串起来。'},
   {name:'讲课台 / 讲课吧',url:'https://lecture-workbench-38175.app.workbuddy.host/?sharecode=755RTXBBTF',
-   c:'#5EEAD4',icon:'课',tag:'LIVE',status:'live',statusText:'可打开',
+   c:'#FFA35F',icon:'课',tag:'LIVE',status:'live',statusText:'可打开',
    desc:'讲课工作台 + 发给客户的单文件讲课吧。AI 总结要点、现场案例、投屏、语音转写全齐。'},
   {name:'金策 · 贵金属研判终端',url:'https://haidashu.com.cn/cases/jince/',
-   c:'#FBBF24',icon:'金',tag:'CASE',status:'live',statusText:'可打开',
+   c:'#FFD48A',icon:'金',tag:'CASE',status:'live',statusText:'可打开',
    desc:'接了 L3 智脑的贵金属研判终端。研判、订阅、激活码续费一整套，AI + 垂直行业落地的样板。'},
   {name:'一键成片',url:'',local:'/Users/a1234/Documents/海大叔工作区/WorkBuddy-海大叔的视频剪辑专区/可转发-出片工具/出片台原型-海大叔.html',
-   c:'#A78BFA',icon:'片',tag:'DEMO',status:'local',statusText:'本地演示',
+   c:'#FF7FC4',icon:'片',tag:'DEMO',status:'local',statusText:'本地演示',
    desc:'文案→配音→素材→字幕→合成，一句话出片。点开直接在课件里操作，看完整链路。'},
   {name:'中文法律智库',url:'https://haidashu.com.cn/cases/legal',
-   c:'#7DD3FC',icon:'法',tag:'CASE',status:'live',statusText:'可打开',
+   c:'#7EE0FF',icon:'法',tag:'CASE',status:'live',statusText:'可打开',
    desc:'全离线法律 AI 应用，1,477 部法规、5.5 万条法条 + 3.9 万案例。手机端可直接装。'}
 ];
 
@@ -563,17 +640,17 @@ const P_LIB=[
 ['研发与运维','回滚方案','为这次变更写回滚方案：什么条件下回滚、回滚步骤、回滚后怎么验证、通知谁。']
 ];
 
-/* ========== 三本对照抄版手册 ========== */
+/* ========== 三本照抄版说明书 ========== */
 const MANUALS=[
- {name:'WorkBuddy 手册',file:'手册/WorkBuddy-小白对照抄版操作手册-海大叔.pdf',c:'#5EEAD4',
+ {name:'WorkBuddy 手册',file:'手册/WorkBuddy-小白对照抄版操作手册-海大叔.pdf',c:'#FFA35F',
   meta:'30 页 · 13 个部分 · 27 个步骤 · 22 张界面图',
   steps:['第一部分：装好、登录、开机三设（20 分钟）','第二部分：认屏幕，三个区','第三部分：第一句话怎么说','第四部分：让它「看见」你的文件（最值钱）','第五六部分：「+」菜单开关 + 五句可抄原话'],
   use:'从装到用，一步一步照着点。看到的不一样，就回去重做上一步。'},
- {name:'DeepSeek Harness 手册',file:'手册/DeepSeekHarness-小白对照抄版操作手册-海大叔.pdf',c:'#FBBF24',
+ {name:'DeepSeek Harness 手册',file:'手册/DeepSeekHarness-小白对照抄版操作手册-海大叔.pdf',c:'#FFD48A',
   meta:'39 页 · 3 个部分 · 69 个步骤 · 71 张真实画面',
   steps:['第一部分：先搞懂 7 个专业名词','第二部分：装上 8 个必装插件','第三部分：省 Token 的 8 个技巧'],
   use:'先看名词再动手，照着顺序走，别跳步。'},
- {name:'Codex 手册',file:'手册/Codex-小白对照抄版操作手册-海大叔.pdf',c:'#34D399',
+ {name:'Codex 手册',file:'手册/Codex-小白对照抄版操作手册-海大叔.pdf',c:'#6FE8B8',
   meta:'101 页 · 4 个部分 · 191 个步骤 · 195 张真实画面',
   steps:['第一部分：安装篇（从官网下载到跑通）','第二部分：基础篇（写第一个脚本）','第三部分：进阶篇（改代码、查报错）','第四部分：高级篇（接国产大模型）'],
   use:'不会写代码也能用。先装好，再让它写第一个脚本。'}
@@ -581,15 +658,15 @@ const MANUALS=[
 
 /* ========== 应用直达 ========== */
 const APPS=[
- {n:'WorkBuddy',i:'WB',c:'#5EEAD4',site:'https://www.workbuddy.cn',
+ {n:'WorkBuddy',i:'WB',c:'#FFA35F',site:'https://www.workbuddy.cn',
   say:'全场景 AI 工作台，交文件给你',man:0},
- {n:'马维斯 Marvis',i:'MV',c:'#7DD3FC',site:'https://marvis.qq.com',
+ {n:'马维斯 Marvis',i:'MV',c:'#7EE0FF',site:'https://marvis.qq.com',
   say:'操作系统级 AI 管家，管你的电脑',man:-1},
- {n:'豆包',i:'DB',c:'#A78BFA',site:'https://www.doubao.com/chat/',
+ {n:'豆包',i:'DB',c:'#FF7FC4',site:'https://www.doubao.com/chat/',
   say:'免费好用，写方案做 PPT 看图',man:-1},
- {n:'DeepSeek Harness',i:'DSH',c:'#FBBF24',site:'https://www.deepseek.com/',
+ {n:'DeepSeek Harness',i:'DSH',c:'#FFD48A',site:'https://www.deepseek.com/',
   say:'万物皆插件，给模型装手脚',man:1},
- {n:'Codex',i:'CX',c:'#34D399',site:'https://chatgpt.com/codex',
+ {n:'Codex',i:'CX',c:'#6FE8B8',site:'https://chatgpt.com/codex',
   say:'不会写代码，也能让它写',man:2}
 ];
 
@@ -605,80 +682,123 @@ function kouNo(){
 
 // 1 封面
 add('开场',`<div class="center">
-  <div class="eb" style="margin-bottom:30px">AI APPLICATION · 从入门到本地落地</div>
+  <div class="eb" style="margin-bottom:30px">AI APPLICATION · 三天能上手的那种课</div>
   <h1 style="font-size:clamp(44px,6vw,84px)">AI 应用实战课程</h1>
   <div class="lead" style="font-size:clamp(18px,2vw,28px);margin-top:20px">会用一个工具不难，难的是让 AI 真替你干活</div>
   <div class="mini-tags" style="justify-content:center;margin-top:34px">
-    <span>认知 · 对比 · 安装</span><span>三大工具实操</span><span>你的真实作品展示</span><span>边做边学边落地</span>
+    <span>先弄明白它能干啥</span><span>再上手三个工具</span><span>看我自己做的东西</span><span>边学边动手</span>
   </div>
-  <div style="margin-top:44px;color:var(--dim);font-size:14px">点击任意工具卡片直达官网 · 键盘 ← → 翻页</div>
+  <div style="margin-top:44px;color:var(--dim);font-size:14px">卡片都能点 · 键盘 ← → 翻页 · 关卡会自动记进度</div>
 </div>`);
 
 // 2 目录
-add('开场',`<div class="eb">CONTENTS / 课程地图</div><h2>今天怎么学</h2>
-<p class="sub">不按章节念书，按"你现在最疼的场景"走。每个知识点都配一个能点开的工具和一步能做的动作。</p>
+add('开场',`<div class="eb">CONTENTS / 课程地图</div><h2>今天这么学：哪里疼先治哪里</h2>
+<p class="sub">不按书从第一页念。你手上哪件事最烦，就先学哪件。每一页都有能点的东西，都有一个马上能上手的小动作。</p>
 <div class="toc" id="tocGrid"></div>`);
 
 // 3 关卡地图
 GATE('开场');
 
 // 4 三期路线
-add('开场',`<div class="eb">ROADMAP / 三期路线</div><h2>三期学完，从会用 AI 到让 AI 替你干活</h2>
-<p class="sub">每期都能单独上手，学完一期就有一期的成果，不用一次全吞下。</p>
+add('开场',`<div class="eb">ROADMAP / 三期路线</div><h2>三期学完：从「会用」到「它替我干」</h2>
+<p class="sub">一期比一期深，但每期都能单独听。学一期，就有一期能拿得出手的东西，不用一口气全咽下去。</p>
 <div class="cards g3" style="margin-top:24px">
-  <div class="card" style="--c:#5EEAD4"><div class="k">PHASE 01 · 打地基</div><h3>认识 + 选对工具</h3>
-    <ul><li>AI 能干什么：企业一套、个人一套</li><li>大模型是什么：小白先懂这几句</li><li>五个工具横着比，对号入座</li><li>成果：自己的"AI 能替我干啥"清单</li></ul></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">PHASE 02 · 上手干</div><h3>三大工具实操</h3>
-    <ul><li>WorkBuddy：让文件开口、听懂要求</li><li>马维斯：一句话管电脑、手机遥控</li><li>Harness：万物皆插件，装上就扩展</li><li>成果：三个工具各跑通一个真实任务</li></ul></div>
-  <div class="card" style="--c:#A78BFA"><div class="k">PHASE 03 · 串起来</div><h3>Codex + 综合落地</h3>
-    <ul><li>Codex：从下指令到跑通脚本</li><li>看我的 4 个作品怎么落地</li><li>三工具联动做一个小项目</li><li>成果：一份成稿 + 一套能复用流程</li></ul></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">第一期 · 先弄明白</div><h3>它到底能干啥，我该用哪个</h3>
+    <ul><li>AI 能干啥：公司里怎么用、你一个人怎么用</li><li>大模型是啥：五句话说明白，不背术语</li><li>五个工具摆一起，挑一个你用得上</li><li>带走一张「哪些活能交给它」的清单</li></ul></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">第二期 · 动手试</div><h3>三个工具，一个个上手</h3>
+    <ul><li>WorkBuddy：让它读你的文件、把活干完</li><li>马维斯：一句话管电脑，手机上也能喊它</li><li>Harness：给它装插件，能干的活就变多</li><li>带走三个工具各跑通一件真活</li></ul></div>
+  <div class="card" style="--c:#FF7FC4"><div class="k">第三期 · 连成串</div><h3>把几件事串成一条活</h3>
+    <ul><li>Codex：不会写代码也能让它写个脚本</li><li>看我自己做出来的四个东西</li><li>三个工具凑一起，干完一件完整的事</li><li>带走一份成品 + 一套下次还能用的做法</li></ul></div>
+</div>`);
+
+// 第一期 · 章节页
+add('第一期',`<div class="chapter">
+  <div class="ch-num">第一期 · 先弄明白</div>
+  <h1>这一期不让你装任何东西</h1>
+  <p class="ch-lead">就干一件事：把手上的活摊开，看哪几件能交出去、哪几件必须你自己来。<br>
+  想明白这个，后面装什么工具都不会乱。</p>
+  <div class="ch-list"><span>大模型到底是个啥</span><span>它到底能替你干啥</span><span>五个工具谁管哪摊</span><span>该挑哪个先用</span></div>
 </div>`);
 
 // 4 大模型基础
-add('第一期',`<div class="eb">AI BASICS / 大模型基础</div><h2>大模型到底是啥？小白先懂这 5 句</h2>
-<p class="sub">不啃论文、不背术语。懂这五句，后面所有工具你都能听明白。</p>
+add('第一期',`<div class="eb">AI BASICS / 大模型基础</div><h2>大模型到底是啥？五句话说明白</h2>
+<p class="sub">不啃论文、不背术语。这五句听懂了，后面所有工具你都能听明白。</p>
 <div class="cards g2" style="margin-top:24px">
-  <div class="card" style="--c:#5EEAD4"><div class="k">01 · 它是什么</div><h3>一个"读过海量书、记性极好"的帮手</h3>
-    <p>大模型就是读过海量文字、学会了语言规律的程序。你问它、它答你，像在跟一个博览群书但没社会经验的人聊天。</p></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">02 · 它怎么想</div><h3>它"猜"下一个字，不是在搜索</h3>
-    <p>它不是一个字一个字去数据库查答案，是根据上下文预测"下一个最可能的字"。所以它会有时候一本正经地编——这叫"幻觉"。</p></div>
-  <div class="card" style="--c:#A78BFA"><div class="k">03 · 什么是"提示词"</div><h3>你给它的那句话，就是说明书</h3>
-    <p>同样一件事，话说得清楚不清楚，结果差很远。把"身份+材料+要求+别干什么"说全，它才干得准。</p></div>
-  <div class="card" style="--c:#FBBF24"><div class="k">04 · 什么是"智能体 Agent"</div><h3>大模型 + 手脚 = 能干活的智能体</h3>
-    <p>光会聊天的是大模型；能查网页、改文件、调工具的，叫智能体。今天讲的 WorkBuddy、马维斯、Harness 都是智能体。</p></div>
-  <div class="card" style="--c:#34D399"><div class="k">05 · 什么是"Token / 上下文"</div><h3>跟钱和记性都有关</h3>
-    <p>Token 大致等于字数，按量计费。上下文是它一次能记住多少内容——太长会装不下，所以长对话要会压缩、会开新对话。</p></div>
-  <div class="card glow-card"><div class="k">记住这一句</div><h3>它是放大器，不是印钞机</h3>
-    <p>它放大你已有的本事，不会凭空给你本事。先有流程和判断，再谈自动化。这句话比任何技巧都值钱。</p></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">01 · 它是个啥</div><h3>读了一屋子书、记性特别好的新手</h3>
+    <p>它把网上能看到的字基本都读过一遍，学会了话是怎么说的。你问它，它答你——像一个书读得特别多、但没怎么上过社会的人。</p></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">02 · 它怎么想</div><h3>它不是去查答案，是一个字一个字往下猜</h3>
+    <p>它不翻数据库，只按上文猜下一个字最可能是什么。猜得多了就顺理成章——所以它偶尔会一本正经地胡说八道。这不是它坏，是它本来就这么干活。</p></div>
+  <div class="card" style="--c:#FF7FC4"><div class="k">03 · 啥叫提示词</div><h3>就是你交代它的那几句话</h3>
+    <p>同一件事，你说清楚和说不清楚，结果差得远。把「我是谁、拿什么做、要什么、别动什么」说全，它才干得准。</p></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">04 · 啥叫智能体</div><h3>光会说话的只是嘴，能动手的才叫智能体</h3>
+    <p>只能陪你聊的，是大模型。能自己开文件、改表格、上网查东西的，叫智能体。今天要讲的 WorkBuddy、马维斯、Harness，都是能动手的。</p></div>
+  <div class="card" style="--c:#6FE8B8"><div class="k">05 · 两个词要认识</div><h3>Token 是钱，上下文是记性</h3>
+    <p>Token 差不多就是一个字，用多少算多少钱。上下文是它一次能记住多少——记不下就忘事，所以聊太长了要开个新对话。</p></div>
+  <div class="card glow-card"><div class="k">记住这一句</div><h3>它会放大你，但不会替你</h3>
+    <p>你已经会的事，它帮你干得更快、更多。你不会的事，它替不了你。所以先把手上的活理清楚，再谈让它干。</p></div>
 </div>`);
-add('第一期',`<div class="eb">KEY POINT / 核心观点</div><h2>先认清一件事：AI 不是印钞机</h2>
-<p class="sub">它放大的是你已有的本事，不会凭空给你本事。</p>
+add('第一期',`<div class="eb">KEY POINT / 核心观点</div><h2>先把话说透：它不是印钞机</h2>
+<p class="sub">它会把你已经会的事干得更快更多；你不会的，它替不了你。</p>
 <div class="points">
-  <div class="point" style="--c:#5EEAD4"><b>它是谁</b><span>一个记性特别好、手特别快、但是特别「实心眼」的帮手。</span></div>
-  <div class="point" style="--c:#7DD3FC"><b>它干什么</b><span>重复的活它干——出量、整理、汇总、生成初稿。</span></div>
-  <div class="point" style="--c:#A78BFA"><b>你干什么</b><span>要负责的活你干——判断、拍板、对外发布、报价、签约、收款。</span></div>
-  <div class="point" style="--c:#FBBF24"><b>记住这句</b><span>工具是放大器，不是印钞机。先有流程和判断，再谈自动化。</span></div>
+  <div class="point" style="--c:#FFA35F"><b>它是个啥</b><span>记性特别好、手特别快、但特别「实心眼」的一个帮手。你说啥它信啥。</span></div>
+  <div class="point" style="--c:#7EE0FF"><b>它能干啥</b><span>重复的活归它：出量、归类、汇总、先写个草稿。</span></div>
+  <div class="point" style="--c:#FF7FC4"><b>你干啥</b><span>要担事的活归你：拿主意、签字、报价、跟人谈、收钱。</span></div>
+  <div class="point" style="--c:#FFD48A"><b>记住这一句</b><span>它放大你，不替你。先把手上的活理明白，再让它动手。</span></div>
 </div>`);
 
+// 分活小游戏
+add('第一期',`<div class="eb">SORT IT OUT / 分活</div>
+<h2>这六件活，该它干还是你干？</h2>
+<p class="sub">六个都点一遍。点错了我告诉你为什么错——这比记十条道理管用。</p>
+<div class="game-grid" id="sortGrid"></div>
+<div class="g-score" id="sortScore">点了 0 / 6，全对才算真明白</div>
+<p class="note">分不清的时候就想一句：这件事干砸了，谁去道歉？去道歉的那个，就是你。</p>`);
+
 // 5 AI 能干什么（企业）
-add('第一期',`<div class="eb">AI IN BUSINESS / 企业那一套</div><h2>AI 能干什么（一）：给企业服务的那一套</h2>
-<p class="sub">把重复的人力活变成流程——AI 出量，人出判断和拍板。</p>
+add('第一期',`<div class="eb">AI IN BUSINESS / 公司里怎么用</div><h2>公司里拿它干啥（一）</h2>
+<p class="sub">一堆人反复干的活，让它跑一遍。它管出量，你管拿主意。</p>
 <div class="cards g2">
-  <div class="card" style="--c:#5EEAD4"><div class="k">内容生产流水线</div><h3>一次出几十条，不用熬夜</h3>
-    <ul><li>批量文案：产品描述、朋友圈、短视频脚本</li><li>资料汇总：几十份材料提字段、理清单</li><li>报告成稿：按提纲产出带数据和结论的初稿</li><li>做 PPT、写文档、一个观点改五个平台版本</li></ul></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">业务与运营</div><h3>管客户、管流程、管定时</h3>
-    <ul><li>客户信息整理 + 到点提醒跟进，销售不漏单</li><li>常见问题自动答疑，客服口径统一</li><li>日报周报、数据汇总定时自动跑</li><li>定时出内容：人只管分发</li></ul></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">出内容这块</div><h3>一次出几十条，不用熬到半夜</h3>
+    <ul><li>一口气写完：产品介绍、朋友圈、短视频口播稿</li><li>几十份材料扔进去，让它挑重点、列成表</li><li>按你给的提纲写报告，数据和结论都带上</li><li>做 PPT、写文档、一段话改成五个平台的版本</li></ul></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">管人和管事这块</div><h3>谁该跟、啥时候办，它替你盯着</h3>
+    <ul><li>客户信息整理好，到点提醒你跟进，不漏单</li><li>常见问题它先答，谁答都是同一套说法</li><li>日报周报、数据汇总，到点自己跑</li><li>内容定时出好，你只管发出去</li></ul></div>
 </div>`);
 
 // 6 AI 能干什么（个人）
-add('第一期',`<div class="eb">AI FOR YOU / 一个人能做的事</div><h2>AI 能干什么（二）：一个人顶一支队伍</h2>
+add('第一期',`<div class="eb">AI FOR YOU / 一个人的时候</div><h2>一个人干的时候，拿它干啥（二）</h2>
 <p class="sub">先让自己值钱，再谈赚钱——不需要粉丝量，只需要一个信你的人。</p>
 <div class="cards g2">
-  <div class="card" style="--c:#A78BFA"><div class="k">五件费时间、不费脑子的活</div><h3>让 AI 接走</h3>
-    <ul><li>把话问清：它反问你，问到你答不上来</li><li>批量出稿：一句话扩成七百字，按你的语气</li><li>换皮改口：一条内容改成五个平台版本</li><li>读数据：三个数告诉你哪段漏了人</li><li>做门面：名字、简介、封面一次给十套</li></ul></div>
-  <div class="card" style="--c:#FBBF24"><div class="k">四条路，从下往上走别跳</div><h3>一个人也能开张</h3>
-    <ul><li>接小活：写稿、剪片、做号，一个人信你就够</li><li>卖服务：咨询、代运营、陪跑，做成标准流程</li><li>卖课：把跑通的方法做成课，没跑通别急着卖</li><li>卖货：自己的产品或供应链，最重放最后</li><li>最小可行产品：9.9 试用装验需求</li></ul></div>
+  <div class="card" style="--c:#FF7FC4"><div class="k">五件费时间、不费脑子的活</div><h3>先甩给它</h3>
+    <ul><li>帮你把话问清：它反过来问你，问到你答不上来</li><li>批量写稿：一句话扩成七百字，还是你那口气</li><li>一条改五版：同一个意思，改成五个平台的说法</li><li>帮你看数：三个数就告诉你哪一段掉了人</li><li>弄个门面：名字、简介、封面一次给你十套</li></ul></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">四步走，千万别跳</div><h3>一个人也能开张</h3>
+    <ul><li>先接小活：写稿、剪片、做号，有一个人信你就够</li><li>再卖服务：咨询、代做、陪着跑，把它做成固定流程</li><li>然后卖课：自己真跑通了才卖，没跑通别急着开课</li><li>最后卖货：自己的货或供应链，最沉，放最后</li><li>想试水就先卖 9.9 的试用装，看有没有人真掏钱</li></ul></div>
 </div>`);
+// 算账器
+add('第一期',`<div class="eb">HOW MUCH / 算笔账</div>
+<h2>你一年白扔了多少时间？拖两下滑块就知道</h2>
+<p class="sub">不用听我讲道理。按你自己真实的情况拖一下，数字出来自己会说话。</p>
+<div class="calc">
+  <div class="calc-box">
+    <div class="cl">每周花在重复活上的时间</div>
+    <div class="calc-num"><span id="cwVal">8</span> 小时 / 周</div>
+    <input type="range" id="cwH" min="1" max="40" value="8" oninput="calcRun()">
+    <div class="cl">你自己一小时值多少钱</div>
+    <div class="calc-num">¥ <span id="cpVal">80</span> / 小时</div>
+    <input type="range" id="cpP" min="20" max="600" step="10" value="80" oninput="calcRun()">
+  </div>
+  <div class="calc-box">
+    <div class="calc-out">
+      一年在这些活上花掉<br>
+      <b id="cOutH">416</b> 小时<br>
+      折成钱大概是<br>
+      ¥ <b id="cOutM">33280</b>
+      <div class="calc-tip">按能交出去七成算：一年能拿回 <b style="font-size:16px;color:var(--green)" id="cBack">291</b> 小时。</div>
+      <div class="calc-tip" id="cWord" style="color:var(--cyan)"></div>
+    </div>
+  </div>
+</div>
+<p class="note">别光看数字。真正贵的是那几百个小时你本来能干的事——找客户、学个新东西，或者就是歇会儿。</p>`);
+
 practice('第一期','动手做：列一张「AI 能替我干啥」清单','别记概念。把手上的活摊开，就知道先让 AI 接哪一件。',
   ['打开你顺手的 AI 工具（WorkBuddy、豆包都行）','新建对话，把右边的原话粘进去','看它分的两栏，挑一件这周就试','跑通的记下来，攒成你自己的清单'],
   ['我是一个【你的身份】，手上有这些活：【一条条列出来】。请分两栏：一栏是你能替我干的，一栏是必须我本人拍板的。分完告诉我，从哪件开始最省力。','就挑你推荐的那件，帮我写清第一步怎么做、我要给它什么材料、做到什么算跑通。'],
@@ -686,38 +806,38 @@ practice('第一期','动手做：列一张「AI 能替我干啥」清单','别�
   ['写出一件每周重复 3 次以上的活','分出「它能干／你拍板」两栏','挑了一件开始试']);
 
 // 7 五工具展示（可点击）
-add('第一期',`<div class="eb">TOOLBOX / 五个 AI 工具</div><h2>五个工具，一人顶一支队伍</h2>
-<p class="sub">从左到右：干活 → 管家 → 助手 → 框架 → 代码。卡片点开直达官网，现场就能带学员注册、发第一句话。</p>
+add('第一期',`<div class="eb">TOOLBOX / 五个 AI 工具</div><h2>五个工具，挑一个先用起来</h2>
+<p class="sub">从左往右：干活的、管电脑的、陪你想事的、给 AI 装手脚的、写代码的。卡片点开就是官网，当场能注册、能说第一句话。</p>
 <div class="cards g5" id="toolCards"></div>
-<p class="note">讲课用法：这一页停住，让学员自己点、自己试。每个工具只让他们跑一句话，感受差别比听讲解快十倍。</p>`);
+<p class="note">这一页停下来，自己点、自己试。每个工具说一句话就够——亲手试一遍，比听我讲十遍都管用。</p>`);
 
 // 8 对比表
-add('第一期',`<div class="eb">COMPARISON / 横向对比</div><h2>五个工具，到底各管哪一摊？</h2>
-<p class="sub">从"帮你干活"到"管你电脑"，一张表看清定位、本领和差别。</p>
+add('第一期',`<div class="eb">COMPARISON / 放一起比</div><h2>五个工具，到底各管哪一摊？</h2>
+<p class="sub">从帮你干活到管你电脑，一张表看明白谁管哪摊、谁不该用它。</p>
 <div style="margin-top:18px;overflow:auto">
 <table style="width:100%;border-collapse:collapse;font-size:15px">
-<thead><tr style="background:#233154;color:var(--cyan)">
-<th style="padding:13px 11px;text-align:left">工具／出身</th><th style="padding:13px 11px;text-align:left">一句话定位</th>
-<th style="padding:13px 11px;text-align:left">核心作用</th><th style="padding:13px 11px;text-align:left">具体能干什么</th>
-<th style="padding:13px 11px;text-align:left">关键差异</th></tr></thead>
+<thead><tr style="background:#3A2A58;color:var(--cyan)">
+<th style="padding:13px 11px;text-align:left">工具／谁家的</th><th style="padding:13px 11px;text-align:left">一句话说清</th>
+<th style="padding:13px 11px;text-align:left">主要干啥</th><th style="padding:13px 11px;text-align:left">具体能干的活</th>
+<th style="padding:13px 11px;text-align:left">跟别人不一样在哪</th></tr></thead>
 <tbody id="cmpBody"></tbody></table></div>`);
 
 // 9 对号入座
 // 应用直达中心
-add('第一期',`<div class="eb">LAUNCHPAD / 应用直达</div><h2>五个工具，一键直达</h2>
-<p class="sub">官网、操作手册、怎么用——三个入口都在这儿。讲课时点开一个，现场带学员注册。</p>
+add('第一期',`<div class="eb">LAUNCHPAD / 点一下就到</div><h2>五个工具，点一下就到</h2>
+<p class="sub">官网、说明书、怎么用，都摆在这儿。讲课时点开一个，当场就能注册。</p>
 <div class="app-grid" id="appGrid"></div>
-<p class="note">小提示：卡片是浏览器新窗口打开。手册是 PDF，用系统阅读器就能翻，边看边操作。<b style="color:var(--cyan);cursor:pointer" onclick="jumpKey('MANUALS')">→ 先看三本手册怎么配着用</b></p>`);
+<p class="note">卡片点了会新开一个窗口。说明书是 PDF，边看边照着做就行。<b style="color:var(--cyan);cursor:pointer" onclick="jumpKey('MANUALS')">→ 先看三本说明书怎么配着用</b></p>`);
 
-add('第一期',`<div class="eb">DECISION / 对号入座</div><h2>怎么选？别纠结谁更强，看你手头的活</h2>
-<p class="sub">不用五个都学。先认准你现在最疼的那个场景，拿一个先上手，剩下的自然就通了。</p>
+add('第一期',`<div class="eb">DECISION / 该用哪个</div><h2>怎么选？别比谁厉害，看你手头的活</h2>
+<p class="sub">不用五个都学。先看你现在最堵的是哪件事，拿一个先用起来，剩下的自然就通了。</p>
 <div class="cards g2" style="margin-top:24px">
-  <div class="card" style="--c:#5EEAD4"><h3>想让 AI 直接把活干完、交文件</h3><p>写报告、做 PPT、分析数据、建个小应用 → <b style="color:var(--cyan)">WorkBuddy</b></p></div>
-  <div class="card" style="--c:#7DD3FC"><h3>想让 AI 管电脑、手机远程操纵</h3><p>找文件、改设置、清空间、盯机票 → <b style="color:var(--blue)">马维斯</b></p></div>
-  <div class="card" style="--c:#A78BFA"><h3>想要免费、能深度思考、读长文档</h3><p>写方案、做 PPT、分析表格、生成图片视频 → <b style="color:var(--purple)">豆包</b></p></div>
-  <div class="card" style="--c:#FBBF24"><h3>想把 AI 装进自己的产品或业务</h3><p>装插件、拼工作流、让 Agent 一直干活 → <b style="color:var(--gold)">DeepSeek Harness</b></p></div>
-  <div class="card" style="--c:#34D399"><h3>真要做项目、写代码、上测试</h3><p>做功能、改重构、补测试、审代码 → <b style="color:var(--green)">Codex</b></p></div>
-  <div class="card glow-card"><h3>一句话选择法</h3><p>你现在最疼哪件事？就先拿对应的那一个上手。别贪多，一个跑通了再换下一个。</p></div>
+  <div class="card" style="--c:#FFA35F"><h3>想让 AI 直接把活干完、交文件</h3><p>写报告、做 PPT、分析数据、建个小应用 → <b style="color:var(--cyan)">WorkBuddy</b></p></div>
+  <div class="card" style="--c:#7EE0FF"><h3>想让 AI 管电脑、手机远程操纵</h3><p>找文件、改设置、清空间、盯机票 → <b style="color:var(--blue)">马维斯</b></p></div>
+  <div class="card" style="--c:#FF7FC4"><h3>想要免费、能深度思考、读长文档</h3><p>写方案、做 PPT、分析表格、生成图片视频 → <b style="color:var(--purple)">豆包</b></p></div>
+  <div class="card" style="--c:#FFD48A"><h3>想把 AI 装进自己的产品或业务</h3><p>装插件、拼工作流、让 Agent 一直干活 → <b style="color:var(--gold)">DeepSeek Harness</b></p></div>
+  <div class="card" style="--c:#6FE8B8"><h3>真要做项目、写代码、上测试</h3><p>做功能、改重构、补测试、审代码 → <b style="color:var(--green)">Codex</b></p></div>
+  <div class="card glow-card"><h3>实在选不出来，就照这个来</h3><p>你现在最烦哪件事，就用对应的那个。别贪多——一个跑顺了，再换下一个。</p></div>
 </div>`);
 practice('第一期','动手做：拿同一件活，试出该用谁','别纠结选哪个。把你手上一件真实的小活，分别丢给两个工具试一次，答案自己就出来了。',
   ['挑一件你每周都要做的重复活','先用 WorkBuddy 试一次，看结果和步骤','再用另一个工具试同一件活','对比：谁快、谁准、谁能直接出成品'],
@@ -742,25 +862,34 @@ CHECK('第一期','第一期随堂测：地基牢不牢，四道题见分晓','�
     why:'工具是放大器。你手上没有能卖的活，放大出来还是零；先有流程，它才帮你把流程跑成量。' }
 ]);
 
+// 第二期 · 章节页
+add('第二期',`<div class="chapter">
+  <div class="ch-num">第二期 · 动手试</div>
+  <h1>这一期全程动手，手上得有东西</h1>
+  <p class="ch-lead">三个工具挨个上手，每一个都配一张对照抄的说明书。<br>
+  学完这期，你手上应该有三件真干出来的活，不是三个装好的软件。</p>
+  <div class="ch-list"><span>马维斯：管电脑</span><span>WorkBuddy：读文件、出成品</span><span>Harness：装插件扩本事</span><span>三个真机验收</span></div>
+</div>`);
+
 // 10 马维斯
 add('第二期',`<div class="eb">MARVIS / 重点讲</div><h2>马维斯：把整台电脑变成能对话的对象</h2>
 <a href="${TOOL.marvis.url}" target="_blank" class="tool" style="margin-top:8px"><span class="badge">${TOOL.marvis.url.replace('https://','')} ↗ 点击打开</span></a>
 <p class="sub">它不是又一个聊天框——它管的是你的电脑本身。无需邀请码，四端同账号。</p>
 <div class="cards g4" style="margin-top:16px">
-  <div class="card" style="--c:#7DD3FC;padding:15px 16px"><h3 style="font-size:19px">6 个 Agent 开箱派活</h3>
+  <div class="card" style="--c:#7EE0FF;padding:15px 16px"><h3 style="font-size:19px">6 个 Agent 开箱派活</h3>
     <p style="font-size:14.5px">主 Agent + 文件、电脑、应用、浏览器、搜索，不用自己翻菜单。</p></div>
-  <div class="card" style="--c:#5EEAD4;padding:15px 16px"><h3 style="font-size:19px">文件不用先上传</h3>
+  <div class="card" style="--c:#FFA35F;padding:15px 16px"><h3 style="font-size:19px">文件不用先上传</h3>
     <p style="font-size:14.5px">读本地文档表格、生成图表、格式转换、按内容找文件。</p></div>
-  <div class="card" style="--c:#A78BFA;padding:15px 16px"><h3 style="font-size:19px">手机遥控电脑</h3>
+  <div class="card" style="--c:#FF7FC4;padding:15px 16px"><h3 style="font-size:19px">手机遥控电脑</h3>
     <p style="font-size:14.5px">实时看任务画面随时接管，四端同账号进度接着走。</p></div>
-  <div class="card" style="--c:#FBBF24;padding:15px 16px"><h3 style="font-size:19px">系统级操作</h3>
+  <div class="card" style="--c:#FFD48A;padding:15px 16px"><h3 style="font-size:19px">系统级操作</h3>
     <p style="font-size:14.5px">查配置、改设置、清空间、修网络、盯机票——原来要翻菜单的活。</p></div>
 </div>
 <div class="eb" style="margin-top:22px">两种模式：按手上的活选</div>
 <div class="cards g2" style="margin-top:12px">
-  <div class="card" style="--c:#5EEAD4;padding:16px 18px"><h3 style="font-size:20px">效率模式 · 端云协同，又快又准</h3>
+  <div class="card" style="--c:#FFA35F;padding:16px 18px"><h3 style="font-size:20px">效率模式 · 端云协同，又快又准</h3>
     <ul><li>一般的查询、写稿、整理资料用它</li><li>响应快，适合赶时间</li><li>四端同账号，进度接着走</li></ul></div>
-  <div class="card" style="--c:#A78BFA;padding:16px 18px"><h3 style="font-size:20px">本地模式 · 端侧大模型，文件 0 上传</h3>
+  <div class="card" style="--c:#FF7FC4;padding:16px 18px"><h3 style="font-size:20px">本地模式 · 端侧大模型，文件 0 上传</h3>
     <ul><li>处理合同、账目等敏感文件时用它</li><li>文件不出本机，隐私更稳</li><li>不联网也能干活</li></ul></div>
 </div>`);
 practice('第二期','动手做：让马维斯管一次电脑','别只把它当聊天工具。挑一件要翻好几个菜单的电脑活，一句话交给它。',
@@ -773,17 +902,17 @@ practice('第二期','动手做：让马维斯管一次电脑','别只把它当�
 add('第二期',`<div class="eb">WORKBUDDY / 开工前</div><h2>WorkBuddy：三条铁律 + 认屏幕</h2>
 <a href="${TOOL.wb.url}" target="_blank" class="tool"><span class="badge">${TOOL.wb.url.replace('https://','')} ↗ 点击打开</span></a>
 <div class="points">
-  <div class="point" style="--c:#FBBF24"><b>① 一次只让它干一件事</b><span>别一口气提五个要求。贪多，它哪件都干不好。</span></div>
-  <div class="point" style="--c:#FB7185"><b>② 重要文件先复制一份再给它</b><span>原件不要交给它试手。万一改错，你还有备份。</span></div>
-  <div class="point" style="--c:#34D399"><b>③ 它说"已完成"，你一定打开看一眼</b><span>别信嘴，信文件。看一眼是真的，才算完。</span></div>
+  <div class="point" style="--c:#FFD48A"><b>① 一次只让它干一件事</b><span>别一口气提五个要求。贪多，它哪件都干不好。</span></div>
+  <div class="point" style="--c:#FF8195"><b>② 重要文件先复制一份再给它</b><span>原件不要交给它试手。万一改错，你还有备份。</span></div>
+  <div class="point" style="--c:#6FE8B8"><b>③ 它说"已完成"，你一定打开看一眼</b><span>别信嘴，信文件。看一眼是真的，才算完。</span></div>
 </div>
 <div class="eb" style="margin-top:30px">认屏幕：三个区，记住就不迷路</div>
 <div class="cards g3" style="margin-top:14px">
-  <div class="card" style="--c:#5EEAD4"><div class="k">左边栏</div><h3>任务都在这儿</h3>
+  <div class="card" style="--c:#FFA35F"><div class="k">左边栏</div><h3>任务都在这儿</h3>
     <ul><li>看任务列表，按状态筛选</li><li>旧任务能点进去接着干</li><li>「空间」是你自己的文件夹，先用它</li><li>「项目」是能拉人进来的，新手先别碰</li></ul></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">中间对话区</div><h3>交代任务、看它干活</h3>
+  <div class="card" style="--c:#7EE0FF"><div class="k">中间对话区</div><h3>交代任务、看它干活</h3>
     <ul><li>用自然语言说清你要什么</li><li>可以补文件、补背景、改要求</li><li>「+」菜单的开关决定它怎么干</li><li>三种模式：只看／先问再干／直接干</li></ul></div>
-  <div class="card" style="--c:#A78BFA"><div class="k">右边文件区</div><h3>素材和成品都在这儿</h3>
+  <div class="card" style="--c:#FF7FC4"><div class="k">右边文件区</div><h3>素材和成品都在这儿</h3>
     <ul><li>上传原始材料给它</li><li>产出文件在这个文件夹里</li><li>关键一步：先让它「看见」你的本地文件</li><li>做完一定打开成品看一眼</li></ul></div>
 </div>`);
 
@@ -795,9 +924,9 @@ function practice(phase,title,goal,click,fill,see,checks){
   <div class="kou-tag">第 ${kouNo()} 关 · 实操打卡</div>
   <h2>${title}</h2><p class="sub">${goal}</p>
   <div class="practice">
-    <div class="pcol" style="--c:#5EEAD4"><h4>① 点哪儿</h4><ul>${li(click)}</ul></div>
-    <div class="pcol" style="--c:#A78BFA"><h4>② 填什么 / 抄什么</h4>${code}</div>
-    <div class="pcol" style="--c:#34D399"><h4>③ 该看到什么</h4><ul>${li(see)}</ul></div>
+    <div class="pcol" style="--c:#FFA35F"><h4>① 先点这儿</h4><ul>${li(click)}</ul></div>
+    <div class="pcol" style="--c:#FF7FC4"><h4>② 抄这句话</h4>${code}</div>
+    <div class="pcol" style="--c:#6FE8B8"><h4>③ 怎么算成了</h4><ul>${li(see)}</ul></div>
   </div>
   <div class="pass">✓ 过关标准：${checks.join('　·　')}</div>
   <div class="pass-row"><button class="pass-btn" data-kid="${i}">我这一关过了 ✓</button>
@@ -867,7 +996,7 @@ add('第二期',`<div class="eb">SCREENSHOT / 界面图解</div><h2>WorkBuddy �
   <div><b>中间对话区</b><br>用大白话说清要什么；「+」菜单的开关决定它怎么干</div>
   <div><b>右边文件区</b><br>素材和成品都在这儿；关键一步是先让它看见你的文件</div>
 </div>
-<p class="note"><b style="color:var(--cyan);cursor:pointer" onclick="openPdf(0)">→ 打开 WorkBuddy 对照抄版手册（30 页，配 22 张真实界面图）</b>　·　<b style="color:var(--green);cursor:pointer" onclick="openApp('https://www.workbuddy.cn')">↗ 现在打开官网对一遍</b></p>`);
+<p class="note"><b style="color:var(--cyan);cursor:pointer" onclick="openPdf(0)">→ 打开 WorkBuddy 照抄版说明书（30 页，配 22 张真实界面图）</b>　·　<b style="color:var(--green);cursor:pointer" onclick="openApp('https://www.workbuddy.cn')">↗ 现在打开官网对一遍</b></p>`);
 
 practice('第二期','动手做：第一次用，装好、登录、设好存文件位置','第一次用先花 20 分钟把地基打好，后面才不卡。这一步偷懒，后面天天难受。',
   ['打开官网 workbuddy.ai，下载安装','注册并登录','苹果用户跳过；Windows 用户改一下存文件的位置','看到路径变成你选的位置，这一步就成了'],
@@ -876,7 +1005,7 @@ practice('第二期','动手做：第一次用，装好、登录、设好存文�
   ['装好并登录','存文件位置设好','知道成品去哪找']);
 
 practice('第二期','动手做：让它"看见"你的文件','这是 WorkBuddy 最值钱的一课：它能不能读你本地文件，差别是天和地。',
-  ['把一份 Excel 放进设好的文件夹','在对话区上传或指定这个文件夹','把右边的原话粘进去发 it','打开新生成的文件核对'],
+  ['把一份 Excel 放进设好的文件夹','在对话区上传或指定这个文件夹','把右边那句话粘进去，发出去','打开新生成的文件核对'],
   ['把当前文件夹里的所有 Excel 合并成一张表，按月份汇总，生成新文件。不要修改原始文件，看不懂的标"待确认"，不要自己猜。'],
   ['生成了新 Excel，原件没被动','看不懂的地方标了"待确认"','你打开新文件核对过'],
   ['成功合并出新表','原件没被改','你打开核对过']);
@@ -888,15 +1017,15 @@ DRILL('第二期','真机桥：把你合并出来的表拖进来，我当场验'
 { accept:['xlsx','xls','csv'], denyName:['原始数据','原件','未命名'], sizeMin:3000, preferText:'待确认' });
 
 // 13 五句可抄
-add('第二期',`<div class="eb">PROMPTS / 五句可抄</div><h2>这五句抄走，日常一大半活能交给它</h2>
+add('第二期',`<div class="eb">PROMPTS / 五句现成的</div><h2>这五句存下来，日常一半的活不用自己写</h2>
 <p class="sub">每句里"不要…"那半句最值钱，别省。</p>
 <div class="cards g2" style="margin-top:22px">
-  <div class="card" style="--c:#5EEAD4"><div class="k">① 整理表格</div><p>合并当前文件夹所有 Excel，按月份汇总成新表。<b style="color:#FB7185">不要改原件，看不懂的标"待确认"。</b></p></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">② 写报告</div><p>读文件夹里的数据，写月度经营分析（总额、同比、卖得最好的三个、异常点），输出 Word。</p></div>
-  <div class="card" style="--c:#A78BFA"><div class="k">③ 做 PPT</div><p>把刚才那份报告做成 10 页，给老板汇报用，简洁，每页标题不超过 15 字。</p></div>
-  <div class="card" style="--c:#FBBF24"><div class="k">④ 整理文件</div><p>按类型分到子文件夹，文件名改成"日期-内容"。<b style="color:#FB7185">只移动改名，不删任何文件、不改内容。</b></p></div>
-  <div class="card" style="--c:#34D399"><div class="k">⑤ 查资料写稿</div><p>查最近一个月（你的主题）三个热点，每个写 200 字解读，最后给三个能拍短视频的标题。</p></div>
-  <div class="card glow-card"><div class="k">提示词骨架</div><p><b>动作 + 材料 + 输出 + 约束</b>。先说要它干啥，再说用啥材料，然后要啥结果，最后加一句"不许乱来"。</p></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">① 整理表格</div><p>合并当前文件夹所有 Excel，按月份汇总成新表。<b style="color:#FF8195">不要改原件，看不懂的标"待确认"。</b></p></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">② 写报告</div><p>读文件夹里的数据，写月度经营分析（总额、同比、卖得最好的三个、异常点），输出 Word。</p></div>
+  <div class="card" style="--c:#FF7FC4"><div class="k">③ 做 PPT</div><p>把刚才那份报告做成 10 页，给老板汇报用，简洁，每页标题不超过 15 字。</p></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">④ 整理文件</div><p>按类型分到子文件夹，文件名改成"日期-内容"。<b style="color:#FF8195">只移动改名，不删任何文件、不改内容。</b></p></div>
+  <div class="card" style="--c:#6FE8B8"><div class="k">⑤ 查资料写稿</div><p>查最近一个月（你的主题）三个热点，每个写 200 字解读，最后给三个能拍短视频的标题。</p></div>
+  <div class="card glow-card"><div class="k">写话的公式</div><p><b>干啥 + 用啥 + 要啥 + 别咋样</b>。先说让它干啥，再说用哪份材料，然后说交什么，最后补一句「不许乱来」。</p></div>
 </div>`);
 practice('第二期','动手做：再抄两句，整理文件和查资料','这两句专门对付「文件乱」和「没选题」——都是小白最常卡住的地方。',
   ['想清楚是要整理文件，还是要找选题','把右边那句粘进去，括号里换成你的','文件那句：先看它列的清单，确认没删东西','查资料那句：核对一下热点是不是真的'],
@@ -910,24 +1039,45 @@ DRILL('第二期','真机桥：整理完的文件夹，把清单拖进来验一�
 '验收标准：① 交的是清单文件（.csv / .txt / .md 都行）② 至少 5 行，说明真的扫过文件夹 ③ 清单里写清了每份文件放在哪 ④ 原件只被移动改名，没被删改',
 { accept:['csv','txt','md'], denyName:['原件'], sizeMin:120, preferText:'文件夹' });
 
-// 14 12 Skill
-add('第二期',`<div class="eb">SKILLS / 必装技能</div><h2>WorkBuddy 必装 12 个 Skill（上）1—6</h2>
-<p class="sub">办公 · 搜索 · 创作，按名字去技能市场装。每张卡下面那句话可以直接抄。</p>
-<div class="skl-grid" id="skillTags1"></div>
-<p class="note">讲课建议：现场装 humanizer-zh（去 AI 味），同一段文案先给它改、再自己改，学员立刻感受到差别。</p>`);
+// 翻车现场（点开看）
+add('第二期',`<div class="eb">WHAT GOES WRONG / 翻车现场</div>
+<h2>这六个坑，我全踩过</h2>
+<p class="sub">点开看当时怎么栽的、后来怎么救的。你照着躲过去，能省好几天。</p>
+<div class="crash-grid" id="crashGrid"></div>
+<p class="note">看完记住一句：它说「已完成」，不等于真完成。手要伸过去，自己看一眼。</p>`);
 
-add('第二期',`<div class="eb">SKILLS / 必装技能</div><h2>WorkBuddy 必装 12 个 Skill（下）7—12</h2>
-<p class="sub">体检 · 摘要 · 联网 · 跨平台，剩下六个。技能不用装全，先装你用得上的。</p>
+// 14 12 Skill
+add('第二期',`<div class="eb">SKILLS / 技能</div><h2>先装这 12 个技能（上）1—6</h2>
+<p class="sub">整理、查资料、写东西这三类。去技能市场按名字搜，卡片上那句话能直接抄。</p>
+<div class="skl-grid" id="skillTags1"></div>
+<p class="note">现场装 humanizer-zh（去 AI 味）：同一段文案先让它改一遍，你自己再改一遍，两下一对就知道差别在哪。</p>`);
+
+add('第二期',`<div class="eb">SKILLS / 技能</div><h2>还剩六个（下）7—12</h2>
+<p class="sub">查毛病、做总结、联网、跨平台。别贪多，用得上的先装。</p>
 <div class="skl-grid" id="skillTags2"></div>
-<p class="note">装完必做一步：新开一段对话，把卡片里那句话发出去，确认它真按技能的流程走——没反应的等于没装。</p>`);
-add('第二期',`<div class="eb">PROMPT / 提示词写法</div><h2>提示词怎么写，它才不跑偏</h2>
-<p class="sub">看多了你会发现，好用的指令都有同一套骨架。</p>
+<p class="note">装完必做一步：新开个对话，把卡片上那句话发出去，看它是不是真按套路走。没反应的，等于没装。</p>`);
+add('第二期',`<div class="eb">PROMPT / 话怎么说</div><h2>话怎么说，它才听得懂</h2>
+<p class="sub">你会发现，顺手的那些说法，套路其实都一样。</p>
 <p class="note" style="margin-top:6px"><b style="color:var(--cyan);cursor:pointer;font-size:16px" onclick="jumpKey('PMLIB')">→ 骨架懂了，去 100 条总库挑一条照着改</b></p>
 <div class="points">
-  <div class="point" style="--c:#5EEAD4"><b>四段骨架</b><span>动作（帮我做啥）+ 材料（用哪份）+ 输出（给成什么样）+ 约束（别干什么）。</span></div>
-  <div class="point" style="--c:#FB7185"><b>约束最值钱</b><span>「不自行修改日程」「信息不全先提问，不猜测」「没有记录的不编造」——这几句防它乱来。</span></div>
-  <div class="point" style="--c:#7DD3FC"><b>举个整句</b><span>读取今天日程和未办任务，按截止时间排序，只留今日事项，每项标预计用时；冲突提前提示，不自行修改日程。</span></div>
-  <div class="point" style="--c:#FBBF24"><b>小白口诀</b><span>先说要它干啥，再说用啥材料，然后说要啥结果，最后加一句「不许乱来」。</span></div>
+  <div class="point" style="--c:#FFA35F"><b>就四句话</b><span>帮你干啥 + 用哪份材料 + 交成什么样 + 别干什么。</span></div>
+  <div class="point" style="--c:#FF8195"><b>最管用的是最后那句</b><span>「别自己改日程」「信息不全先问我，别猜」「没记录的不许编」——这几句是防它乱来的。</span></div>
+  <div class="point" style="--c:#7EE0FF"><b>连起来这么说</b><span>读今天的日程和没办完的活，按几点前必须交排序，只留今天的，每件标大概要多久；时间撞了先告诉我，别自己改我的日程。</span></div>
+  <div class="point" style="--c:#FFD48A"><b>记不住就记这一句</b><span>先说干啥，再说用啥，然后要啥，最后加一句「不许自作主张」。</span></div>
+</div>`);
+
+// 提示词生成器
+add('第二期',`<div class="eb">BUILD IT / 拼一句话</div>
+<h2>不用背公式，点几下就拼出来了</h2>
+<p class="sub">先说你是什么身份、要它干啥、交什么、别干什么。点完下面这句话直接复制走。</p>
+<div class="gen-row"><div class="gt">① 你是谁</div><div class="gchips" id="genWho"></div></div>
+<div class="gen-row"><div class="gt">② 要它干什么</div><div class="gchips" id="genWhat"></div></div>
+<div class="gen-row"><div class="gt">③ 交给你什么</div><div class="gchips" id="genOut"></div></div>
+<div class="gen-row"><div class="gt">④ 不许它干什么（这句最救命，别省）</div><div class="gchips" id="genNo"></div></div>
+<div class="gen-out" id="genText">上面四项各点一个，这句话就出来了。</div>
+<div class="gen-actions">
+  <button class="gen-copy" onclick="genCopy()">复制这句话</button>
+  <span class="note" style="margin:0" id="genTip"></span>
 </div>`);
 
 practice('第二期','动手做：装一个 Skill，把常用流程存进去','技能不用装全。挑一个你最常干的事，找到对应技能，装好试一句。',
@@ -939,25 +1089,25 @@ add('第二期',`<div class="eb">PROMPTS / 办公场景</div><h2>办公十大场
 <p class="sub">100 条现成指令分十类，挑一条你明天就能用的。</p>
 <p class="note" style="margin-top:6px"><b style="color:var(--cyan);cursor:pointer;font-size:16px" onclick="jumpKey('PMLIB')">→ 打开 100 条提示词总库，点一条直接复制</b></p>
 <div class="cards g2" style="margin-top:22px">
-  <div class="card" style="--c:#5EEAD4;cursor:pointer" onclick="pmOpen('个人工作台')"><h3>1 · 个人工作台</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>生成今日行动清单 · 规划本周重点 · 拆解复杂任务 · 生成下班前复盘</p></div>
-  <div class="card" style="--c:#7DD3FC;cursor:pointer" onclick="pmOpen('会议与协作')"><h3>2 · 会议与协作</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>生成决策型议程 · 记录转结构化纪要 · 提取会议行动项 · 会议结论摘要</p></div>
-  <div class="card" style="--c:#A78BFA;cursor:pointer" onclick="pmOpen('文档与知识库')"><h3>3 · 文档与知识库</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>压缩长文档 · 对比文档两个版本 · 流程转化 SOP · 生成内部 FAQ</p></div>
-  <div class="card" style="--c:#FBBF24;cursor:pointer" onclick="pmOpen('邮件与沟通')"><h3>4 · 邮件与沟通</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>撰写正式客户邮件 · 礼貌拒绝请求 · 温和催回复 · 项目启动通知</p></div>
-  <div class="card" style="--c:#34D399;cursor:pointer" onclick="pmOpen('项目推进')"><h3>5 · 项目推进</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>生成项目启动卡 · 制作里程碑计划 · 项目周报模板 · 项目复盘提纲</p></div>
+  <div class="card" style="--c:#FFA35F;cursor:pointer" onclick="pmOpen('个人工作台')"><h3>1 · 个人工作台</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>生成今日行动清单 · 规划本周重点 · 拆解复杂任务 · 生成下班前复盘</p></div>
+  <div class="card" style="--c:#7EE0FF;cursor:pointer" onclick="pmOpen('会议与协作')"><h3>2 · 会议与协作</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>生成决策型议程 · 记录转结构化纪要 · 提取会议行动项 · 会议结论摘要</p></div>
+  <div class="card" style="--c:#FF7FC4;cursor:pointer" onclick="pmOpen('文档与知识库')"><h3>3 · 文档与知识库</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>压缩长文档 · 对比文档两个版本 · 流程转化 SOP · 生成内部 FAQ</p></div>
+  <div class="card" style="--c:#FFD48A;cursor:pointer" onclick="pmOpen('邮件与沟通')"><h3>4 · 邮件与沟通</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>撰写正式客户邮件 · 礼貌拒绝请求 · 温和催回复 · 项目启动通知</p></div>
+  <div class="card" style="--c:#6FE8B8;cursor:pointer" onclick="pmOpen('项目推进')"><h3>5 · 项目推进</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>生成项目启动卡 · 制作里程碑计划 · 项目周报模板 · 项目复盘提纲</p></div>
 </div>`);
 add('第二期',`<div class="eb">PROMPTS / 办公场景</div><h2>办公十大场景 · 指令速查（下）</h2>
 <p class="sub">不用背，用的时候翻出来照抄，把括号换成你自己的事。</p>
 <p class="note" style="margin-top:6px"><b style="color:var(--cyan);cursor:pointer;font-size:16px" onclick="jumpKey('PMLIB')">→ 100 条全在这儿，可搜索可复制</b></p>
 <div class="cards g2" style="margin-top:22px">
-  <div class="card" style="--c:#5EEAD4;cursor:pointer" onclick="pmOpen('数据与表格')"><h3>6 · 数据与表格</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>数据质量校验 · 定位数据异常波动 · 推荐适配图表 · 管理层数据摘要</p></div>
-  <div class="card" style="--c:#7DD3FC;cursor:pointer" onclick="pmOpen('内容与市场')"><h3>7 · 内容与市场</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>提炼目标用户画像 · 批量生成选题库 · 多版本标题改写 · 跨平台内容适配</p></div>
-  <div class="card" style="--c:#A78BFA;cursor:pointer" onclick="pmOpen('招聘与团队')"><h3>8 · 招聘与团队</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>撰写岗位 JD · 结构化面试题库 · 新人 30 天入职计划 · 团队技能矩阵</p></div>
-  <div class="card" style="--c:#FBBF24;cursor:pointer" onclick="pmOpen('财务与采购')"><h3>9 · 财务与采购</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>报销单据审核 · 供应商报价对比 · 三单匹配核对 · 采购合同核对清单</p></div>
-  <div class="card" style="--c:#34D399;cursor:pointer" onclick="pmOpen('研发与运维')"><h3>10 · 研发与运维</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>撰写技术方案文档 · 故障复盘报告 · 上线检查清单 · 版本发布公告</p></div>
+  <div class="card" style="--c:#FFA35F;cursor:pointer" onclick="pmOpen('数据与表格')"><h3>6 · 数据与表格</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>数据质量校验 · 定位数据异常波动 · 推荐适配图表 · 管理层数据摘要</p></div>
+  <div class="card" style="--c:#7EE0FF;cursor:pointer" onclick="pmOpen('内容与市场')"><h3>7 · 内容与市场</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>提炼目标用户画像 · 批量生成选题库 · 多版本标题改写 · 跨平台内容适配</p></div>
+  <div class="card" style="--c:#FF7FC4;cursor:pointer" onclick="pmOpen('招聘与团队')"><h3>8 · 招聘与团队</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>撰写岗位 JD · 结构化面试题库 · 新人 30 天入职计划 · 团队技能矩阵</p></div>
+  <div class="card" style="--c:#FFD48A;cursor:pointer" onclick="pmOpen('财务与采购')"><h3>9 · 财务与采购</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>报销单据审核 · 供应商报价对比 · 三单匹配核对 · 采购合同核对清单</p></div>
+  <div class="card" style="--c:#6FE8B8;cursor:pointer" onclick="pmOpen('研发与运维')"><h3>10 · 研发与运维</h3><div style="font-size:12px;color:var(--cyan);margin:2px 0 8px">点开看这 10 条 →</div><p>撰写技术方案文档 · 故障复盘报告 · 上线检查清单 · 版本发布公告</p></div>
 </div>`);
 // 100 条提示词总库
-add('第二期',`<div class="eb">PROMPT LIBRARY / 提示词总库</div><i data-k="PMLIB" style="display:none"></i><h2>100 条办公提示词，点一条就复制</h2>
-<p class="sub">10 类，每类 10 条。搜关键词或点分类，点一下就复制。</p>
+add('第二期',`<div class="eb">PROMPT LIBRARY / 现成的话</div><i data-k="PMLIB" style="display:none"></i><h2>100 句话摆在这儿，点一下就复制</h2>
+<p class="sub">分十类，每类十条。搜个词，或者点分类，看到顺手的直接复制走。</p>
 <div class="pm-bar">
   <input class="pm-search" id="pmSearch" placeholder="搜关键词：表格 / 会议 / 邮件 / 标题 / 预算..." oninput="pmRender()">
   <span class="chip" id="pmCount" style="white-space:nowrap">共 100 条</span>
@@ -965,7 +1115,7 @@ add('第二期',`<div class="eb">PROMPT LIBRARY / 提示词总库</div><i data-k
 <div class="pm-bar" id="pmChips"></div>
 <div class="pm-list" id="pmList"></div>
 <div id="pmToast" style="position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;
-  background:var(--cyan);color:#06231F;font-size:14px;font-weight:700;padding:10px 20px;border-radius:20px;
+  background:var(--cyan);color:#2A1035;font-size:14px;font-weight:700;padding:10px 20px;border-radius:20px;
   transition:.25s;pointer-events:none;z-index:900">已复制 ✓</div>`);
 
 practice('第二期','动手做：从十大场景抄一条，改成交给你自己的活','这 100 条不是让你背的。挑一条最贴你眼下的活，把括号里换成你的事。',
@@ -974,19 +1124,19 @@ practice('第二期','动手做：从十大场景抄一条，改成交给你自�
   ['它给的是清单，不是一大段话','你圈的那条真的用上了','不合适的地方你补了一句要求，再来一次'],
   ['抄过至少 1 条','换成你自己的事','跑通或改到能用']);
 // 操作手册中心
-add('第二期',`<div class="eb">MANUALS / 操作手册</div><i data-k="MANUALS" style="display:none"></i><h2>三本对照抄版手册，一步一步照着做</h2>
-<p class="sub">每本都写清「点哪儿、填什么、该看到什么」。看到的不一样，就回去重做上一步。</p>
+add('第二期',`<div class="eb">MANUALS / 说明书</div><i data-k="MANUALS" style="display:none"></i><h2>三本说明书，一步一步照着抄就行</h2>
+<p class="sub">每本都写清了：先点哪儿、再填什么、成了是什么样。看到的不一样，就退回去把上一步重做一遍。</p>
 <div class="man" id="manGrid"></div>
-<p class="note">用法：投屏时一边开课件、一边开 PDF，学到哪一步就翻到哪一页。学员手上也留一份，回家照着做。</p>`);
+<p class="note">怎么用：投屏时一边开课件、一边开 PDF，讲到哪一步就翻到哪一页。学员手上也留一份，回家自己照着做。</p>`);
 
-add('第二期',`<div class="eb">ADVANCED / 进阶</div><h2>专家、专家团、技能：少干重复活的三件套</h2>
-<p class="sub">按需要挑，不用全学。</p>
+add('第二期',`<div class="eb">ADVANCED / 进阶</div><h2>专家、专家团、技能：少干重复活的三样东西</h2>
+<p class="sub">缺哪样补哪样，不用全学。</p>
 <div class="cards g3" style="margin-top:24px">
-  <div class="card" style="--c:#5EEAD4"><div class="k">专家</div><h3>给 AI 换个身份</h3>
+  <div class="card" style="--c:#FFA35F"><div class="k">专家</div><h3>给 AI 换个身份</h3>
     <ul><li>在专家中心选一个领域专家</li><li>它懂那个行业的门道，答得更专业</li><li>写稿、分析、咨询都能用</li></ul></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">专家团</div><h3>像请了个外包团队</h3>
+  <div class="card" style="--c:#7EE0FF"><div class="k">专家团</div><h3>像请了个外包团队</h3>
     <ul><li>贵、慢，但交出来能直接给老板看</li><li>复杂任务用它，一次交付一整套</li><li>简单活别用，杀鸡不用牛刀</li></ul></div>
-  <div class="card" style="--c:#A78BFA"><div class="k">技能</div><h3>最能省重复劳动</h3>
+  <div class="card" style="--c:#FF7FC4"><div class="k">技能</div><h3>最能省重复劳动</h3>
     <ul><li>把跑顺的流程存成一个技能</li><li>下次一句话调用，不用从头交代</li><li>踩坑提醒：先确认技能干了啥再启用</li></ul></div>
 </div>`);
 practice('第二期','动手做：让它每天自己干活','先把一件事手动跑顺，再设成定时任务。别一上来就设一堆。',
@@ -996,50 +1146,50 @@ practice('第二期','动手做：让它每天自己干活','先把一件事手�
   ['手动跑通过','设好了定时任务','第二天验证过']);
 
 // 16 Harness
-add('第二期',`<div class="eb">HARNESS / 万物皆插件</div><h2>DeepSeek Harness：给大模型装上手脚</h2>
+add('第二期',`<div class="eb">HARNESS / 装插件</div><h2>DeepSeek Harness：给它装上手脚</h2>
 <a href="${TOOL.harness.url}" target="_blank" class="tool"><span class="badge">${TOOL.harness.url.replace('https://','')} ↗ 点击打开</span></a>
 <div class="points" style="margin-top:20px">
-  <div class="point" style="--c:#FBBF24"><b>打个比方</b><span>大模型是个聪明的脑子，但没手。Harness 就是给它装上手脚和工具箱。</span></div>
-  <div class="point" style="--c:#5EEAD4"><b>万物皆插件</b><span>想让它多会一样本事？装个插件就行——读图、操作网页、记长期的事，都有现成插件。</span></div>
-  <div class="point" style="--c:#A78BFA"><b>模型无关</b><span>脑子可以换：DeepSeek、GPT 都能接。手脚是同一套，换脑子不用重学。</span></div>
+  <div class="point" style="--c:#FFD48A"><b>打个比方</b><span>大模型是个特别灵的脑子，可惜没长手。Harness 就是给它接上手和工具箱。</span></div>
+  <div class="point" style="--c:#FFA35F"><b>缺什么装什么</b><span>想让它多会一样？装个插件就行。看图的、点网页的、能记住事的，都有人做好了。</span></div>
+  <div class="point" style="--c:#FF7FC4"><b>脑子能换</b><span>DeepSeek、GPT 都能接。手和工具是同一套，换个脑子不用重新学。</span></div>
 </div>
 <div class="cards g4" style="margin-top:18px">
-  <div class="card" style="--c:#FBBF24"><div class="k">01</div><h3>DSH Market</h3><p>插件市场，后面几个都在这儿装</p></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">02</div><h3>modelens</h3><p>让只认字的模型也能看图</p></div>
-  <div class="card" style="--c:#5EEAD4"><div class="k">03</div><h3>浏览器操作</h3><p>开网页、点按钮、填表</p></div>
-  <div class="card" style="--c:#A78BFA"><div class="k">04</div><h3>hindsight</h3><p>跨对话记住项目约定</p></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">01</div><h3>DSH Market</h3><p>插件市场，后面几个都在这儿装</p></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">02</div><h3>modelens</h3><p>让只认字的模型也能看图</p></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">03</div><h3>浏览器操作</h3><p>开网页、点按钮、填表</p></div>
+  <div class="card" style="--c:#FF7FC4"><div class="k">04</div><h3>hindsight</h3><p>跨对话记住项目约定</p></div>
 </div>`);
-add('第二期',`<div class="eb">GLOSSARY / 五个词</div><h2>先搞懂 5 个词，不看也行但看了不踩坑</h2>
-<p class="sub">手册里讲了 7 个，小白先记这 5 个就够上手。</p>
+add('第二期',`<div class="eb">GLOSSARY / 五个词</div><h2>这五个词，听人说过但不知道啥意思</h2>
+<p class="sub">说明书里讲了七个，先弄明白这四个就能上手了。</p>
 <div class="points">
-  <div class="point" style="--c:#FBBF24"><b>API / API Key</b><span>软件和模型之间的通信接口；API Key 就是钥匙——谁拿到都能花你的钱，别发群里。</span></div>
-  <div class="point" style="--c:#7DD3FC"><b>Base URL</b><span>告诉它把请求发到哪儿。用官方模型一般不用填，接自定义模型才填。</span></div>
-  <div class="point" style="--c:#A78BFA"><b>上下文压缩 / 缓存命中</b><span>前者是长对话装不下时自动压缩，后者是重复问题少花钱——都跟你的账单有关。</span></div>
-  <div class="point" style="--c:#34D399"><b>子智能体</b><span>能把一件事拆给几个 AI 并行干，提高效率——插件里能调并行数量。</span></div>
+  <div class="point" style="--c:#FFD48A"><b>API / API Key</b><span>软件和模型之间的通信接口；API Key 就是钥匙——谁拿到都能花你的钱，别发群里。</span></div>
+  <div class="point" style="--c:#7EE0FF"><b>Base URL</b><span>告诉它把请求发到哪儿。用官方模型一般不用填，接自定义模型才填。</span></div>
+  <div class="point" style="--c:#FF7FC4"><b>上下文压缩 / 缓存命中</b><span>前一个：聊太长了它记不下，会自动把前头的收一收。后一个：问过的问题再问，钱少收点。两个都跟账单有关。</span></div>
+  <div class="point" style="--c:#6FE8B8"><b>子智能体</b><span>一件大活拆给几个 AI 同时干，快。插件里能调同时开几个。</span></div>
 </div>`);
 add('第二期',`<div class="eb">PLUGINS / 必装插件</div><h2>先装上这 8 个插件，Harness 才算能用</h2>
 <p class="sub">同样的 Harness，别人好用到飞起、你像半成品，差就差在插件市场。</p>
 <div class="cards g4" style="margin-top:26px">
-  <div class="card" style="--c:#FBBF24"><div class="k">01 市场</div><h3>DSH Market</h3><p>插件市场。按分类浏览、看下载量和评论，后面几个都在这儿一键装。</p></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">02 看世界</div><h3>modelens</h3><p>让只认字的模型也能看图：活动海报、菜单、商品截图都能读。</p></div>
-  <div class="card" style="--c:#5EEAD4"><div class="k">03 动手</div><h3>浏览器操作</h3><p>打开网页、点按钮、填表。过程实时显示，你能随时接手。</p></div>
-  <div class="card" style="--c:#A78BFA"><div class="k">04 记性</div><h3>hindsight</h3><p>长期记忆。跨对话记住项目约定和结论，下次接着干，不用从头解释。</p></div>
-  <div class="card" style="--c:#FBBF24"><div class="k">05 远程</div><h3>DSH-IN</h3><p>接进微信、飞书、钉钉：手机发消息，电脑上的它照样干活。</p></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">06 改文件</div><h3>DSH-Better Sidebar</h3><p>自带的预览只能看不能改；装它后能一边聊一边编辑文件。</p></div>
-  <div class="card" style="--c:#5EEAD4"><div class="k">07 后悔药</div><h3>DSH-Rewind</h3><p>对话回退。想撤回前面一条指令重新来？点回退，连文件修改一起恢复。</p></div>
-  <div class="card" style="--c:#34D399"><div class="k">08 看钱</div><h3>小金鱼记账</h3><p>界面角落常驻一只小金鱼，显示余额和当天花了多少，还能设预算预警。</p></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">01 市场</div><h3>DSH Market</h3><p>插件市场。按分类浏览、看下载量和评论，后面几个都在这儿一键装。</p></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">02 看世界</div><h3>modelens</h3><p>让只认字的模型也能看图：活动海报、菜单、商品截图都能读。</p></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">03 动手</div><h3>浏览器操作</h3><p>打开网页、点按钮、填表。过程实时显示，你能随时接手。</p></div>
+  <div class="card" style="--c:#FF7FC4"><div class="k">04 记性</div><h3>hindsight</h3><p>长期记忆。跨对话记住项目约定和结论，下次接着干，不用从头解释。</p></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">05 远程</div><h3>DSH-IN</h3><p>接进微信、飞书、钉钉：手机发消息，电脑上的它照样干活。</p></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">06 改文件</div><h3>DSH-Better Sidebar</h3><p>自带的预览只能看不能改；装它后能一边聊一边编辑文件。</p></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">07 后悔药</div><h3>DSH-Rewind</h3><p>对话回退。想撤回前面一条指令重新来？点回退，连文件修改一起恢复。</p></div>
+  <div class="card" style="--c:#6FE8B8"><div class="k">08 看钱</div><h3>小金鱼记账</h3><p>界面角落常驻一只小金鱼，显示余额和当天花了多少，还能设预算预警。</p></div>
 </div>`);
 practice('第二期','动手做：装插件，让 Harness 真正好用','别的先不管，先把插件装上——这一步决定了它好不好用。',
   ['打开左侧栏，点「插件」','先启用 DSH Market（插件市场）','在市场里按名字找到要装的，一键安装','每装一个，试一句话确认生效'],
   ['（操作）左侧菜单 → 插件 → 立即启用 DSH Market，之后一键安装旁边就多了插件市场入口。','（试图片理解）给它一张商品截图，问：这张图里是什么产品、什么价位？','（提醒）API Key 谁拿到都能花你的钱，别发群里、别贴公开文档。'],
   ['插件列表里能看到已启用的插件','给它图片，它真能读出内容','新对话里它记得之前说过的事'],
   ['至少装了 3 个插件','试过一个真生效','API Key 没外泄']);
-add('第二期',`<div class="eb">SAVING / 省钱</div><h2>省 Token 的几条实在招</h2>
-<p class="sub">用 AI 不贵，但乱用会烧钱。这几条照着做，能省一大半。</p>
+add('第二期',`<div class="eb">SAVING / 省钱</div><h2>这么用，一个月能省一半</h2>
+<p class="sub">用它其实不贵，乱用才烧钱。这几条照着做就行。</p>
 <div class="cards g2" style="margin-top:24px">
-  <div class="card" style="--c:#FBBF24"><div class="k">先懂哪些词跟钱有关</div><h3>账单杀手就那几个</h3>
+  <div class="card" style="--c:#FFD48A"><div class="k">钱都花在哪儿</div><h3>就这几个地方在烧钱</h3>
     <ul><li>长上下文、反复重发都烧钱</li><li>上下文压缩能帮长对话瘦身</li><li>缓存命中：重复问题少花钱</li><li>小金鱼挂着，随时看花了多少</li></ul></div>
-  <div class="card" style="--c:#34D399"><div class="k">用的时候省着点</div><h3>不用贵的活别用贵的</h3>
+  <div class="card" style="--c:#6FE8B8"><div class="k">用的时候省着点</div><h3>不值钱的活，别用贵模型干</h3>
     <ul><li>整理格式、改错别字，用便宜模型</li><li>长文本先让便宜模型做摘要</li><li>一次把要求说清，别来回返工</li><li>设个每日预算，超了预警</li></ul></div>
 </div>`);
 
@@ -1060,55 +1210,64 @@ CHECK('第二期','第二期随堂测：三个工具真上手了没有','四道�
     why:'手动都跑不对的活，自动跑只会错得更快、更没人管。先把一次跑成「闭眼也放心」，再设成定时。' }
 ]);
 
+// 第三期 · 章节页
+add('第三期',`<div class="chapter">
+  <div class="ch-num">第三期 · 连成串</div>
+  <h1>这一期看的是：几件事能不能串成一条活</h1>
+  <p class="ch-lead">单件事谁都会干，值钱的是从头到尾一个人干完。<br>
+  先用 Codex 补上脚本那一段，再把三个工具串起来，最后交一份真东西。</p>
+  <div class="ch-list"><span>Codex：不会写也能让它写</span><span>我做的四个东西</span><span>三工具串一条线</span><span>毕业作业 + 当场验</span></div>
+</div>`);
+
 // 17 作品展示（核心）
 add('第三期',`<div class="eb">CODEX / 代码助手</div><h2>Codex：不会写代码，也能让它写</h2>
 <a href="https://chatgpt.com/codex" target="_blank" class="tool"><span class="badge">chatgpt.com/codex ↗ 点击打开</span></a>
 <p class="sub" style="margin-top:14px">你不一定要会写，但一定要看懂——先看懂，再运行。</p>
 <div class="cards g2" style="margin-top:20px">
-  <div class="card" style="--c:#34D399"><div class="k">写 / 改代码</div><h3>从需求到测试一条龙</h3>
-    <ul><li>写脚本：读文件、批量处理数据</li><li>改重构、补测试、查性能、审代码</li><li>拿报错信息去问它，定位并改好</li></ul></div>
-  <div class="card" style="--c:#5EEAD4"><div class="k">解释 / 排查</div><h3>看不懂的代码让它讲</h3>
-    <ul><li>让它解释一段代码在做什么</li><li>问清会动哪些文件、会不会删除覆盖</li><li>自动跑 CI 告警，问题早发现</li></ul></div>
-  <div class="card" style="--c:#FBBF24"><div class="k">适合谁</div><h3>想把自己的活固化成工具的人</h3>
-    <p>批量改名、整理文件、提取数据、做小工具——这些重复动作，写成脚本就一劳永逸。</p></div>
-  <div class="card" style="--c:#FB7185"><div class="k">安全底线</div><h3>三句话护住你</h3>
-    <p>先看懂再运行；小样本先试；来路不明的代码不跑。它很快，但方向盘在你手里。</p></div>
+  <div class="card" style="--c:#6FE8B8"><div class="k">写代码 / 改代码</div><h3>你说要什么，它写完还自己测一遍</h3>
+    <ul><li>写脚本：读文件、批量处理数据</li><li>改代码、补测试、看跑得慢不慢、帮你审一遍</li><li>报错了把错贴给它，它告诉你哪一行错了、怎么改</li></ul></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">看不懂就问它</div><h3>看不懂的代码，让它讲给你听</h3>
+    <ul><li>让它用大白话讲这段代码在干啥</li><li>一定要问：会动哪些文件？会不会删东西？</li><li>跑完出问题它先提醒你，不用等你发现</li></ul></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">什么人用得上</div><h3>想把手上那件重复活变成工具的人</h3>
+    <p>批量改名、整理文件、抠数据、做个小工具——这些一天干一遍的活，写成脚本就只用干一次。</p></div>
+  <div class="card" style="--c:#FF8195"><div class="k">安全这条线</div><h3>三句话护住你</h3>
+    <p>先看懂再按运行；先拿一小份试；别人给你的代码不要直接跑。它跑得是快，可方向盘得在你手里。</p></div>
 </div>`);
-practice('第三期','动手做：让 Codex 写个脚本跑通它','挑一件重复的电脑活，说清三件事：输入是什么、怎么处理、输出成什么。',
-  ['先装好 Codex，按手册一步步来','想一件重复的活（批量改名、整理文件都行）','把右边第一段粘进去，先别让它运行','看懂了，再拿小样本试跑'],
+practice('第三期','动手做：让 Codex 写个脚本跑通它','挑一件你反复干的电脑活，说清三件事：拿什么当材料、要它怎么弄、最后交什么给我。',
+  ['先把 Codex 装上，照着说明书一步一步来','想一件你反复干的活（批量改名、整理文件都行）','把右边第一段粘进去，先别让它跑','看懂了，再拿一小份试着跑'],
   ['写一个脚本：读取【某文件夹】里的所有【某类文件】，提取【某字段】，输出成一个表格。先给我脚本，别直接运行，我要先看懂。','这段报错是什么意思？指出是哪一行的问题，给我改好的代码，并说明改了什么。','（安全提醒）来路不明的代码不要直接运行，先看懂它做什么、动了哪些文件。'],
-  ['它先给了脚本，没有自作主张运行','你能看懂这段代码要动哪些文件','小样本上跑通了，才拿去批量'],
+  ['它先把脚本给你了，没自己乱跑','你能说出这段代码会动哪些文件','拿一小份跑通了，才敢上全部'],
   ['脚本先看懂再运行','小样本跑通过','知道动了哪些文件']);
 add('第三期',`<div class="eb">REAL WORKS / 我做的真实作品</div><h2>这些，都是 AI 做出来的东西</h2>
-<p class="sub">讲一百遍「AI 能落地」，不如现场打开给学员看。主站 + 四个具体作品，点开就能演示——这就是现代上课方式。</p>
+<p class="sub">嘴上说十遍「AI 真能干活」，不如当场打开给人看。主站加四个我自己做的东西，点开就能演示。</p>
 <div id="workShowcase"></div>
-<p class="note">教学用法：每打开一个作品，让学员回答三个问题——它解决了谁的什么问题？用了哪些 AI 能力？换成你的行业能做什么？</p>`);
+<p class="note">上课怎么用：每打开一个，让人回答三个问题——这是给谁解决什么麻烦？用了哪几样 AI 本事？换成你那一行，能做成啥？</p>`);
 
 // 18 三工具联动
 add('第三期',`<div class="eb">MY SITE / 拆开给你看</div><h2>haidashu.com.cn：一个站，六件东西</h2>
 <a href="https://haidashu.com.cn" target="_blank" class="tool"><span class="badge">haidashu.com.cn ↗ 点击打开</span></a>
-<p class="sub" style="margin-top:14px">一个人就是一支队伍——这六件东西，每件都替你把一段活干掉了。</p>
+<p class="sub" style="margin-top:14px">一个人干一支队伍的活——这六件东西，每件都替你顶掉了一段活。</p>
 <div class="cards g3" style="margin-top:20px">
-  <div class="card" style="--c:#FBBF24"><div class="k">01 动脑</div><h3>商业智脑问答</h3><p>不做 AI，做你的商业智脑：算清钱从哪来、公司怎么开、这单接不接。</p></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">02 上手</div><h3>AI 学习系统</h3><p>先干活后学习：四道题摸出你的卡点，不绕弯子。</p></div>
-  <div class="card" style="--c:#5EEAD4"><div class="k">03 动手</div><h3>AI 工具工厂</h3><p>说句人话，当场造出你的专属小工具。</p></div>
-  <div class="card" style="--c:#A78BFA"><div class="k">04 有现成的就用</div><h3>案例库</h3><p>13 个能跑通的原版：中文法律智库、金策、报价助手……点开就能摸。</p></div>
-  <div class="card" style="--c:#34D399"><div class="k">05 拿来就发</div><h3>素材库</h3><p>12 条能直接发的文案：朋友圈 7 条、私信 3 条、结尾和报价单。</p></div>
-  <div class="card" style="--c:#FB7185"><div class="k">06 变现</div><h3>产品体系</h3><p>九个模块一套班子，从免费清单到定制搭建。</p></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">01 帮你算</div><h3>商业问答</h3><p>不跟你聊虚的：钱从哪来、公司怎么开、这单到底接不接。</p></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">02 带你学</div><h3>AI 学习系统</h3><p>先问你四道题，摸清你卡在哪，再告诉你去学哪一节。不绕弯子。</p></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">03 给你造</div><h3>工具工厂</h3><p>你说人话，它当场给你造一个只给你用的小工具。</p></div>
+  <div class="card" style="--c:#FF7FC4"><div class="k">04 现成的</div><h3>案例库</h3><p>13 个真能用的：中文法律智库、金策、报价助手……点开就能摸。</p></div>
+  <div class="card" style="--c:#6FE8B8"><div class="k">05 抄了就发</div><h3>素材库</h3><p>12 条能直接发的：朋友圈 7 条、私信 3 条，还有收尾话和报价单。</p></div>
+  <div class="card" style="--c:#FF8195"><div class="k">06 怎么收钱</div><h3>卖什么、卖多少钱</h3><p>从免费的清单到上门定制，一共九档，看你手上有什么就先卖什么。</p></div>
 </div>
-<p class="note">教学用法：这一页就是「一个人也能做出这么个站」最好的证据。讲完让学员回答——你手上哪六件事，也能做成这样的六件套？</p>`);
-add('第三期',`<div class="eb">INTEGRATION / 综合实战</div><h2>三个工具串成一个流程</h2>
-<p class="sub">复杂任务不是找一个万能工具，是让几个工具配合。</p>
+<p class="note">上课怎么用：这一页就是「一个人也能做出这么个站」的证据。讲完问一句——你手上那六件事，能不能也摆成这样六块？</p>`);
+add('第三期',`<div class="eb">INTEGRATION / 三个一起用</div><h2>三个工具串起来，一件活从头干到尾</h2>
+<p class="sub">复杂的事，不是找一个什么都能干的工具，是让几个工具各干各的那一段。</p>
 <div class="cards g3" style="margin-top:24px">
-  <div class="card" style="--c:#5EEAD4"><div class="k">编排</div><h3>WorkBuddy</h3><p>管文件、管步骤、出成品。提取要点→汇总报告→沉淀成模板。</p></div>
-  <div class="card" style="--c:#FBBF24"><div class="k">本地推理</div><h3>DeepSeek Harness</h3><p>批量处理素材，数据不外流。万物皆插件，按需扩展。</p></div>
-  <div class="card" style="--c:#34D399"><div class="k">程序那段</div><h3>Codex</h3><p>写批处理脚本、查错重构。先看懂再运行，注意安全。</p></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">管流程</div><h3>WorkBuddy</h3><p>管文件、管步骤、交成品。先挑要点，再汇总，最后整理成能反复用的模板。</p></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">在你电脑上跑</div><h3>DeepSeek Harness</h3><p>成批处理素材，东西不出你电脑。缺什么装个插件就行。</p></div>
+  <div class="card" style="--c:#6FE8B8"><div class="k">写脚本那段</div><h3>Codex</h3><p>重复太多就写个脚本，错了让它查。先看懂再跑。</p></div>
 </div>
-<div class="point" style="--c:#A78BFA;margin-top:22px"><b>毕业作业</b><span>拿出你自己的一批素材，产出"一份成稿 + 一张清单"，三个工具各用上，说清每步怎么做的、卡在哪、怎么改的。</span></div>`);
-practice('第三期','动手做：毕业作业 · 用自己的材料走完一整遍','这是整门课的毕业作业：拿出看得见的东西，才算真学会。',
-  ['自选一批你自己的原始素材','WorkBuddy 提取要点、汇总成报告','需要本地批量就交给 Harness','需要程序那段让 Codex 补，脚本先小样本验证'],
+<div class="point" style="--c:#FF7FC4;margin-top:22px"><b>毕业作业</b><span>拿你自己的一批材料，做出「一份成稿 + 一张清单」，三个工具都得用上。做完还得说清：每步怎么弄的、卡在哪、后来怎么改好的。</span></div>`);
+practice('第三期','动手做：毕业作业 · 用自己的材料走完一整遍','这是整门课的毕业作业：手上得有一样看得见的东西，才算真学会。',
+  ['挑一批你自己的材料','WorkBuddy 挑要点、汇成报告','要成批处理就交给 Harness','要写脚本那段让 Codex 补，先拿一小份试'],
   ['我有一批【什么样的素材】，目标是产出【一份成稿 + 一张清单】。请按「提取要点 → 汇总成报告 → 需要程序的地方标注出来」三步走，每步做完告诉我输出是什么，等我确认再往下。','把这份材料按提纲归并，产出带结论和数据的成稿；数字和引用单独列一张表，标出需要我核实的地方。'],
-  ['三个工具你都用了，各干各的部分','产出了一份清单 + 一份成稿','你能说清每一步怎么做的、卡在哪、怎么改的'],
+  ['三个工具都用上了，各干各的一段','手上有了一份成稿 + 一张清单','你能说清每步怎么弄的、卡在哪、后来怎么改的'],
   ['三工具都用上','有清单 + 成稿','说得出每步做法']);
 
 // 真机桥 ③：毕业作业，当场验
@@ -1118,39 +1277,39 @@ DRILL('第三期','真机桥：毕业作业交上来，我当场验',
 { accept:['docx','xlsx','pdf','md','txt','csv'], denyName:['未命名','新建','原件','原始'], sizeMin:5000, preferText:'汇总' });
 
 // 19 排错安全
-add('第三期',`<div class="eb">TROUBLESHOOT / 排错与安全</div><h2>出问题怎么办：按顺序来，别慌</h2>
+add('第三期',`<div class="eb">TROUBLESHOOT / 出问题了</div><h2>出岔子了怎么办：按顺序查，别慌</h2>
 <div class="cards g2" style="margin-top:24px">
-  <div class="card" style="--c:#FB7185"><div class="k">四类常见故障</div><h3>先看现象对号入座</h3>
-    <ul><li>任务中断：看过程区，缩小区块重跑</li><li>乱码／格式错：明确指定编码和格式</li><li>模型加载失败：核对显存与文件完整性</li><li>卡顿闪退：关掉并发，看资源占用</li></ul></div>
-  <div class="card" style="--c:#34D399"><div class="k">固定排查顺序</div><h3>别跳步</h3>
-    <ul><li>先确认是不是环境问题</li><li>再确认是不是你的输入问题</li><li>最后才怀疑是模型问题</li><li>三条底线：资料不外传、AI 产出人工审、脚本小样本先跑</li></ul></div>
+  <div class="card" style="--c:#FF8195"><div class="k">常出的四种毛病</div><h3>对着症状找</h3>
+    <ul><li>干到一半停了：看它跑到哪一步，把那段单独拎出来重跑</li><li>乱码、格式乱：直接告诉它用什么格式、什么编码</li><li>模型起不来：看看文件下全了没、电脑扛不扛得住</li><li>卡、闪退：别同时开那么多，看一眼电脑占用</li></ul></div>
+  <div class="card" style="--c:#6FE8B8"><div class="k">按这个顺序查</div><h3>别跳步，跳了白忙</h3>
+    <ul><li>先看是不是电脑、网络的问题</li><li>再看是不是你给的东西有问题</li><li>最后才去怀疑模型不行</li><li>三条底线：资料别外传、它做的东西你得看一遍、脚本先拿一小份试</li></ul></div>
 </div>`);
 
 // 20 结尾
-add('第三期',`<div class="eb">CASE BANK / 案例库</div><h2>100 种用 AI 赚钱的方法，挑一条今天动手</h2>
-<p class="sub">10 大类，每条写清干什么、三步怎么做、第一笔钱从哪来、最容易栽的坑。不会技术、没团队也能挑一条。</p>
+add('第三期',`<div class="eb">CASE BANK / 能干点什么挣钱</div><h2>一百种拿 AI 挣钱的活，挑一条今天就开始</h2>
+<p class="sub">分十类，每条都写了：干什么、三步怎么走、第一笔钱谁给、最容易栽哪儿。不会技术、没人帮忙也能挑一条。</p>
 <div class="cards g5" style="margin-top:24px">
-  <div class="card" style="--c:#FBBF24"><div class="k">01</div><h3>内容代做</h3><p>写稿、剪片、做号</p></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">02</div><h3>知识付费</h3><p>把跑通的方法做成课</p></div>
-  <div class="card" style="--c:#5EEAD4"><div class="k">03</div><h3>效率工具</h3><p>给小店做小应用</p></div>
-  <div class="card" style="--c:#A78BFA"><div class="k">04</div><h3>本地服务</h3><p>帮实体店做线上</p></div>
-  <div class="card" style="--c:#34D399"><div class="k">05</div><h3>垂直咨询</h3><p>法律、财务、教培</p></div>
-  <div class="card" style="--c:#FB7185"><div class="k">06</div><h3>电商文案</h3><p>详情页、主图、直播脚本</p></div>
-  <div class="card" style="--c:#FBBF24"><div class="k">07</div><h3>数据整理</h3><p>报表、对账、清洗</p></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">08</div><h3>翻译改写</h3><p>外贸、跨境、本地化</p></div>
-  <div class="card" style="--c:#5EEAD4"><div class="k">09</div><h3>招聘外包</h3><p>JD、题库、初筛</p></div>
-  <div class="card" style="--c:#A78BFA"><div class="k">10</div><h3>交付陪跑</h3><p>带着别人跑一遍</p></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">01</div><h3>内容代做</h3><p>写稿、剪片、做号</p></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">02</div><h3>知识付费</h3><p>把跑通的方法做成课</p></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">03</div><h3>效率工具</h3><p>给小店做小应用</p></div>
+  <div class="card" style="--c:#FF7FC4"><div class="k">04</div><h3>本地服务</h3><p>帮实体店做线上</p></div>
+  <div class="card" style="--c:#6FE8B8"><div class="k">05</div><h3>垂直咨询</h3><p>法律、财务、教培</p></div>
+  <div class="card" style="--c:#FF8195"><div class="k">06</div><h3>电商文案</h3><p>详情页、主图、直播脚本</p></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">07</div><h3>数据整理</h3><p>报表、对账、清洗</p></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">08</div><h3>翻译改写</h3><p>外贸、跨境、本地化</p></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">09</div><h3>招聘外包</h3><p>JD、题库、初筛</p></div>
+  <div class="card" style="--c:#FF7FC4"><div class="k">10</div><h3>交付陪跑</h3><p>带着别人跑一遍</p></div>
 </div>
 <p class="note">100 条完整版在 haidashu.com.cn 的案例库，点开单独看。课上只需要让大家挑一条——挑完就能动手。</p>`);
 
 add('收尾前',`<div class="eb">HOMEWORK / 每期作业</div><h2>三期作业：学完一期，交一样看得见的东西</h2>
 <p class="sub">不交作业等于没学。每期只要求一样成品，做完就算过关。</p>
 <div class="cards g3" style="margin-top:24px">
-  <div class="card" style="--c:#5EEAD4"><div class="k">第一期作业</div><h3>一张清单</h3>
+  <div class="card" style="--c:#FFA35F"><div class="k">第一期作业</div><h3>一张清单</h3>
     <ul><li>列出你手上重复 3 次以上的活</li><li>分成「它能干／你拍板」两栏</li><li>挑一件这周真的开跑</li></ul></div>
-  <div class="card" style="--c:#7DD3FC"><div class="k">第二期作业</div><h3>三个跑通的任务</h3>
+  <div class="card" style="--c:#7EE0FF"><div class="k">第二期作业</div><h3>三个跑通的任务</h3>
     <ul><li>WorkBuddy：合并一次 Excel 出新表</li><li>马维斯：查一次电脑配置或找文件</li><li>Harness：装 3 个插件并试通一个</li></ul></div>
-  <div class="card" style="--c:#A78BFA"><div class="k">第三期作业</div><h3>一份成稿 + 一张清单</h3>
+  <div class="card" style="--c:#FF7FC4"><div class="k">第三期作业</div><h3>一份成稿 + 一张清单</h3>
     <ul><li>用自己的素材走完三工具联动</li><li>产出一份成稿、一张数据清单</li><li>说清每步做法、卡在哪、怎么改</li></ul></div>
 </div>`);
 add('收尾',`<div class="center">
@@ -1221,11 +1380,11 @@ go(0);
 
 // 2) 数据填充（失败不影响翻页）
 const cmp=[
-  ['WorkBuddy<br><span style="font-size:12px;color:#7DD3FC;font-weight:400">腾讯</span>','全场景 AI 工作台','一句话下任务，自己拆步骤、调工具，交付完整成果','写文档做分析、查资料出报告、自动做 PPT、建网站应用、批量整理本地文件','100+ 领域专家、多模型、打通腾讯办公生态'],
-  ['马维斯 Marvis<br><span style="font-size:12px;color:#7DD3FC;font-weight:400">腾讯</span>','操作系统级 AI 管家','把整台电脑变成能对话的对象，一句话调用、查找、调整系统设置','查配置清垃圾、按内容搜文件、改设置修网络、监控机票、手机远程接管电脑','预置 6 个 Agent、隐私模式文件 0 上传、跨端协同'],
-  ['豆包<br><span style="font-size:12px;color:#7DD3FC;font-weight:400">字节跳动</span>','全民级 AI 助手','写作、PPT、数据分析、画图视频、深度调研，还能操作电脑','写周报方案、一句话出 PPT、传表格出图表、生海报视频、定时查资料','中文体验顺、多端同步、1.5 亿月活、上手零门槛'],
-  ['DeepSeek Harness<br><span style="font-size:12px;color:#7DD3FC;font-weight:400">深度求索</span>','开源 AI 智能体框架','万物皆插件：给大模型装上手脚，模型无关、一切皆插件','办公整理、写代码改仓库、查资料核对来源、跑后台任务、装插件扩展','MIT 开源、3 万+ 插件、全程轨迹可查、能换 40 家模型'],
-  ['Codex<br><span style="font-size:12px;color:#7DD3FC;font-weight:400">OpenAI</span>','AI 编程智能体','端到端搞软件：从需求、写代码到测试审查交付','做功能、改重构、补测试、查性能、审代码、自动跑 CI 告警','多智能体并行、角色插件与技能、IDE/命令行/网页都能用']
+  ['WorkBuddy<br><span style="font-size:12px;color:#7EE0FF;font-weight:400">腾讯</span>','全场景 AI 工作台','一句话下任务，自己拆步骤、调工具，交付完整成果','写文档做分析、查资料出报告、自动做 PPT、建网站应用、批量整理本地文件','100+ 领域专家、多模型、打通腾讯办公生态'],
+  ['马维斯 Marvis<br><span style="font-size:12px;color:#7EE0FF;font-weight:400">腾讯</span>','操作系统级 AI 管家','把整台电脑变成能对话的对象，一句话调用、查找、调整系统设置','查配置清垃圾、按内容搜文件、改设置修网络、监控机票、手机远程接管电脑','预置 6 个 Agent、隐私模式文件 0 上传、跨端协同'],
+  ['豆包<br><span style="font-size:12px;color:#7EE0FF;font-weight:400">字节跳动</span>','全民级 AI 助手','写作、PPT、数据分析、画图视频、深度调研，还能操作电脑','写周报方案、一句话出 PPT、传表格出图表、生海报视频、定时查资料','中文体验顺、多端同步、1.5 亿月活、上手零门槛'],
+  ['DeepSeek Harness<br><span style="font-size:12px;color:#7EE0FF;font-weight:400">深度求索</span>','开源 AI 智能体框架','万物皆插件：给大模型装上手脚，模型无关、一切皆插件','办公整理、写代码改仓库、查资料核对来源、跑后台任务、装插件扩展','MIT 开源、3 万+ 插件、全程轨迹可查、能换 40 家模型'],
+  ['Codex<br><span style="font-size:12px;color:#7EE0FF;font-weight:400">OpenAI</span>','AI 编程智能体','端到端搞软件：从需求、写代码到测试审查交付','做功能、改重构、补测试、查性能、审代码、自动跑 CI 告警','多智能体并行、角色插件与技能、IDE/命令行/网页都能用']
 ];
 safe('cmp',()=>{
   let h='';
@@ -1283,7 +1442,7 @@ safe('works',()=>{
   rest.forEach(w=>{
     const link=w.url?'<a class="open" href="'+w.url+'" target="_blank" rel="noopener">↗ 打开演示</a>'
       :'<a class="open" href="javascript:void(0)" onclick="openOnepass()">↗ 点开看效果</a>';
-    h+='<div class="work"><div class="thumb" style="background:linear-gradient(135deg,'+w.c+'22,#0B1020);color:'+w.c+'">'+
+    h+='<div class="work"><div class="thumb" style="background:linear-gradient(135deg,'+w.c+'22,#231A15);color:'+w.c+'">'+
        '<span class="status '+(w.status==='live'?'st-live':'st-local')+'">'+w.statusText+'</span>'+
        w.icon+'<span>'+w.tag+'</span></div>'+
        '<div class="body"><h3>'+w.name+'</h3><p>'+w.desc+'</p>'+link+'</div></div>';
@@ -1370,18 +1529,18 @@ safe('prompts',()=>{
 });
 
 const tocItems=[
-  ['01','大模型基础 + AI 能干什么','大模型到底是啥'],
-  ['02','五个工具横向对比','五个工具，一人顶一支队伍'],
-  ['03','马维斯：管电脑 + 实操','马维斯：把整台电脑'],
-  ['04','WorkBuddy：让文件开口 + 实操','WorkBuddy：三条铁律'],
-  ['05','必装 Skill + 五句可抄','WorkBuddy 必装 12 个 Skill'],
-  ['06','Harness：万物皆插件','DeepSeek Harness：给大模型'],
-  ['07','Codex：不会写代码也能用','Codex：不会写代码'],
-  ['08','我的真实作品展示','这些，都是 AI 做出来的东西'],
-  ['09','主站六件套 + 案例库','haidashu.com.cn：一个站'],
-  ['10','综合联动 + 排错 + 作业','三个工具串成一个流程'],
-  ['11','应用直达 + 界面图解','五个工具，一键直达'],
-  ['12','三本对照抄版手册','三本对照抄版手册']
+  ['01','大模型是啥 + 它到底能干啥','大模型到底是啥'],
+  ['02','五个工具摆一起比','五个工具，挑一个先用起来'],
+  ['03','马维斯：让它管你的电脑','马维斯：把整台电脑'],
+  ['04','WorkBuddy：让它读你的文件','WorkBuddy：三条铁律'],
+  ['05','装几个技能 + 五句现成话','WorkBuddy 必装 12 个 Skill'],
+  ['06','Harness：缺啥就装个插件','DeepSeek Harness：给它装上手脚'],
+  ['07','Codex：不会写也能让它写','Codex：不会写代码'],
+  ['08','我自己做出来的东西','这些，都是 AI 做出来的东西'],
+  ['09','我那个站，拆给你看','haidashu.com.cn：一个站'],
+  ['10','三个工具一起用 + 出问题怎么办','三个工具串起来'],
+  ['11','点一下就到 + 界面长啥样','五个工具，点一下就到'],
+  ['12','三本照抄版说明书','三本照抄版说明书']
 ];
 safe('toc',()=>{
   document.getElementById('tocGrid').innerHTML=tocItems.map(t=>
@@ -1407,13 +1566,13 @@ window.kouPass=kouPass;
 function paintKou(){
   const n=KOUS.filter(k=>DONE[k.id]).length;
   const chip=document.getElementById('kouChip');
-  if(chip) chip.innerHTML='关卡 <b style="color:#5EEAD4">'+n+'</b> / '+KOUS.length;
+  if(chip) chip.innerHTML='关卡 <b style="color:#FFA35F">'+n+'</b> / '+KOUS.length;
   document.querySelectorAll('.pass-btn').forEach(b=>{
     const ok=!!DONE['k'+b.dataset.kid];
     b.classList.toggle('ok',ok);
     b.textContent= ok ? '这一关已过 ✓' : '我这一关过了 ✓';
     const st=document.getElementById('ps-'+b.dataset.kid);
-    if(st) st.innerHTML= ok ? '<span style="color:#34D399">已点亮 · 进度存在你本机</span>' : '';
+    if(st) st.innerHTML= ok ? '<span style="color:#6FE8B8">已点亮 · 进度存在你本机</span>' : '';
   });
   document.querySelectorAll('.gate-item').forEach(el=>{
     el.classList.toggle('on',!!DONE['k'+el.dataset.i]);
@@ -1595,6 +1754,154 @@ safe('engine-float',()=>{
     kouPass(+f.dataset.kid); syncFloat(cur);
   };
   syncFloat(cur);
+});
+
+/* ========== 4) 互动组件：分活游戏 / 算账器 / 翻车现场 / 提示词生成器 ========== */
+const SORT=[
+ ['把六个 Excel 合并成一张表','ai','重复、有规矩、对不对一眼能看出来。这种活交出去最省事。'],
+ ['跟客户谈这单要多少钱','me','价钱是你俩一点点磨出来的。它报个数，客户一句「凭啥」，你就接不住了。'],
+ ['把这周的活串成一份周报','ai','格式是固定的，料你给它，它拼得比你自己快，还不带情绪。'],
+ ['决定这单到底接不接','me','接了就得你担着。这种责任它担不了，也不该它担。'],
+ ['把两百张照片按日期改名归好档','ai','纯机械活。规矩说清，它一遍就对；人干这个是纯浪费。'],
+ ['客户投诉了，得给人道个歉','me','同一句话，轻重差很多。这种话，得你自己张嘴说。']
+];
+let SORT_DONE={};
+function sortRender(){
+  const el=document.getElementById('sortGrid'); if(!el) return;
+  SORT_DONE={};
+  el.innerHTML=SORT.map((it,i)=>
+    '<div class="g-card"><div class="g-q">'+it[0]+'</div><div class="g-btns">'+
+    '<button class="g-btn" data-i="'+i+'" data-p="ai">AI 干</button>'+
+    '<button class="g-btn" data-i="'+i+'" data-p="me">我干</button></div>'+
+    '<div class="g-exp" id="se-'+i+'"></div></div>').join('');
+  el.querySelectorAll('.g-btn').forEach(b=>{ b.onclick=()=>sortPick(+b.dataset.i,b.dataset.p) });
+  sortScore();
+}
+function sortPick(i,p){
+  if(SORT_DONE[i]!==undefined) return;
+  const right=SORT[i][1];
+  SORT_DONE[i]=(p===right);
+  const box=document.getElementById('se-'+i);
+  if(box){
+    box.textContent=(SORT_DONE[i]?'✓ 对。':'✗ 不对。')+SORT[i][2];
+    box.className='g-exp show';
+    box.style.color=SORT_DONE[i]?'var(--green)':'var(--red)';
+    box.parentElement.querySelectorAll('.g-btn').forEach(b=>{
+      b.disabled=true;
+      if(b.dataset.p===right) b.classList.add('right');
+      else if(b.dataset.p===p) b.classList.add('wrong');
+    });
+  }
+  sortScore();
+}
+function sortScore(){
+  const el=document.getElementById('sortScore'); if(!el) return;
+  const n=Object.keys(SORT_DONE).length, ok=Object.keys(SORT_DONE).filter(k=>SORT_DONE[k]).length;
+  el.textContent = n<SORT.length
+    ? '点了 '+n+' / '+SORT.length+'，全对才算真明白'
+    : (ok===SORT.length ? '六件全对。这就是分活的本事——比会用工具值钱多了。'
+                        : '对了 '+ok+' 件。错的那几个看一眼为什么，心里过一遍就行。');
+}
+
+/* 算账器 */
+function calcRun(){
+  const h=+document.getElementById('cwH').value;
+  const pr=+document.getElementById('cpP').value;
+  document.getElementById('cwVal').textContent=h;
+  document.getElementById('cpVal').textContent=pr;
+  const yr=Math.round(h*52), money=yr*pr, back=Math.round(yr*0.7);
+  document.getElementById('cOutH').textContent=yr;
+  document.getElementById('cOutM').textContent=money.toLocaleString('zh-CN');
+  document.getElementById('cBack').textContent=back;
+  const w=document.getElementById('cWord');
+  w.textContent = h<6
+    ? '你现在已经算省的了。那就挑一件最烦的，先交给它试试，尝个甜头。'
+    : h<16
+    ? '一周 '+h+' 小时，一年就是 '+yr+' 小时——够你把一件新产品从零做到能收钱。'
+    : '一周 '+h+' 小时，说实话有点多。别想一口吃完，先挑一件开头。';
+}
+
+/* 翻车现场 */
+const CRASH=[
+ ['它说「合并好了」，其实只合了第一个','最常碰见','三个文件重名，它拿了个最像的就交了。救法：先让它报「找到几个文件、分别叫什么」，对上了再让它合并。'],
+ ['原件被就地改了，退不回去','最疼','没让它另存。救法：每次开头就加一句「不要改原件，另存一份新的」，自己动手前也复制一份。'],
+ ['它编了一个根本不存在的数','最坑','材料里没这个数，它不问你自己猜了一个。救法：加一句「信息不全先问我，不许猜，没记录的不许写」。'],
+ ['做完的文件找不到了','最冤','它存到别的地方去了。救法：装好第一件事，就是把「存文件位置」设成一个你好找的文件夹。'],
+ ['装了一堆技能，一个没用上','最常见','看见就装。救法：先拿你手上最烦的那件活去找技能，找不到就先不装。'],
+ ['定时任务第二天没跑','最急','手动都没跑顺就设了自动。救法：先手动跑一次，结果满意了，再设成每天自动。']
+];
+function crashRender(){
+  const el=document.getElementById('crashGrid'); if(!el) return;
+  el.innerHTML=CRASH.map((c,i)=>
+    '<div class="crash" data-i="'+i+'"><div class="ct">'+c[0]+'</div>'+
+    '<div class="cm">'+c[1]+' · 点开看怎么救</div>'+
+    '<div class="cb">'+c[2]+'</div></div>').join('');
+  el.querySelectorAll('.crash').forEach(d=>{
+    d.onclick=()=>{
+      d.classList.toggle('open');
+      d.querySelector('.cm').textContent = d.classList.contains('open') ? CRASH[+d.dataset.i][1]+' · 再点收起' : CRASH[+d.dataset.i][1]+' · 点开看怎么救';
+    };
+  });
+}
+
+/* 提示词生成器 */
+const GEN={
+  who:['我是开小店的','我是跑销售的','我是写东西的','我带一个小团队','我自己接活干'],
+  what:['把一堆散着的材料整理成一份东西','照我给的素材写一篇能发的稿','想几个能拍短视频的点子','把这张表里的毛病挑出来'],
+  out:['交我一份能直接发出去的稿','交我一张表，一行一件事','交我一个清单，一条一条列清','交我一份短报告，带上结论和数字'],
+  no:['不许改我的原件，另存一份','信息不全先问我，不许瞎猜','没写到的不要编','数字和引用单独列出来让我核','做完先跟我说怎么做，我点头再动手']
+};
+const GEN_SEL={who:0,what:0,out:0,no:[0,1]};
+function genRenderChips(){
+  ['who','what','out','no'].forEach(k=>{
+    const el=document.getElementById('gen'+k.charAt(0).toUpperCase()+k.slice(1));
+    if(!el) return;
+    el.innerHTML=GEN[k].map((t,i)=>{
+      const on = (k==='no') ? GEN_SEL.no.indexOf(i)>=0 : GEN_SEL[k]===i;
+      return '<button class="gchip'+(on?' on':'')+'" data-k="'+k+'" data-i="'+i+'">'+t+'</button>';
+    }).join('');
+    el.querySelectorAll('.gchip').forEach(b=>{
+      b.onclick=()=>{
+        const kk=b.dataset.k, ii=+b.dataset.i;
+        if(kk==='no'){
+          const at=GEN_SEL.no.indexOf(ii);
+          if(at>=0) GEN_SEL.no.splice(at,1); else GEN_SEL.no.push(ii);
+        } else GEN_SEL[kk]=ii;
+        genRenderChips(); genRenderText();
+      };
+    });
+  });
+}
+function genTextNow(){
+  const constraints=GEN_SEL.no.slice().sort((a,b)=>a-b).map(i=>GEN.no[i]).join('；');
+  return GEN.who[GEN_SEL.who]+'。手上这件事：'+GEN.what[GEN_SEL.what]+'。我要的是：'
+    + GEN.out[GEN_SEL.out]+'。规矩：'+constraints+'。';
+}
+function genRenderText(){
+  const el=document.getElementById('genText'); if(!el) return;
+  el.textContent=genTextNow();
+}
+function genCopy(){
+  const txt=genTextNow();
+  const ok=()=>{ const t=document.getElementById('genTip'); if(t){t.textContent='已经复制了，去黏到对话里试试。'; t.style.color='var(--green)'} };
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(ok).catch(()=>genFallback(txt,ok));
+  else genFallback(txt,ok);
+}
+function genFallback(txt,cb){
+  const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy'); cb();}catch(e){}
+  document.body.removeChild(ta);
+}
+window.calcRun=calcRun; window.genCopy=genCopy;
+
+try{
+  var _pm=location.search.match(/[?&]p=(\d+)/);
+  if(_pm){ var _pn=Math.max(0,Math.min(slides.length-1,+_pm[1]-1)); go(_pn); }
+}catch(e){}
+
+safe('interactive',()=>{
+  sortRender(); calcRun(); crashRender(); genRenderChips(); genRenderText();
 });
 
 if(_errors.length)document.title='[部分填充失败:'+_errors.join('|')+']';
