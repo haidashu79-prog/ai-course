@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 应用实战课 · 可交互课件 · 海大叔 AI 新媒体工作室</title>
+<title>AI 应用实战课 · 引擎版（18 关实操闭环）· 海大叔 AI 新媒体工作室</title>
 <style>
   :root{
     --bg:#080C18; --bg2:#0B1020; --card:#151D33; --card2:#1B2440;
@@ -39,6 +39,7 @@
   .h-actions{display:flex;gap:10px;align-items:center}
   .chip{font-family:var(--mono);font-size:11px;color:var(--blue);border:1px solid var(--line);
     padding:6px 12px;border-radius:20px;letter-spacing:.5px}
+  #kouChip{white-space:nowrap;flex-shrink:0}
   .icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--card);
     color:var(--text);cursor:pointer;font-size:16px;display:grid;place-items:center;transition:.2s}
   .icon-btn:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 16px var(--glow)}
@@ -271,6 +272,91 @@
     padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;transition:.2s}
   .demo-bar button:hover{border-color:var(--cyan);color:var(--cyan)}
   .demo-modal iframe{flex:1;width:100%;border:0;background:#fff}
+
+  /* ========== 引擎层：关卡 / 随堂测 / 真机桥 / 关卡地图 ========== */
+  .kou-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;
+    letter-spacing:1.6px;color:var(--gold);border:1px solid rgba(251,191,36,.42);
+    background:rgba(251,191,36,.1);padding:5px 13px;border-radius:20px;margin-bottom:13px}
+  .kou-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+  .pass-row{display:flex;align-items:center;gap:14px;margin-top:13px;flex-wrap:wrap;flex-shrink:0}
+  .pass-btn{background:linear-gradient(135deg,rgba(52,211,153,.2),rgba(94,234,212,.12));
+    border:1px solid rgba(52,211,153,.55);color:#A7F3D0;padding:11px 24px;border-radius:10px;
+    cursor:pointer;font-size:15.5px;font-family:inherit;font-weight:600;transition:.2s}
+  .pass-btn:hover{background:rgba(52,211,153,.28);box-shadow:0 0 20px rgba(52,211,153,.35)}
+  .pass-btn.ok{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.3);color:rgba(167,243,208,.7);cursor:default}
+  .pass-state{font-size:13.5px;color:var(--dim)}
+  /* 悬浮过关按钮：实操页右下角常驻，不用滚到底 */
+  .float-pass{position:absolute;right:26px;bottom:22px;z-index:30;
+    background:linear-gradient(135deg,#34D399,#5EEAD4);color:#04231B;font-weight:800;
+    font-size:15px;padding:13px 24px;border:0;border-radius:999px;cursor:pointer;font-family:inherit;
+    box-shadow:0 8px 28px rgba(52,211,153,.42);transition:.2s}
+  .float-pass:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(52,211,153,.55)}
+  .float-pass.ok{background:rgba(52,211,153,.14);color:#A7F3D0;font-weight:600;
+    border:1px solid rgba(52,211,153,.45);box-shadow:none;cursor:default}
+
+  /* 随堂测 */
+  .qbox{border:1px solid var(--line);border-radius:14px;padding:17px 20px;background:var(--card);margin-top:14px}
+  .qtitle{font-size:17.5px;color:var(--white);line-height:1.55;margin-bottom:13px;font-weight:600}
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#0E1528;
+    color:var(--text);padding:12px 16px;border-radius:10px;font-size:16px;margin-bottom:9px;
+    cursor:pointer;font-family:inherit;transition:.15s;line-height:1.5}
+  .opt:hover:not(:disabled){border-color:var(--blue);background:#111B33}
+  .opt.right{border-color:var(--green);background:rgba(52,211,153,.14);color:#A7F3D0}
+  .opt.wrong{border-color:var(--red);background:rgba(251,113,133,.14);color:#FECDD3}
+  .opt:disabled{cursor:default}
+  .why{font-size:15px;color:var(--green);background:rgba(52,211,153,.09);
+    border:1px solid rgba(52,211,153,.3);border-radius:9px;padding:11px 15px;margin-top:6px;
+    display:none;line-height:1.65}
+  .why.show{display:block}
+
+  /* 真机桥 */
+  .drop{margin-top:18px;border:2px dashed var(--line);border-radius:16px;padding:32px 20px;
+    text-align:center;background:var(--card);transition:.2s;cursor:pointer;flex-shrink:0}
+  .drop:hover,.drop.hot{border-color:var(--cyan);background:rgba(94,234,212,.07)}
+  .dic{font-size:36px;margin-bottom:10px}
+  .drop p{font-size:16px;color:var(--muted);line-height:1.6}
+  .drop b{color:var(--cyan)}
+  .drop .small{font-size:13.5px;margin-top:9px;color:var(--dim)}
+  .verdict{margin-top:14px;border-radius:12px;padding:14px 18px;font-size:15px;
+    line-height:1.8;display:none;flex-shrink:0}
+  .verdict.show{display:block}
+  .verdict.pass{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.42);color:#A7F3D0}
+  .verdict.fail{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.42);color:#FECDD3}
+  .verdict .vrow{display:flex;gap:9px}
+  .verdict .vrow>span:first-child{width:16px;flex-shrink:0}
+
+  /* 关卡地图 */
+  .gate-map{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+  .gate-row{display:flex;gap:14px;align-items:flex-start}
+  .gate-ph{flex:0 0 76px;font-family:var(--mono);font-size:12px;letter-spacing:1.5px;
+    color:var(--dim);padding-top:9px}
+  .gate-items{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:9px}
+  .gate-item{display:flex;align-items:center;gap:9px;border:1px solid var(--line);
+    border-radius:10px;padding:9px 12px;background:var(--card);cursor:pointer;
+    transition:.18s;min-width:0}
+  .gate-item:hover{border-color:var(--cyan);background:var(--card2)}
+  .gate-item.on{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.08)}
+  .gi-n{font-family:var(--mono);font-size:11.5px;color:var(--dim);flex-shrink:0}
+  .gate-item.on .gi-n{color:var(--green)}
+  .gi-t{font-size:13.5px;color:var(--text);flex:1;line-height:1.35;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .gate-item.on .gi-t{color:#A7F3D0}
+  .gi-b{font-family:var(--mono);font-size:10.5px;color:var(--purple);border:1px solid rgba(167,139,250,.35);
+    border-radius:9px;padding:2px 7px;flex-shrink:0;align-self:center}
+  .gate-item.on .gi-b{color:var(--green);border-color:rgba(52,211,153,.4)}
+
+  /* 窄屏：收起两个内容跳转 chip，保证关卡和翻页不被挤 */
+  @media (max-width:1080px){
+    .h-actions .chip:nth-child(4),.h-actions .chip:nth-child(5){display:none}
+  }
+  /* 窄屏：内容区收紧、三栏改单栏，保证字能看清 */
+  @media (max-width:900px){
+    .slide{padding:26px 22px 40px}
+    .practice{grid-template-columns:1fr;flex:none}
+    .pcol{max-height:none}
+    .cards,.showcase,.toc{grid-template-columns:1fr!important}
+    .gate-items{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
@@ -279,7 +365,9 @@
   <header>
     <div class="brand"><span class="dot"></span>AI 应用实战课 <small>可交互课件 · 边做边学边落地</small></div>
     <div class="h-actions">
+      <span class="chip" id="kouChip" style="color:var(--gold);border-color:rgba(251,191,36,.45)">关卡 0 / 18</span>
       <span class="chip" id="phaseChip">第一期</span>
+      <button class="chip" style="cursor:pointer" title="关卡地图" onclick="jumpGate()">关卡地图</button>
       <button class="chip" style="cursor:pointer" title="100 条提示词" onclick="jumpKey('PMLIB')">100 条提示词</button>
       <button class="chip" style="cursor:pointer" title="三本操作手册" onclick="go(S.findIndex(x=>x.html.indexOf('三本对照抄版手册')>=0))">操作手册</button>
       <button class="icon-btn" id="btnToc" title="目录">☰</button>
@@ -287,7 +375,7 @@
     </div>
   </header>
   <div class="progress"><i id="bar"></i></div>
-  <div class="stage" id="stage"></div>
+  <div class="stage" id="stage"><button class="float-pass" id="floatPass" style="display:none">✓ 这一关过了</button></div>
   <footer>
     <div class="nav">
       <button id="prev">‹ 上一页</button>
@@ -506,7 +594,14 @@ const APPS=[
 ];
 
 const S=[];
-const add=(phase,html)=>S.push({phase,html});
+/* 场景类型：teach 讲 / steps 带 / check 考 / drill 练 / build 做（meta.t 为空即 teach） */
+const add=(phase,html,meta)=>S.push({phase,html,meta:meta||{}});
+/* 当前是第几关（在 add 之前算，保证顺序稳定） */
+function kouNo(){
+  let n=0;
+  S.forEach(s=>{const t=s.meta&&s.meta.t;if(t==='steps'||t==='check'||t==='drill'||t==='build')n++;});
+  return n+1;
+}
 
 // 1 封面
 add('开场',`<div class="center">
@@ -524,7 +619,10 @@ add('开场',`<div class="eb">CONTENTS / 课程地图</div><h2>今天怎么学</
 <p class="sub">不按章节念书，按"你现在最疼的场景"走。每个知识点都配一个能点开的工具和一步能做的动作。</p>
 <div class="toc" id="tocGrid"></div>`);
 
-// 3 三期路线
+// 3 关卡地图
+GATE('开场');
+
+// 4 三期路线
 add('开场',`<div class="eb">ROADMAP / 三期路线</div><h2>三期学完，从会用 AI 到让 AI 替你干活</h2>
 <p class="sub">每期都能单独上手，学完一期就有一期的成果，不用一次全吞下。</p>
 <div class="cards g3" style="margin-top:24px">
@@ -627,6 +725,23 @@ practice('第一期','动手做：拿同一件活，试出该用谁','别纠结�
   ['两个工具都给出了可执行的步骤','你能看出哪个更适合你、为什么','跑顺的那条流程你记下来了'],
   ['同一件活试过至少两个工具','说出哪个更适合你','记下了跑顺的流程']);
 
+// 第一期 · 随堂测
+CHECK('第一期','第一期随堂测：地基牢不牢，四道题见分晓','不用背，凭手感选。选错了下面立刻告诉你为什么。',
+[
+  { q:'「大模型特别实心眼」是什么意思？',
+    a:['它很聪明，能替你想清楚该干什么','你说什么它信什么，不会替你想','它记不住你说过的话'], right:1,
+    why:'它是照着你的话干的，不是照着你的心思干的。所以指令里「不要什么」比「要什么」更值钱。' },
+  { q:'下面哪件活，最该先交给 AI？',
+    a:['决定这单生意接不接','跟客户谈价格','把 50 份合同按统一格式整理成一张表'], right:2,
+    why:'重复、有规则、能一眼验证的活先交出去；要担责任、要拍板的判断留给自己。' },
+  { q:'五个工具里，哪个是「装在系统里、一句话管整台电脑」的？',
+    a:['马维斯 Marvis','DeepSeek Harness','Codex'], right:0,
+    why:'马维斯是操作系统级助手，查配置、找文件、改设置都归它；Harness 是插件框架，Codex 是写代码的。' },
+  { q:'「AI 不是印钞机」这句话，真正的意思是？',
+    a:['AI 挣不到钱，别指望它','它放大你已有的本事，不会凭空给你本事','只有懂技术的人才能用它挣钱'], right:1,
+    why:'工具是放大器。你手上没有能卖的活，放大出来还是零；先有流程，它才帮你把流程跑成量。' }
+]);
+
 // 10 马维斯
 add('第二期',`<div class="eb">MARVIS / 重点讲</div><h2>马维斯：把整台电脑变成能对话的对象</h2>
 <a href="${TOOL.marvis.url}" target="_blank" class="tool" style="margin-top:8px"><span class="badge">${TOOL.marvis.url.replace('https://','')} ↗ 点击打开</span></a>
@@ -674,15 +789,59 @@ add('第二期',`<div class="eb">WORKBUDDY / 开工前</div><h2>WorkBuddy：三�
 
 // 12 实操模板函数
 function practice(phase,title,goal,click,fill,see,checks){
-  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  const i=S.length, li=a=>a.map(x=>`<li>${x}</li>`).join('');
   const code=fill.map(x=>`<code>${x}</code>`).join('');
-  add(phase,`<div class="eb">PRACTICE / 边做边学</div><h2>${title}</h2><p class="sub">${goal}</p>
+  add(phase,`<div class="eb">PRACTICE / 边做边学</div>
+  <div class="kou-tag">第 ${kouNo()} 关 · 实操打卡</div>
+  <h2>${title}</h2><p class="sub">${goal}</p>
   <div class="practice">
     <div class="pcol" style="--c:#5EEAD4"><h4>① 点哪儿</h4><ul>${li(click)}</ul></div>
     <div class="pcol" style="--c:#A78BFA"><h4>② 填什么 / 抄什么</h4>${code}</div>
     <div class="pcol" style="--c:#34D399"><h4>③ 该看到什么</h4><ul>${li(see)}</ul></div>
   </div>
-  <div class="pass">✓ 过关标准：${checks.join('　·　')}</div>`);
+  <div class="pass">✓ 过关标准：${checks.join('　·　')}</div>
+  <div class="pass-row"><button class="pass-btn" data-kid="${i}">我这一关过了 ✓</button>
+    <span class="pass-state" id="ps-${i}"></span></div>`,{t:'steps',ttl:title});
+}
+
+/* 考：随堂测（点完立刻判分 + 一句为什么） */
+function CHECK(phase,title,sub,quiz){
+  const i=S.length;
+  add(phase,`<div class="eb">CHECK / 随堂测</div>
+  <div class="kou-tag">第 ${kouNo()} 关 · ${quiz.length} 道题</div>
+  <h2>${title}</h2><p class="sub">${sub}</p>
+  <div id="qz-${i}">
+  ${quiz.map((q,qi)=>`<div class="qbox" data-qi="${qi}"><div class="qtitle">${qi+1}. ${q.q}</div>
+    ${q.a.map((t,ai)=>`<button class="opt" data-ai="${ai}">${String.fromCharCode(65+ai)}. ${t}</button>`).join('')}
+    <div class="why" id="why-${i}-${qi}">${q.why}</div></div>`).join('')}
+  </div>
+  <p class="note" id="tip-${i}">答对全部 ${quiz.length} 题，这一关自动点亮。</p>`,{t:'check',ttl:title,quiz});
+}
+
+/* 练：真机桥（学员把成品拖进来，纯前端验收） */
+function DRILL(phase,title,sub,task,checker){
+  const i=S.length;
+  add(phase,`<div class="eb">DRILL / 真机验收</div>
+  <div class="kou-tag">第 ${kouNo()} 关 · 真机桥</div>
+  <h2>${title}</h2><p class="sub">${sub}</p>
+  <p class="note" style="margin-top:16px;font-size:15.5px;color:var(--text)">${task}</p>
+  <div class="drop" id="dp-${i}"><div class="dic">📄</div>
+    <p><b>把成品文件拖到这里</b>，或点一下选文件</p>
+    <p class="small">支持 ${checker.accept.map(x=>'.'+x).join(' / ')} · 只在你电脑上读一下，不上传、不联网</p></div>
+  <div class="verdict" id="vd-${i}"></div>
+  <p class="note" style="margin-top:12px"><b style="color:var(--cyan);cursor:pointer" onclick="verifySample(${i})">→ 手头没有文件？点这里用示例文件试一次</b></p>`,
+  {t:'drill',ttl:title,checker});
+}
+
+/* 关卡地图（内容在引擎层动态填） */
+function GATE(phase){
+  const i=S.length;
+  add(phase,`<div class="eb">PROGRESS / 关卡地图</div>
+  <div class="kou-tag">18 关 · 进度存在本机</div>
+  <h2>整门课就 18 关，过一关点一下</h2>
+  <p class="sub">点任意一关直接跳过去。讲得再多不如自己跑一遍——过没过，以你手上有没有东西为准。</p>
+  <div class="gate-map" id="gateMap"></div>
+  <p class="note">进度存在你自己电脑上（浏览器本地），换设备不会同步，也不会有人看到。</p>`,{t:'gate'});
 }
 // WorkBuddy 界面图解
 add('第二期',`<div class="eb">SCREENSHOT / 界面图解</div><h2>WorkBuddy 长这样：三个区，一眼认出来</h2>
@@ -722,6 +881,12 @@ practice('第二期','动手做：让它"看见"你的文件','这是 WorkBuddy 
   ['生成了新 Excel，原件没被动','看不懂的地方标了"待确认"','你打开新文件核对过'],
   ['成功合并出新表','原件没被改','你打开核对过']);
 
+// 真机桥 ①：合并出来的表，当场验
+DRILL('第二期','真机桥：把你合并出来的表拖进来，我当场验',
+'别的课到这儿就结束了，咱们这儿要交东西。拖进来，我一条一条告诉你差在哪。',
+'验收标准：① 是真 Excel（读文件头，不看扩展名）② 不是原件（文件名别带「原始数据」「原件」）③ 表里有实际内容，不是空壳 ④ 表里能看到「待确认」这类标记',
+{ accept:['xlsx','xls','csv'], denyName:['原始数据','原件','未命名'], sizeMin:3000, preferText:'待确认' });
+
 // 13 五句可抄
 add('第二期',`<div class="eb">PROMPTS / 五句可抄</div><h2>这五句抄走，日常一大半活能交给它</h2>
 <p class="sub">每句里"不要…"那半句最值钱，别省。</p>
@@ -738,6 +903,12 @@ practice('第二期','动手做：再抄两句，整理文件和查资料','这�
   ['④ 整理文件：把当前文件夹里的文件按类型分到子文件夹，文件名改成「日期-内容」。只移动改名，不要删任何文件，也不要改文件内容。','⑤ 查资料写稿：查最近一个月（你的主题）的三个热点，每个写 200 字解读，最后给三个能拍短视频的标题。','（提醒）它说「已完成」，你一定打开文件夹看一眼——别信嘴，信文件。'],
   ['文件按类型分好了，名字是「日期-内容」','原件一个没少、内容没被改','热点和标题你扫一眼，能用'],
   ['整理文件这句跑通了','原件没被删改','查资料的选题能用']);
+
+// 真机桥 ②：文件清单，当场验
+DRILL('第二期','真机桥：整理完的文件夹，把清单拖进来验一下',
+'整理文件最怕「看着整齐，其实找不到」。让它顺手出一份清单，你交清单，我验清单。',
+'验收标准：① 交的是清单文件（.csv / .txt / .md 都行）② 至少 5 行，说明真的扫过文件夹 ③ 清单里写清了每份文件放在哪 ④ 原件只被移动改名，没被删改',
+{ accept:['csv','txt','md'], denyName:['原件'], sizeMin:120, preferText:'文件夹' });
 
 // 14 12 Skill
 add('第二期',`<div class="eb">SKILLS / 必装技能</div><h2>WorkBuddy 必装 12 个 Skill（上）1—6</h2>
@@ -872,6 +1043,23 @@ add('第二期',`<div class="eb">SAVING / 省钱</div><h2>省 Token 的几条实
     <ul><li>整理格式、改错别字，用便宜模型</li><li>长文本先让便宜模型做摘要</li><li>一次把要求说清，别来回返工</li><li>设个每日预算，超了预警</li></ul></div>
 </div>`);
 
+// 第二期 · 随堂测
+CHECK('第二期','第二期随堂测：三个工具真上手了没有','四道题全是实操里踩过的坑，答完你就知道哪一步还没打牢。',
+[
+  { q:'WorkBuddy 装好第一件事，最该先设的是什么？',
+    a:['存文件的位置','主题配色','快捷键'], right:0,
+    why:'成品会跑到那个文件夹里。位置没设好，你会天天在电脑里找文件，找不到还以为是 AI 没干。' },
+  { q:'让它整理表格，指令里最值钱的是哪半句？',
+    a:['「尽快给我」','「不要改原件，看不懂的标待确认」','「做得漂亮点」'], right:1,
+    why:'约束比要求值钱。「不改原件」保住了回头路，「标待确认」让它不许瞎猜——这两句决定了这份表你敢不敢用。' },
+  { q:'装 Skill 之前，先想清楚什么？',
+    a:['它有多少人下载','它到底替我干掉哪件重复的活','它的作者是谁'], right:1,
+    why:'技能不是收藏品。装了一堆用不上的，只会在列表里给你添乱。先有你那件重复活，再去找对应技能。' },
+  { q:'想把一件事设成每天自动跑，先做什么？',
+    a:['直接设定时，让它自己摸','先手动跑顺一遍，确认结果对','先充钱买额度'], right:1,
+    why:'手动都跑不对的活，自动跑只会错得更快、更没人管。先把一次跑成「闭眼也放心」，再设成定时。' }
+]);
+
 // 17 作品展示（核心）
 add('第三期',`<div class="eb">CODEX / 代码助手</div><h2>Codex：不会写代码，也能让它写</h2>
 <a href="https://chatgpt.com/codex" target="_blank" class="tool"><span class="badge">chatgpt.com/codex ↗ 点击打开</span></a>
@@ -923,6 +1111,12 @@ practice('第三期','动手做：毕业作业 · 用自己的材料走完一整
   ['三个工具你都用了，各干各的部分','产出了一份清单 + 一份成稿','你能说清每一步怎么做的、卡在哪、怎么改的'],
   ['三工具都用上','有清单 + 成稿','说得出每步做法']);
 
+// 真机桥 ③：毕业作业，当场验
+DRILL('第三期','真机桥：毕业作业交上来，我当场验',
+'这门课不看你记了多少，看你手上有没有一样东西。交一份就行，别攒着。',
+'验收标准：① 交的是一份真成品（docx / xlsx / pdf / md 都行）② 有实际内容，不是空壳 ③ 文件名能看出是什么活（别叫「未命名」「新建」）④ 是你自己材料做的，不是原件',
+{ accept:['docx','xlsx','pdf','md','txt','csv'], denyName:['未命名','新建','原件','原始'], sizeMin:5000, preferText:'汇总' });
+
 // 19 排错安全
 add('第三期',`<div class="eb">TROUBLESHOOT / 排错与安全</div><h2>出问题怎么办：按顺序来，别慌</h2>
 <div class="cards g2" style="margin-top:24px">
@@ -970,6 +1164,23 @@ add('收尾',`<div class="center">
   </div>
   <div style="margin-top:44px" class="mini-tags"><span>课程答疑</span><span>案例复用</span><span>后续更新</span></div>
 </div>`);
+
+// 第三期 · 随堂测（最后一关）
+CHECK('第三期','第三期随堂测：最后一关，过了就出师','这四道题答对，说明你不是「听过课」，是「会用」了。',
+[
+  { q:'Codex 写的脚本，运行之前你至少要做一件事——',
+    a:['直接跑，它写的不会错','先看懂它会动哪些文件、跑完改成什么','先备份整台电脑'], right:1,
+    why:'不要求你看懂每一行代码，但必须知道「它动哪、动完什么样」。这两件事不清楚，就别按回车。' },
+  { q:'三个工具要串成一个流程，靠什么连起来？',
+    a:['靠记住每个工具的快捷键','靠一份固定的材料包 + 统一的文件命名','靠同一个账号登录'], right:1,
+    why:'工具之间传的是文件，不是记忆。材料包固定、命名统一，串起来才不用每次重新对一遍。' },
+  { q:'活跑出来不对，第一件事该做什么？',
+    a:['换个模型再试一次','按顺序查：文件在不在、指令说清没、它到底改了啥','把电脑重启'], right:1,
+    why:'九成的错不在模型，在「它没看见文件」或「你没说清」。按顺序查一遍，比换十个模型都快。' },
+  { q:'这门课判定「学会了」的标准是什么？',
+    a:['考试分数够高','手上有一样看得见的成品，说得出每一步怎么做的','把工具都装上了'], right:1,
+    why:'装了一堆工具不算会。能拿出东西、能讲清过程，别人才敢给你钱——这也是你以后报价的底气。' }
+]);
 
 // ---------- 渲染（防御式：核心翻页优先，数据填充各自兜底）----------
 const _errors=[];
@@ -1176,6 +1387,216 @@ safe('toc',()=>{
   document.getElementById('tocGrid').innerHTML=tocItems.map(t=>
     '<a onclick="go('+S.findIndex(x=>x.html.indexOf(t[2])>=0)+')"><div class="no">'+t[0]+'</div><div><h3>'+t[1]+'</h3><p>点击跳到这一页</p></div></a>').join('');
 });
+
+/* ========== 3) 引擎层：18 关打卡 · 随堂测判分 · 真机桥 · 关卡地图 ========== */
+const KKEY='hdsk_kou_v1';
+let DONE={};
+try{ DONE=JSON.parse(localStorage.getItem(KKEY)||'{}')||{} }catch(e){ DONE={} }
+
+const KOUS=[];
+S.forEach((s,i)=>{
+  const t=s.meta&&s.meta.t;
+  if(t==='steps'||t==='check'||t==='drill'||t==='build')
+    KOUS.push({i:i,t:t,ttl:(s.meta.ttl||('第 '+(KOUS.length+1)+' 关')),ph:s.phase,id:'k'+i});
+});
+
+function kouSave(){ try{localStorage.setItem(KKEY,JSON.stringify(DONE))}catch(e){} }
+function kouPass(i){ DONE['k'+i]=1; kouSave(); paintKou(); }
+window.kouPass=kouPass;
+
+function paintKou(){
+  const n=KOUS.filter(k=>DONE[k.id]).length;
+  const chip=document.getElementById('kouChip');
+  if(chip) chip.innerHTML='关卡 <b style="color:#5EEAD4">'+n+'</b> / '+KOUS.length;
+  document.querySelectorAll('.pass-btn').forEach(b=>{
+    const ok=!!DONE['k'+b.dataset.kid];
+    b.classList.toggle('ok',ok);
+    b.textContent= ok ? '这一关已过 ✓' : '我这一关过了 ✓';
+    const st=document.getElementById('ps-'+b.dataset.kid);
+    if(st) st.innerHTML= ok ? '<span style="color:#34D399">已点亮 · 进度存在你本机</span>' : '';
+  });
+  document.querySelectorAll('.gate-item').forEach(el=>{
+    el.classList.toggle('on',!!DONE['k'+el.dataset.i]);
+  });
+}
+
+/* 关卡地图 */
+function renderGate(){
+  const el=document.getElementById('gateMap'); if(!el) return;
+  const phs=[]; KOUS.forEach(k=>{ if(phs.indexOf(k.ph)<0) phs.push(k.ph) });
+  const label={steps:'实操',check:'测验',drill:'真机',build:'作业'};
+  el.innerHTML=phs.map(ph=>{
+    const items=KOUS.filter(k=>k.ph===ph);
+    return '<div class="gate-row"><div class="gate-ph">'+ph+'</div><div class="gate-items">'+
+      items.map(k=>{
+        const no=String(KOUS.indexOf(k)+1).padStart(2,'0');
+        return '<div class="gate-item" data-i="'+k.i+'" onclick="go('+k.i+')">'+
+          '<span class="gi-n">'+no+'</span><span class="gi-t" title="'+k.ttl+'">'+k.ttl+'</span>'+
+          '<span class="gi-b">'+(label[k.t]||'关')+'</span></div>';
+      }).join('')+'</div></div>';
+  }).join('');
+}
+function jumpGate(){
+  const i=S.findIndex(x=>x.meta&&x.meta.t==='gate');
+  go(i<0?0:i);
+}
+window.jumpGate=jumpGate;
+
+/* 「我这一关过了」按钮 */
+document.addEventListener('click',e=>{
+  const b=(e.target&&e.target.closest)?e.target.closest('.pass-btn'):null;
+  if(b && b.dataset.kid!==undefined) kouPass(+b.dataset.kid);
+});
+
+/* 随堂测判分 */
+function bindQuiz(s,idx){
+  const wrap=document.getElementById('qz-'+idx); if(!wrap) return;
+  const answered={}, quiz=s.meta.quiz;
+  wrap.querySelectorAll('.qbox').forEach(box=>{
+    const qi=+box.dataset.qi, right=quiz[qi].right;
+    const opts=[...box.querySelectorAll('.opt')];
+    opts.forEach(btn=>{
+      btn.onclick=()=>{
+        const ai=+btn.dataset.ai;
+        opts.forEach(o=>{o.classList.remove('right','wrong');o.disabled=true});
+        opts[right].classList.add('right');
+        if(ai!==right) btn.classList.add('wrong');
+        const why=document.getElementById('why-'+idx+'-'+qi);
+        if(why) why.classList.add('show');
+        answered[qi]=(ai===right);
+        if(Object.keys(answered).length===quiz.length){
+          const allOK=Object.keys(answered).every(k=>answered[k]);
+          const tip=document.getElementById('tip-'+idx);
+          if(tip){
+            tip.textContent= allOK ? '全部答对，这一关点亮了 ✓' : '有题错了，看一眼上面的解释，往前翻那两页再想一遍，重新打开这页还能再答。';
+            tip.style.color= allOK ? 'var(--green)' : 'var(--gold)';
+          }
+          if(allOK) kouPass(idx);
+        }
+      };
+    });
+  });
+}
+
+/* 真机桥：拖文件进来验 */
+function bindDrill(s,idx){
+  const drop=document.getElementById('dp-'+idx); if(!drop) return;
+  const input=document.createElement('input');
+  input.type='file'; input.style.display='none';
+  input.accept=s.meta.checker.accept.map(x=>'.'+x).join(',');
+  document.body.appendChild(input);
+  drop.onclick=()=>input.click();
+  input.onchange=()=>{ if(input.files[0]) verifyFile(input.files[0],idx) };
+  ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('hot')}));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('hot')}));
+  drop.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) verifyFile(f,idx) });
+}
+
+const MAGIC={xlsx:[0x50,0x4B],xls:[0xD0,0xCF],docx:[0x50,0x4B],pdf:[0x25,0x50]};
+function verifyFile(file,idx){
+  const s=S[idx]; if(!s||!s.meta||!s.meta.checker) return;
+  const c=s.meta.checker, rows=[];
+  const ext=(file.name.split('.').pop()||'').toLowerCase();
+  const okExt=c.accept.indexOf(ext)>=0;
+  rows.push([okExt, okExt? '格式对：.'+ext : '格式不对，这里只收 '+c.accept.map(x=>'.'+x).join(' / '), okExt?'ok':'bad']);
+
+  const okSize=file.size>=(c.sizeMin||0);
+  rows.push([okSize, okSize? '文件有内容（'+(file.size/1024).toFixed(0)+' KB）'
+                            : '文件太小（'+(file.size/1024).toFixed(1)+' KB），像是空壳', okSize?'ok':'bad']);
+
+  const bad=(c.denyName||[]).filter(w=>file.name.indexOf(w)>=0);
+  rows.push([!bad.length, bad.length? '名字像原件（含「'+bad[0]+'」），另存一份改了名再交' : '名字不是原件', bad.length?'bad':'ok']);
+
+  const magic=MAGIC[ext];
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const buf=new Uint8Array(reader.result||[]);
+    if(magic){
+      const hit=buf.length>1 && buf[0]===magic[0] && buf[1]===magic[1];
+      rows.push([hit, hit? '文件结构是真的（读了文件头，不是只看扩展名）' : '扩展名像，但文件头不对，可能被改过名或没下载完整', hit?'ok':'bad']);
+      finish(rows,idx);
+    }else{
+      let txt=''; try{ txt=new TextDecoder('utf-8').decode(buf) }catch(e){ txt='' }
+      const lines=txt.split('\n').filter(x=>x.trim()).length;
+      const okLines=lines>=5;
+      rows.push([okLines, okLines? '内容有 '+lines+' 行，不是空文件' : '内容只有 '+lines+' 行，太少了', okLines?'ok':'bad']);
+      if(c.preferText){
+        const has=txt.indexOf(c.preferText)>=0;
+        rows.push([true, has? '找到「'+c.preferText+'」，说明你按规矩标了' : '没看到「'+c.preferText+'」（纯文本只能查文字，这条不算错）', has?'ok':'warn']);
+      }
+      finish(rows,idx);
+    }
+  };
+  reader.onerror=()=>finish([[false,'文件读不出来，可能被占用或已损坏','bad']],idx);
+  reader.readAsArrayBuffer(file.slice(0,8192));
+}
+
+function finish(rows,idx){
+  const bads=rows.filter(r=>r[2]==='bad').length, pass=bads===0;
+  const el=document.getElementById('vd-'+idx); if(!el) return;
+  el.className='verdict show '+(pass?'pass':'fail');
+  el.innerHTML='<div style="font-weight:700;margin-bottom:7px">'+
+      (pass?'✓ 验收通过，这一关点亮了':'✗ 还差 '+bads+' 条，补完再拖一次')+'</div>'+
+    rows.map(r=>'<div class="vrow"><span>'+(r[2]==='ok'?'✓':(r[2]==='warn'?'!':'✗'))+'</span><span>'+r[1]+'</span></div>').join('');
+  if(pass) kouPass(idx);
+  try{ el.scrollIntoView({block:'nearest',behavior:'smooth'}) }catch(e){}
+}
+
+/* 示例文件：演示验收逻辑，不联网、不读你电脑 */
+function verifySample(idx){
+  const s=S[idx];
+  if(!s||!s.meta||!s.meta.checker) return;
+  const c=s.meta.checker, ext=c.accept[0];
+  const size=Math.max((c.sizeMin||0)+2000,6000);
+  const b=new Uint8Array(size), m=MAGIC[ext];
+  if(m){ b[0]=m[0]; b[1]=m[1]; }
+  else{
+    let t='序号,文件名,类型,放在哪个文件夹\n';
+    for(let i=1;i<=10;i++) t+=i+','+(c.preferText||'成品')+'样例'+i+'.xlsx,表格,/归档/表格\n';
+    const u=new TextEncoder().encode(t);
+    b.set(u.subarray(0,Math.min(u.length,size)));
+  }
+  verifyFile(new File([b],(c.preferText||'月度汇总')+'示例.'+ext,{type:'application/octet-stream'}),idx);
+}
+window.verifySample=verifySample;
+
+/* 挂载 */
+safe('engine-bind',()=>{
+  S.forEach((s,i)=>{
+    const t=s.meta&&s.meta.t;
+    if(t==='check') bindQuiz(s,i);
+    if(t==='drill') bindDrill(s,i);
+  });
+  renderGate();
+  paintKou();
+});
+
+/* 翻页时顺手刷新关卡显示 + 悬浮过关按钮 */
+function syncFloat(n){
+  const f=document.getElementById('floatPass'); if(!f) return;
+  const s=S[n];
+  if(s && s.meta && s.meta.t==='steps'){
+    const ok=!!DONE['k'+n];
+    f.dataset.kid=n;
+    f.style.display='block';
+    f.textContent= ok ? '✓ 这一关已过' : '✓ 这一关过了';
+    f.classList.toggle('ok',ok);
+  }else{
+    f.style.display='none';
+  }
+}
+const _go=go;
+go=function(n){ _go(n); try{paintKou();syncFloat(n)}catch(e){} };
+
+safe('engine-float',()=>{
+  const f=document.getElementById('floatPass');
+  f.onclick=()=>{
+    if(f.classList.contains('ok')) return;
+    kouPass(+f.dataset.kid); syncFloat(cur);
+  };
+  syncFloat(cur);
+});
+
 if(_errors.length)document.title='[部分填充失败:'+_errors.join('|')+']';
 </script>
 </body>
