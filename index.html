@@ -553,6 +553,8 @@
       <button class="chip" style="cursor:pointer" title="100 条提示词" onclick="jumpKey('PMLIB')">100 条提示词</button>
       <button class="chip" style="cursor:pointer" title="十二本图册" onclick="jumpKey('DIARY')">12 本图册</button>
       <button class="chip" style="cursor:pointer" title="三本操作手册" onclick="go(S.findIndex(x=>x.html.indexOf('三本照抄版说明书')>=0))">操作手册</button>
+      <a class="chip" href="workbench/" target="_blank" rel="noopener" title="打开就能干活的面板" style="cursor:pointer;color:var(--green);border-color:rgba(111,232,184,.45);text-decoration:none">我的工作台 ↗</a>
+      <a class="chip" href="apps/expert-teams.html" target="_blank" rel="noopener" title="59 个专家团 / 398 个角色" style="cursor:pointer;color:var(--purple);border-color:rgba(255,127,196,.45);text-decoration:none">专家团 ↗</a>
       <button class="icon-btn" id="btnToc" title="目录">☰</button>
       <button class="icon-btn" id="btnFull" title="全屏">⛶</button>
     </div>
@@ -959,6 +961,205 @@ add('开场',`<div class="eb">ROADMAP / 三期路线</div><h2>三期学完：从
   <div class="card" style="--c:#FF7FC4"><div class="k">第三期 · 连成串</div><h3>把几件事串成一条活</h3>
     <ul><li>Codex：不会写代码也能让它写个脚本</li><li>看我自己做出来的四个东西</li><li>三个工具凑一起，干完一件完整的事</li><li>带走一份成品 + 一套下次还能用的做法</li></ul></div>
 </div>`);
+
+// ===== 实战十节 · 总览 =====
+add('实战十节',`<div class="eb">10 LESSONS / 实战十节</div><h2>十节课，每节都留一个真东西在你手上</h2>
+<p class="sub">不是听完就算。每节结束你都多一个能打开、能用的东西。下面每一格都能点。</p>
+<div class="cards g3" style="margin-top:22px">
+  <div class="card" style="--c:#FFA35F;cursor:pointer" onclick="go(S.findIndex(x=>x.html.indexOf('LESSON 01')>=0))">
+    <div class="k">01 · 认识 AI</div><h3>跑通第一次</h3>
+    <p>跟 AI 说一句完整的话，让它按你的要求回一遍。</p></div>
+  <div class="card" style="--c:#7EE0FF;cursor:pointer" onclick="go(S.findIndex(x=>x.html.indexOf('LESSON 02')>=0))">
+    <div class="k">02 · 复杂电脑活①</div><h3>文档与表格</h3>
+    <p>把一份乱资料，变成能交出去的文档和表格。</p></div>
+  <div class="card" style="--c:#FF7FC4;cursor:pointer" onclick="go(S.findIndex(x=>x.html.indexOf('LESSON 03')>=0))">
+    <div class="k">03 · 复杂电脑活②</div><h3>批量整理</h3>
+    <p>一堆文件按规则改名、归类、提数据。</p></div>
+  <div class="card" style="--c:#FFD48A;cursor:pointer" onclick="go(S.findIndex(x=>x.html.indexOf('LESSON 04')>=0))">
+    <div class="k">04 · 搭工作台</div><h3>一页管住所有活</h3>
+    <p>常用工具、待办、看板拼成一页，打开就干。</p></div>
+  <div class="card" style="--c:#6FE8B8;cursor:pointer" onclick="go(S.findIndex(x=>x.html.indexOf('LESSON 05')>=0))">
+    <div class="k">05 · 能发客户的工具</div><h3>报价单</h3>
+    <p>三分钟出一张，直接发给客户看。</p></div>
+  <div class="card" style="--c:#FFA35F;cursor:pointer" onclick="go(S.findIndex(x=>x.html.indexOf('LESSON 06')>=0))">
+    <div class="k">06 · 能收钱的工具</div><h3>记账 + 接单台账</h3>
+    <p>钱进钱出有账，谁的单干到哪一步有数。</p></div>
+  <div class="card" style="--c:#7EE0FF;cursor:pointer" onclick="go(S.findIndex(x=>x.html.indexOf('LESSON 07')>=0))">
+    <div class="k">07 · 出解决方案</div><h3>客户不知道干啥，你替他想</h3>
+    <p>三条能落地的建议，就是一份方案。</p></div>
+  <div class="card" style="--c:#FF7FC4;cursor:pointer" onclick="go(S.findIndex(x=>x.html.indexOf('LESSON 08')>=0))">
+    <div class="k">08 · 经营看板</div><h3>这周干了啥，赚了多少</h3>
+    <p>打卡 + 订单，一屏看清自己在哪。</p></div>
+  <div class="card" style="--c:#FFD48A;cursor:pointer" onclick="go(S.findIndex(x=>x.html.indexOf('LESSON 09')>=0))">
+    <div class="k">09 · 作品集</div><h3>开第一单</h3>
+    <p>把做过的东西摆出来，让人信你能干。</p></div>
+  <div class="card glow-card" style="--c:#6FE8B8;cursor:pointer" onclick="go(S.findIndex(x=>x.html.indexOf('LESSON 10')>=0))">
+    <div class="k">10 · 毕业项目</div><h3>做一个属于你自己的</h3>
+    <p>工作台 + 工具 + 案例，一次凑齐。</p></div>
+</div>`);
+
+// d1 认识 AI
+add('实战十节',`<div class="eb">LESSON 01 / 认识 AI</div><h2>先跑通一次：让它按你的话干一件事</h2>
+<p class="sub">这一节不装任何东西。就用你现在手上那个 AI，把它当人一样交代活。</p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#FFA35F"><div class="k">这次要干成</div><h3>说一句完整的话，拿到一个能用的结果</h3>
+    <p>一句话里说全四件事：<b>我是谁</b>、<b>拿什么做</b>、<b>要什么</b>、<b>别动什么</b>。四件齐了，它才不乱猜。</p>
+    <ul><li>我是谁：开小超市的，五十岁</li><li>拿什么做：下面这段我写的进货记录</li><li>要什么：整理成一张能看懂的进货表</li><li>别动什么：价格别改，缺的留空</li></ul></div>
+  <div class="card" style="--c:#6FE8B8"><div class="k">现在动手</div><h3>打开提示词工具箱，挑一条抄走</h3>
+    <p>里面每条都写好了，方括号里的换成你自己的事，直接发出去。不用自己想怎么问。</p>
+    <p style="margin-top:14px"><a href="apps/10-ai-toolkit.html" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border:1px solid #6FE8B8;border-radius:10px;color:#6FE8B8;text-decoration:none">打开 AI 工具箱 ↗</a></p>
+    <p style="margin-top:12px;color:var(--dim);font-size:13px">打开后点任意一条，自动复制。</p></div>
+</div>
+<div class="card glow-card" style="margin-top:18px"><div class="k">这一节结束你手上有</div>
+<h3>一条能重复用的问法</h3>
+<p>下次遇到新活，把这四件事套进去就行。这就是后面所有工具的基础——工具再花，话说不清它也一样干不好。</p></div>`);
+
+// d2 文档表格
+add('实战十节',`<div class="eb">LESSON 02 / 复杂电脑活 ①</div><h2>乱的资料，变成能交出去的文档和表</h2>
+<p class="sub">这是最容易被低估的一节。真金白银都在这儿：把别人要花半天整理的东西，你十分钟交出去。</p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#7EE0FF"><div class="k">这次要干成</div><h3>一份能直接发给别人的文件</h3>
+    <p>不是让它「总结一下」，是让它<b>出一份成品</b>：标题、段落、数字都排好，打开就能用。</p>
+    <ul><li>手上有什么乱东西：截图、录音转的文字、聊天记录、旧表格</li><li>要什么：一份 Word 或一张表</li><li>别动什么：原始数字不许改，拿不准的标出来</li></ul></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">现在动手</div><h3>拿一份你自己的真文件</h3>
+    <p>不要用样例。用你手上真在烦的那一份。传给它，说清要什么，让它出成品。<br><br>
+    <b>卡住了怎么办：</b>翻 WorkBuddy 对照抄手册，第三、四部分讲的就是这个。</p>
+    <p style="margin-top:14px"><a href="手册/WorkBuddy-小白对照抄版操作手册-海大叔.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border:1px solid #FFD48A;border-radius:10px;color:#FFD48A;text-decoration:none">翻手册 ↗</a></p></div>
+</div>
+<div class="card glow-card" style="margin-top:18px"><div class="k">这一节结束你手上有</div>
+<h3>一件真交付</h3>
+<p>不是练习，是你今天就能发给客户或老板的东西。记住它长什么样，后面每一节都要照这个标准来。</p></div>`);
+
+// d3 批量整理
+add('实战十节',`<div class="eb">LESSON 03 / 复杂电脑活 ②</div><h2>几百个文件，让它按你的规矩排好</h2>
+<p class="sub">这一节最省命。整理照片、合同、发票、进货单——手工要一整天，说清楚规则十分钟。</p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#FF7FC4"><div class="k">这次要干成</div><h3>一个按规则排好的文件夹</h3>
+    <p>规则要你自己定，要具体到它能照做：</p>
+    <ul><li>按什么命名：日期 + 是什么</li><li>按什么分文件夹：月份，或客户名</li><li>哪些不要动：已经排好的、正在用的</li><li>重名了怎么办：加序号，别覆盖</li></ul></div>
+  <div class="card" style="--c:#6FE8B8"><div class="k">现在动手</div><h3>先拿一个副本试，别拿原件</h3>
+    <p>把要整理的那个文件夹<b>复制一份</b>出来，在副本上让它做。<br><br>
+    做完自己抽查五个文件：名字对不对、有没有丢、有没有覆盖。对了再动原件。</p>
+    <p style="margin-top:12px;color:var(--dim);font-size:13px">这一步别省。原件丢了找不回来。</p></div>
+</div>
+<div class="card glow-card" style="margin-top:18px"><div class="k">这一节结束你手上有</div>
+<h3>一条你自己的整理规则</h3>
+<p>写下来，存着。下次换一批文件，把规则给它，不用再想一遍。</p></div>`);
+
+// d4 搭工作台
+add('实战十节',`<div class="eb">LESSON 04 / 搭你自己的台子</div><h2>一页管住所有活：工作台</h2>
+<p class="sub">这一节的东西已经在线上跑着了，不是画的图。你现在就能打开用。</p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#FFD48A"><div class="k">这次要干成</div><h3>打开一页，就知道今天该干啥</h3>
+    <p>工作台上四样东西就够：</p>
+    <ul><li>今天要干的：待办 + 时间</li><li>我的工具：点一下就进</li><li>手边就用：常用的直接嵌在页里，不跳走</li><li>这周看板：干了啥、赚了多少</li></ul></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">现在动手</div><h3>打开它，然后改成你自己的</h3>
+    <p>页面上的每一个卡片，都来自一个配置文件（conf.yml），没有一行界面代码。改文字就换内容。</p>
+    <p style="margin-top:14px"><a href="workbench/" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border:1px solid #7EE0FF;border-radius:10px;color:#7EE0FF;text-decoration:none">打开工作台 ↗</a></p>
+    <p style="margin-top:12px;color:var(--dim);font-size:13px">第一步先改标题和一句介绍，改成你的名字、你的活。</p></div>
+</div>
+<div class="card glow-card" style="margin-top:18px"><div class="k">这一节结束你手上有</div>
+<h3>一个属于你的工作台</h3>
+<p>不是我的，是你的。标题、卡片、待办都换成你自己的事。它跑在你自己的电脑或手机上，打开就干。</p></div>`);
+
+// d5 报价单
+add('实战十节',`<div class="eb">LESSON 05 / 第一个能发客户的工具</div><h2>三分钟出一张报价单，直接发出去</h2>
+<p class="sub">客户问「多少钱」，你回一段话，和专业地回一张单子，成交率完全不一样。</p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#6FE8B8"><div class="k">这次要干成</div><h3>一张有明细、有合计、能打印的报价单</h3>
+    <p>填项目、数量、单价，自动算合计。填完直接打印或存成 PDF 发微信。</p></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">现在动手</div><h3>给你真在卖的东西报一次价</h3>
+    <p>别用假例子。用你真在卖的东西、真价格。<br><br>
+    报完看一眼：客户拿到这张单子，还会追问什么？追问的那点，就是下次要补上的。</p>
+    <p style="margin-top:14px"><a href="apps/04-quote-maker.html" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border:1px solid #6FE8B8;border-radius:10px;color:#6FE8B8;text-decoration:none">打开报价单 ↗</a></p></div>
+</div>
+<div class="card glow-card" style="margin-top:18px"><div class="k">这一节结束你手上有</div>
+<h3>一张真报价单</h3>
+<p>可以直接发给客户的那种。这是你第一次用工具挣到钱的可能。</p></div>`);
+
+// d6 收钱工具
+add('实战十节',`<div class="eb">LESSON 06 / 能收钱的工具</div><h2>钱进钱出有账，单子干到哪一步有数</h2>
+<p class="sub">很多人不是不会干，是干了没记。到月底不知道赚没赚，这活就白干了。</p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#FFA35F"><div class="k">这次要干成</div><h3>两本账：一本记钱，一本记单</h3>
+    <ul><li><b>记账</b>：今天收多少、花多少、结余多少</li><li><b>接单台账</b>：谁的单、多少钱、干到哪一步、什么时候交</li></ul>
+    <p style="margin-top:10px">数据存在你自己浏览器里，不上传，别人看不到。</p></div>
+  <div class="card" style="--c:#7EE0FF"><div class="k">现在动手</div><h3>把今天的三笔账记进去</h3>
+    <p>然后打开接单台账，把手上正在干的单子录进去，状态标成「进行中」。</p>
+    <p style="margin-top:14px">
+      <a href="apps/05-daily-ledger.html" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border:1px solid #FFA35F;border-radius:10px;color:#FFA35F;text-decoration:none;margin-right:8px">每日记账 ↗</a>
+      <a href="apps/08-housekeeping-orders.html" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border:1px solid #7EE0FF;border-radius:10px;color:#7EE0FF;text-decoration:none">接单台账 ↗</a>
+    </p></div>
+</div>
+<div class="card glow-card" style="margin-top:18px"><div class="k">这一节结束你手上有</div>
+<h3>从今天起的账</h3>
+<p>坚持记两周，你就知道自己到底赚不赚钱。这个数，比任何人的判断都准。</p></div>`);
+
+// d7 解决方案
+add('实战十节',`<div class="eb">LESSON 07 / 给客户出解决方案</div><h2>客户说「我也想用 AI」，你替他把话说完</h2>
+<p class="sub">这一节决定你能收多少钱。只卖工具，收几十；能出方案，收几千。</p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#FF7FC4"><div class="k">一份方案只要三段</div><h3>别写成长篇报告</h3>
+    <ul><li><b>你现在卡在哪</b>：用他的原话复述，让他觉得你听懂了</li><li><b>这三件事可以先交出去</b>：具体到哪件活、谁干、多久</li><li><b>先做哪一件</b>：只推一件，收个小钱，做出来再谈下一件</li></ul></div>
+  <div class="card" style="--c:#FFD48A"><div class="k">现在动手</div><h3>挑一个真客户，写三条</h3>
+    <p>把客户信息录进客户台账，然后针对他写三条能落地的建议。<br><br>
+    <b>检验标准：</b>这三条，他自己能不能照着做？能，就是方案；不能，就是空话。</p>
+    <p style="margin-top:14px"><a href="apps/03-crm-lite.html" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border:1px solid #FF7FC4;border-radius:10px;color:#FF7FC4;text-decoration:none">打开客户台账 ↗</a></p></div>
+</div>
+<div class="card glow-card" style="margin-top:18px"><div class="k">这一节结束你手上有</div>
+<h3>一份给真客户的方案</h3>
+<p>三条建议，一条比一条具体。发出去，看他怎么回——他的回复就是你下一单的线索。</p></div>`);
+
+// d8 经营看板
+add('实战十节',`<div class="eb">LESSON 08 / 经营看板</div><h2>这周干了啥、赚了多少，一屏看清</h2>
+<p class="sub">干活的人最容易犯的错：闷头干，不回头看。回头看一次，抵得上多干三天。</p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#7EE0FF"><div class="k">这次要干成</div><h3>三个数，每周日看一眼</h3>
+    <ul><li><b>这周干了几天</b>：打卡表上是几天</li><li><b>这周进了多少钱</b>：记账里加起来</li><li><b>这周卡在哪</b>：哪件事推不动，为什么</li></ul></div>
+  <div class="card" style="--c:#6FE8B8"><div class="k">现在动手</div><h3>打开打卡表，把这一周补上</h3>
+    <p>补完看那个连续天数。断了就断了，别懊恼——重点是下周能不能连上。</p>
+    <p style="margin-top:14px">
+      <a href="apps/07-checkin.html" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border:1px solid #7EE0FF;border-radius:10px;color:#7EE0FF;text-decoration:none;margin-right:8px">打卡表 ↗</a>
+      <a href="workbench/" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border:1px solid #6FE8B8;border-radius:10px;color:#6FE8B8;text-decoration:none">看板全貌 ↗</a>
+    </p></div>
+</div>
+<div class="card glow-card" style="margin-top:18px"><div class="k">这一节结束你手上有</div>
+<h3>一张自己的经营看板</h3>
+<p>挂在工作台里，每周日打开看一眼。三个月后，这张看板就是你最硬的证据。</p></div>`);
+
+// d9 作品集
+add('实战十节',`<div class="eb">LESSON 09 / 作品集 + 开第一单</div><h2>让人信你能干，靠的不是嘴，是摆得出来的东西</h2>
+<p class="sub">这一节把前面八节的东西收拢：你已经有东西了，只是没摆出来。</p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#FFD48A"><div class="k">作品集只要三样</div><h3>不要做成一本书</h3>
+    <ul><li><b>三个作品</b>：报价单、账本、工作台，挑你做得最好的三个</li><li><b>每个一句话</b>：解决了什么问题、原来要多久、现在多久</li><li><b>一张截图</b>：真的截图，别用示意图</li></ul></div>
+  <div class="card" style="--c:#FF7FC4"><div class="k">现在动手</div><h3>给你的作品写一句话</h3>
+    <p>格式就一句：「原来 ___ 要 ___，现在 ___」。填不出来，说明这个作品你自己都没想清值在哪。</p>
+    <p style="margin-top:14px"><a href="apps/09-copy-generator.html" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border:1px solid #FF7FC4;border-radius:10px;color:#FF7FC4;text-decoration:none">文案生成器帮你写 ↗</a></p></div>
+</div>
+<div class="card glow-card" style="margin-top:18px"><div class="k">顺带看一眼</div>
+<h3>我本机上跑着的 59 个专家团</h3>
+<p>这不是示意图，是包里的真实角色和头像，每个都能直接开工。你以后要组自己的团，就照这个思路来。</p>
+<p style="margin-top:14px"><a href="apps/expert-teams.html" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border:1px solid #FF7FC4;border-radius:10px;color:#FF7FC4;text-decoration:none">看专家团全家福 ↗</a></p></div>`);
+
+// d10 毕业项目
+add('实战十节',`<div class="eb">LESSON 10 / 毕业项目</div><h2>做一件从头到尾属于你自己的东西</h2>
+<p class="sub">不考试、不答辩。就做一件事，做完你就出师了。</p>
+<div class="cards g2" style="margin-top:22px">
+  <div class="card" style="--c:#6FE8B8"><div class="k">题目</div><h3>把你的工作台，改成你自己的一天</h3>
+    <ul><li><b>换标题</b>：你的名字、你干的活</li><li><b>换卡片</b>：只留你真在用的，删掉用不上的</li><li><b>换待办</b>：写上你明天真要干的三件事</li><li><b>换工具</b>：把你自己的应用加进去</li></ul>
+    <p style="margin-top:10px">改完打开看一眼——这一页像不像你的桌子？像，就对了。</p></div>
+  <div class="card" style="--c:#FFA35F"><div class="k">交什么</div><h3>三样东西，一起交</h3>
+    <ul><li><b>一个工作台</b>：截一张图</li><li><b>一件真交付</b>：报价单或整理好的文件</li><li><b>一句话</b>：「原来 ___ 要 ___，现在 ___」</li></ul>
+    <p style="margin-top:12px">三样凑齐，这课你就真学完了。凑不齐，回去补哪一节，你自己清楚。</p></div>
+</div>
+<div class="card glow-card" style="margin-top:18px"><div class="k">最后一句</div>
+<h3>工具会换，方法不会</h3>
+<p>明年这些工具可能全变了。但你今天学会的这套——把活说清楚、让它出成品、自己抽查、记下来、摆出来——换什么工具都一样用。</p>
+<p style="margin-top:14px">
+  <a href="workbench/" target="_blank" rel="noopener" style="display:inline-block;padding:11px 20px;border:1px solid #6FE8B8;border-radius:10px;color:#6FE8B8;text-decoration:none;margin-right:10px">开始改我的工作台 ↗</a>
+  <a href="apps/expert-teams.html" target="_blank" rel="noopener" style="display:inline-block;padding:11px 20px;border:1px solid #FF7FC4;border-radius:10px;color:#FF7FC4;text-decoration:none">专家团全家福 ↗</a>
+</p></div>`);
 
 // 第一期 · 章节页
 add('第一期',`<div class="chapter">

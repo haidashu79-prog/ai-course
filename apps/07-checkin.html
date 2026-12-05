@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学员打卡 · 海大叔智作团出品</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#eef7f1;color:#222}
+.wrap{max-width:720px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{font-size:20px;color:#2e9e5b;margin-bottom:4px}
+h2{font-size:16px;margin-bottom:10px}
+.sub{color:#888;font-size:13px;margin-bottom:10px}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#555}
+input,select{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+button{background:#2e9e5b;color:#fff;border:none;border-radius:8px;padding:11px 16px;font-size:14px;cursor:pointer;margin-top:12px}
+.stu{display:flex;justify-content:space-between;align-items:center;background:#f7f7fc;border-radius:10px;padding:10px;margin-top:8px;font-size:13px}
+.stu b{color:#2e9e5b}
+.stu .acts span{margin-left:10px;color:#2e9e5b;cursor:pointer}
+.foot{text-align:center;color:#aaa;font-size:12px;padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>✅ 学员打卡</h1>
+    <div class="sub">私教 / 瑜伽 / 培训班用 · 谁今天练了、连续几天，一眼看</div>
+    <label>学员名</label><input id="name" placeholder="如 小李">
+    <button onclick="add()">加入名单</button>
+    <div id="list"></div>
+  </div>
+  <div class="foot">海大叔智作团 · 码成真 出品 · 数据只存本机</div>
+</div>
+<script>
+function load(){try{return JSON.parse(localStorage.getItem('ck_stu')||'[]')}catch(e){return[]}
+  function today(){return new Date().toLocaleDateString()}}
+function add(){var n=document.getElementById('name').value.trim();if(!n){alert('填学员名');return}
+  var r=load();if(r.some(function(x){return x.n===n})){alert('已经在名单里');return}
+  r.push({n:n,days:0,last:''});localStorage.setItem('ck_stu',JSON.stringify(r));render();document.getElementById('name').value=''}
+function hit(i){var r=load(),t=new Date().toLocaleDateString();
+  if(r[i].last===t){alert('今天已经打过卡了');return}
+  r[i].days++;r[i].last=t;localStorage.setItem('ck_stu',JSON.stringify(r));render()}
+function del(i){var r=load();r.splice(i,1);localStorage.setItem('ck_stu',JSON.stringify(r));render()}
+function render(){var r=load(),h='';
+  if(!r.length){list.innerHTML='<div class="sub" style="margin-top:10px">还没有学员，加一个</div>';return}
+  r.forEach(function(x,i){h+='<div class="stu"><span><b>'+x.n+'</b> · 累计 '+x.days+' 天'+(x.last?(' · 上次 '+x.last):'')+'</span>'+
+    '<span class="acts"><span onclick="hit('+i+')">打卡</span><span onclick="del('+i+')">删</span></span></div>'});
+  list.innerHTML=h}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Lissy93/dashy/master/src/utils/config/ConfigSchema.json
+---
+# 海大叔工作台 —— 这张面板没有一行界面代码，全部由本文件生成。
+# 改这个文件 = 改工作台。学员抄走这份配置改成自己的，就是自己的工作台。
+pageInfo:
+  title: 海大叔工作台
+  description: 打开就干活，不用想从哪开始
+  navLinks:
+    - title: 实战课
+      path: ../index.html
+    - title: 专家团
+      path: ../apps/expert-teams.html
+    - title: 手册
+      path: ../手册/
+
+appConfig:
+  theme: blue-purple
+  layout: horizontal
+  iconSize: medium
+  webSearch:
+    searchEngine: baidu
+    openingMethod: newtab
+
+sections:
+  # ── 01 今天要干的 ────────────────────────────────
+  - name: 今天要干的
+    icon: fas fa-sun
+    displayData:
+      cols: 2
+      rows: 1
+      itemSize: large
+    widgets:
+      - type: clock
+        options:
+          timeZone: Asia/Shanghai
+          customCityName: 北京
+          format: zh-CN
+          hideSeconds: true
+      - type: custom-list
+        options:
+          title: 待办
+          url: ./todos.json
+    items:
+      - title: 记今天的账
+        description: 进出账一笔一笔落地
+        url: ../apps/05-daily-ledger.html
+        icon: fas fa-receipt
+        color: '#ffb45c'
+      - title: 今天的单
+        description: 谁的单、多少钱、干到哪一步
+        url: ../apps/08-housekeeping-orders.html
+        icon: fas fa-clipboard-list
+        color: '#7ee0b8'
+
+  # ── 02 我的工具（十个真能跑的小应用）─────────────
+  - name: 我的工具
+    icon: fas fa-toolbox
+    displayData:
+      cols: 5
+      itemSize: medium
+    items:
+      - title: 自习室
+        description: 专注计时 + 学习记录
+        url: ../apps/01-self-study-room.html
+        icon: fas fa-book-open
+        color: '#8fb8ff'
+      - title: 餐饮特色
+        description: 一张表算清招牌菜的料和价
+        url: ../apps/02-restaurant-special.html
+        icon: fas fa-utensils
+        color: '#ff9a76'
+      - title: 客户台账
+        description: 谁买过、谁该回访
+        url: ../apps/03-crm-lite.html
+        icon: fas fa-users
+        color: '#9be7c4'
+      - title: 报价单
+        description: 三分钟出一张能发客户的报价
+        url: ../apps/04-quote-maker.html
+        icon: fas fa-file-invoice-dollar
+        color: '#ffd166'
+      - title: 每日记账
+        description: 收支一笔一笔落地
+        url: ../apps/05-daily-ledger.html
+        icon: fas fa-receipt
+        color: '#ffb45c'
+      - title: 选题库
+        description: 想不出拍什么的时候打开
+        url: ../apps/06-topic-bank.html
+        icon: fas fa-lightbulb
+        color: '#c9a0ff'
+      - title: 打卡表
+        description: 连续做了什么，看得见
+        url: ../apps/07-checkin.html
+        icon: fas fa-calendar-check
+        color: '#7ee0b8'
+      - title: 接单台账
+        description: 订单状态一屏看清
+        url: ../apps/08-housekeeping-orders.html
+        icon: fas fa-clipboard-list
+        color: '#79d4ff'
+      - title: 文案生成器
+        description: 给个主题，出一版能发的
+        url: ../apps/09-copy-generator.html
+        icon: fas fa-pen-nib
+        color: '#ff8fb1'
+      - title: AI 工具箱
+        description: 常用提示词，点一下就复制
+        url: ../apps/10-ai-toolkit.html
+        icon: fas fa-wand-magic-sparkles
+        color: '#ffc46b'
+
+  # ── 03 手边就用（直接嵌进来，不跳页）────────────
+  - name: 手边就用
+    icon: fas fa-bolt
+    displayData:
+      cols: 2
+      rows: 2
+      itemSize: large
+    widgets:
+      - type: iframe
+        options:
+          url: ../apps/05-daily-ledger.html
+          frameHeight: 430
+      - type: iframe
+        options:
+          url: ../apps/10-ai-toolkit.html
+          frameHeight: 430
+
+  # ── 04 我的专家团（真包、真角色）────────────────
+  - name: 我的专家团
+    icon: fas fa-user-group
+    displayData:
+      cols: 1
+      rows: 2
+      itemSize: large
+    widgets:
+      - type: iframe
+        options:
+          url: ../apps/expert-teams.html
+          frameHeight: 620
+    items:
+      - title: 专家团全家福
+        description: 59 个团 / 398 个角色，点开看真的分工
+        url: ../apps/expert-teams.html
+        icon: fas fa-sitemap
+        color: '#ff7eb6'
+
+  # ── 05 这周看板（都是真数据）────────────────────
+  - name: 这周看板
+    icon: fas fa-chart-simple
+    displayData:
+      cols: 2
+      rows: 2
+      itemSize: large
+    widgets:
+      - type: iframe
+        options:
+          url: ../apps/07-checkin.html
+          frameHeight: 430
+      - type: iframe
+        options:
+          url: ../apps/08-housekeeping-orders.html
+          frameHeight: 430
+
+  # ── 06 回课里 ───────────────────────────────────
+  - name: 回课里
+    icon: fas fa-graduation-cap
+    displayData:
+      cols: 3
+      itemSize: medium
+    items:
+      - title: 实战课全集
+        description: 10 节，从认识到毕业项目
+        url: ../index.html
+        icon: fas fa-play
+        color: '#8fb8ff'
+      - title: 对照抄手册
+        description: 卡住了就翻这里
+        url: ../手册/
+        icon: fas fa-book
+        color: '#ffd166'
+      - title: 专家团全家福
+        description: 你的团，你自己组
+        url: ../apps/expert-teams.html
+        icon: fas fa-users-rectangle
+        color: '#9be7c4'

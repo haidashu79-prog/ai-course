@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小餐馆今日特价接单 · 海大叔智作团出品</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#fff7f2;color:#222}
+.wrap{max-width:720px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{font-size:20px;color:#e8662a;margin-bottom:4px}
+h2{font-size:16px;margin-bottom:10px}
+.sub{color:#888;font-size:13px;margin-bottom:10px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:#fff3ec;margin-bottom:8px}
+.item b{color:#e8662a}
+.item button{background:#e8662a;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+.sold{opacity:.5;text-decoration:line-through}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#555}
+input,select{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+button.go{background:#e8662a;color:#fff;border:none;border-radius:8px;padding:11px 16px;font-size:14px;cursor:pointer;margin-top:12px;width:100%}
+.order{display:flex;justify-content:space-between;background:#f7f7fc;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px}
+.foot{text-align:center;color:#aaa;font-size:12px;padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🍜 今日特价</h1>
+    <div class="sub">小餐馆老板自己维护 · 点"售罄"自动下架 · 顾客在线点单</div>
+    <div id="menu"></div>
+  </div>
+  <div class="card">
+    <h2>🧾 顾客点单</h2>
+    <label>桌号 / 手机号</label><input id="who" placeholder="如 3 号桌 或 138xxxx">
+    <label>选菜品</label><select id="dish"></select>
+    <label>份数</label><input id="qty" type="number" min="1" value="1">
+    <button class="go" onclick="order()">下单</button>
+    <div id="orders"></div>
+  </div>
+  <div class="foot">海大叔智作团 · 码成真 出品 · 数据只存本机</div>
+</div>
+<script>
+var MENU=[{n:'红烧肉饭',p:22,s:false},{n:'番茄牛腩面',p:18,s:false},{n:'酸辣土豆丝',p:12,s:false},{n:'紫菜蛋花汤',p:6,s:false}];
+function load(){try{var m=JSON.parse(localStorage.getItem('rt_menu'));return m||MENU}catch(e){return MENU}}
+function saveMenu(m){localStorage.setItem('rt_menu',JSON.stringify(m))}
+function renderMenu(){var m=load();var h='';
+  m.forEach(function(x,i){h+='<div class="item '+(x.s?'sold':'')+'"><span><b>'+x.n+'</b> ¥'+x.p+'</span>'+
+    (x.s?'<button disabled>已售罄</button>':'<button onclick="sold('+i+')">售罄</button>')+'</div>'});
+  menu.innerHTML=h;
+  var d='';m.forEach(function(x,i){if(!x.s)d+='<option value="'+i+'">'+x.n+' ¥'+x.p+'</option>'});dish.innerHTML=d}
+function sold(i){var m=load();m[i].s=true;saveMenu(m);renderMenu();renderOrders()}
+function order(){var i=+dish.value,q=+qty.value||1;if(isNaN(i)){alert('没有可选菜品了');return}
+  var m=load(),o=loadO();o.push({w:who.value.trim()||'未留',n:m[i].n,p:m[i].p,q:q,t:new Date().toLocaleTimeString()});
+  localStorage.setItem('rt_orders',JSON.stringify(o));who.value='';renderOrders()}
+function loadO(){try{return JSON.parse(localStorage.getItem('rt_orders')||'[]')}catch(e){return[]}}
+function renderOrders(){var o=loadO(),h='';var sum=0;
+  o.forEach(function(x){sum+=x.p*x.q;h+='<div class="order"><span>'+x.w+' · '+x.n+' x'+x.q+'</span><span>¥'+(x.p*x.q)+'</span></div>'});
+  orders.innerHTML=h+'<div class="order" style="font-weight:700;color:#e8662a"><span>合计</span><span>¥'+sum+'</span></div>'}
+renderMenu();renderOrders();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小区自习室预约 · 海大叔智作团出品</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6fa;color:#222}
+.wrap{max-width:720px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{font-size:20px;color:#4c46c8;margin-bottom:4px}
+h2{font-size:16px;margin-bottom:10px}
+.sub{color:#888;font-size:13px;margin-bottom:10px}
+.price{display:flex;gap:10px;flex-wrap:wrap}
+.price div{flex:1;min-width:140px;background:#f3f2ff;border-radius:10px;padding:10px;text-align:center}
+.price b{display:block;font-size:20px;color:#4c46c8}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#555}
+input,select{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+button{background:#4c46c8;color:#fff;border:none;border-radius:8px;padding:11px 16px;font-size:14px;cursor:pointer;margin-top:12px}
+button.ghost{background:#eee;color:#555}
+.book{display:flex;justify-content:space-between;align-items:center;background:#f7f7fc;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px}
+.book span{color:#2e9e5b;cursor:pointer}
+ul{margin:6px 0 0 18px;line-height:1.8;font-size:14px}
+.foot{text-align:center;color:#aaa;font-size:12px;padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>📚 门口自习室</h1>
+    <div class="sub">小区里的安静学习空间 · 按小时计费 · 在线预约留资</div>
+    <ul>
+      <li>24 小时空调 + 免费茶水</li>
+      <li>独立隔音卡座，带台灯和插座</li>
+      <li>首次到店送 1 小时体验</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>💰 收费表</h2>
+    <div class="price">
+      <div>平日<b>¥15</b>/小时</div>
+      <div>周末<b>¥20</b>/小时</div>
+      <div>月卡<b>¥299</b>/月</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📝 在线预约留资</h2>
+    <label>姓名</label><input id="name" placeholder="怎么称呼您">
+    <label>手机号</label><input id="phone" placeholder="方便确认预约">
+    <label>预约日期</label><input id="date" type="date">
+    <label>时段</label>
+    <select id="slot"><option>上午 9-12 点</option><option>下午 13-17 点</option><option>晚上 18-22 点</option></select>
+    <button onclick="save()">提交预约</button>
+    <div id="list"></div>
+  </div>
+  <div class="foot">海大叔智作团 · 码成真 出品 · 数据只存本机</div>
+</div>
+<script>
+function load(){try{return JSON.parse(localStorage.getItem('sr_bookings')||'[]')}catch(e){return[]}}
+function save(){var n=document.getElementById('name').value.trim(),p=phone.value.trim(),d=date.value,s=slot.value;
+  if(!n||!p||!d){alert('姓名、手机、日期都要填');return}
+  var b=load();b.push({n:n,p:p,d:d,s:s,t:new Date().toLocaleString()});
+  localStorage.setItem('sr_bookings',JSON.stringify(b));render();
+  document.getElementById('name').value='';phone.value='';date.value=''}
+function render(){var b=load(),h='';
+  b.forEach(function(x,i){h+='<div class="book"><span>'+x.n+' · '+x.d+' · '+x.s+'</span><span onclick="del('+i+')">删除</span></div>'});
+  list.innerHTML=h||'<div class="sub" style="margin-top:10px">还没有预约，提交一条试试</div>'}
+function del(i){var b=load();b.splice(i,1);localStorage.setItem('sr_bookings',JSON.stringify(b));render()}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>报价单生成器 · 海大叔智作团出品</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6fa;color:#222}
+.wrap{max-width:760px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{font-size:20px;color:#4c46c8;margin-bottom:4px}
+h2{font-size:16px;margin-bottom:10px}
+.sub{color:#888;font-size:13px;margin-bottom:10px}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#555}
+input{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+button{background:#4c46c8;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:13px;cursor:pointer;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th,td{border:1px solid #eee;padding:7px;text-align:left}
+th{background:#f3f2ff;color:#4c46c8}
+.line input{width:80px}
+.summary{margin-top:10px;font-size:14px}
+.summary b{color:#4c46c8}
+.foot{text-align:center;color:#aaa;font-size:12px;padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🧮 报价单生成器</h1>
+    <div class="sub">自由职业者 / 接私活用 · 填项目自动算总价 · 一键打印</div>
+    <label>客户名</label><input id="client" placeholder="如 某某小吃店">
+    <label>项目名</label><input id="proj" placeholder="如 公众号代运营一个月">
+    <table id="tbl"><tr><th>项目描述</th><th>数量</th><th>单价</th><th></th></tr></table>
+    <button onclick="addRow()">+ 加一行</button>
+    <label>税率(%)</label><input id="tax" type="number" value="0">
+    <button onclick="calc()">生成报价单</button>
+    <div class="summary" id="out"></div>
+    <button onclick="window.print()">🖨 打印 / 存 PDF</button>
+  </div>
+  <div class="foot">海大叔智作团 · 码成真 出品 · 数据只存本机</div>
+</div>
+<script>
+function addRow(){var t=document.getElementById('tbl');
+  var tr=document.createElement('tr');tr.className='line';
+  tr.innerHTML='<td><input placeholder="如 写稿20篇"></td><td><input class="q" type="number" value="1"></td><td><input class="p" type="number" value="0"></td><td><button onclick="this.parentNode.parentNode.remove()">删</button></td>';
+  t.appendChild(tr)}
+function calc(){var rows=document.querySelectorAll('#tbl .line'),sub=0;
+  rows.forEach(function(r){var q=+r.querySelector('.q').value||0,p=+r.querySelector('.p').value||0;sub+=q*p});
+  var tax=+document.getElementById('tax').value||0,total=sub*(1+tax/100);
+  document.getElementById('out').innerHTML=
+    '客户：<b>'+client.value+'</b> · 项目：<b>'+proj.value+'</b><br>小计：¥'+sub.toFixed(2)+
+    ' · 税：'+tax+'% · <b>合计：¥'+total.toFixed(2)+'</b>';}
+addRow();addRow();
+</script>
+</body>
+</html>

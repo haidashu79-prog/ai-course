@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微商客户跟进表 · 海大叔智作团出品</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6fa;color:#222}
+.wrap{max-width:720px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{font-size:20px;color:#2e9e5b;margin-bottom:4px}
+h2{font-size:16px;margin-bottom:10px}
+.sub{color:#888;font-size:13px;margin-bottom:10px}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#555}
+input,select,textarea{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+textarea{height:54px;resize:vertical}
+button{background:#2e9e5b;color:#fff;border:none;border-radius:8px;padding:11px 16px;font-size:14px;cursor:pointer;margin-top:12px}
+.row{background:#f7f7fc;border-radius:10px;padding:10px;margin-top:8px;font-size:13px}
+.row .top{display:flex;justify-content:space-between}
+.tag{font-size:11px;background:#eceafd;color:#4c46c8;padding:2px 8px;border-radius:999px}
+.row .acts{margin-top:6px;color:#2e9e5b;cursor:pointer}
+.row .acts span{margin-right:12px}
+.foot{text-align:center;color:#aaa;font-size:12px;padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>📇 客户跟进</h1>
+    <div class="sub">微商 / 小店主用 · 记客户、跟进度、不错过回头的生意</div>
+    <label>客户名 / 微信</label><input id="name" placeholder="如 王姐">
+    <label>意向</label>
+    <select id="intent"><option>想买</option><option>在比较</option><option>只问问</option><option>已成交</option></select>
+    <label>下次跟进日期</label><input id="next" type="date">
+    <label>备注</label><textarea id="note" placeholder="聊了什么、答应了什么"></textarea>
+    <button onclick="add()">添加到跟进表</button>
+    <div id="list"></div>
+  </div>
+  <div class="foot">海大叔智作团 · 码成真 出品 · 数据只存本机</div>
+</div>
+<script>
+function load(){try{return JSON.parse(localStorage.getItem('crm_rows')||'[]')}catch(e){return[]}}
+function add(){var n=document.getElementById('name').value.trim();if(!n){alert('先填客户名');return}
+  var r=load();r.unshift({n:n,i:intent.value,d:next.value,memo:note.value.trim(),done:false,t:new Date().toLocaleDateString()});
+  localStorage.setItem('crm_rows',JSON.stringify(r));render();
+  document.getElementById('name').value='';next.value='';note.value=''}
+function toggle(i){var r=load();r[i].done=!r[i].done;localStorage.setItem('crm_rows',JSON.stringify(r));render()}
+function del(i){var r=load();r.splice(i,1);localStorage.setItem('crm_rows',JSON.stringify(r));render()}
+function render(){var r=load(),h='';
+  if(!r.length){list.innerHTML='<div class="sub" style="margin-top:10px">还没有客户，加一个</div>';return}
+  r.forEach(function(x,i){h+='<div class="row"><div class="top"><b>'+x.n+'</b><span class="tag">'+x.i+'</span></div>'+
+    '<div class="sub">跟进:'+x.d+' · 备注:'+(x.memo||'-')+' · 加于'+x.t+'</div>'+
+    '<div class="acts"><span onclick="toggle('+i+')">'+(x.done?'↩ 标记未跟':'✅ 标记已跟')+'</span><span onclick="del('+i+')">🗑 删除</span></div></div>'});
+  list.innerHTML=h}
+render();
+</script>
+</body>
+</html>

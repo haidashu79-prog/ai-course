@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小店每日记账 · 海大叔智作团出品</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#eef7f1;color:#222}
+.wrap{max-width:720px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{font-size:20px;color:#2e9e5b;margin-bottom:4px}
+h2{font-size:16px;margin-bottom:10px}
+.sub{color:#888;font-size:13px;margin-bottom:10px}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#555}
+input,select{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+button{background:#2e9e5b;color:#fff;border:none;border-radius:8px;padding:11px 16px;font-size:14px;cursor:pointer;margin-top:12px}
+.stat{display:flex;gap:10px;margin-bottom:6px}
+.stat div{flex:1;background:#eafaf0;border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:19px;color:#2e9e5b}
+.row{display:flex;justify-content:space-between;background:#f7f7fc;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px}
+.in{color:#2e9e5b}.out{color:#d64545}
+.foot{text-align:center;color:#aaa;font-size:12px;padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>💰 每日记账</h1>
+    <div class="sub">小生意老板用 · 记每一笔进出 · 当天和累计结余一目了然</div>
+    <div class="stat">
+      <div>今日收入<b id="tin">0</b></div><div>今日支出<b id="tout">0</b></div><div>累计结余<b id="bal">0</b></div>
+    </div>
+    <label>类型</label>
+    <select id="type"><option value="in">收入</option><option value="out">支出</option></select>
+    <label>金额</label><input id="amt" type="number" placeholder="如 120">
+    <label>备注</label><input id="memo" placeholder="如 卖货 / 进货">
+    <button onclick="add()">记一笔</button>
+    <div id="list"></div>
+  </div>
+  <div class="foot">海大叔智作团 · 码成真 出品 · 数据只存本机</div>
+</div>
+<script>
+function load(){try{return JSON.parse(localStorage.getItem('ledger_rows')||'[]')}catch(e){return[]}
+  function today(){return new Date().toLocaleDateString()}}
+function add(){var t=type.value,a=+amt.value,m=memo.value.trim();
+  if(!a){alert('填金额');return}
+  var r=load();r.unshift({t:t,a:a,m:m||'-',d:new Date().toLocaleDateString()});
+  localStorage.setItem('ledger_rows',JSON.stringify(r));render();amt.value='';memo.value=''}
+function del(i){var r=load();r.splice(i,1);localStorage.setItem('ledger_rows',JSON.stringify(r));render()}
+function render(){var r=load(),td=new Date().toLocaleDateString(),inT=0,outT=0,bal=0,h='';
+  r.forEach(function(x,i){if(x.d===td){if(x.t==='in')inT+=x.a;else outT+=x.a}bal+=x.t==='in'?x.a:-x.a;
+    h+='<div class="row"><span class="'+(x.t==='in'?'in':'out')+'">'+(x.t==='in'?'＋':'－')+' ¥'+x.a+' '+x.m+'</span><span>'+x.d+' <a style="color:#2e9e5b;cursor:pointer" onclick="del('+i+')">删</a></span></div>'});
+  document.getElementById('tin').textContent='¥'+inT;
+  document.getElementById('tout').textContent='¥'+outT;
+  document.getElementById('bal').textContent='¥'+bal;list.innerHTML=h}
+render();
+</script>
+</body>
+</html>

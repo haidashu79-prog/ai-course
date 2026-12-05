@@ -1,0 +1,18 @@
+[
+  {
+    "link": { "text": "把今天的账记上", "url": "/course/apps/05-daily-ledger.html", "title": "每天两分钟" },
+    "value": { "text": "3 笔", "prefix": "", "suffix": "" }
+  },
+  {
+    "link": { "text": "看一遍有没有该回访的客户", "url": "/course/apps/03-crm-lite.html", "title": "客户台账" },
+    "value": { "text": "2 人", "prefix": "", "suffix": "" }
+  },
+  {
+    "link": { "text": "出今天的第一条内容", "url": "/course/apps/09-copy-generator.html", "title": "别等灵感" },
+    "value": { "text": "1 条", "prefix": "", "suffix": "" }
+  },
+  {
+    "link": { "text": "给客户发一张报价单", "url": "/course/apps/04-quote-maker.html", "title": "有单就发" },
+    "value": { "text": "待发", "prefix": "", "suffix": "" }
+  }
+]

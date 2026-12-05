@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内容选题库 · 海大叔智作团出品</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6fa;color:#222}
+.wrap{max-width:720px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{font-size:20px;color:#e8662a;margin-bottom:4px}
+h2{font-size:16px;margin-bottom:10px}
+.sub{color:#888;font-size:13px;margin-bottom:10px}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#555}
+input,select,textarea{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+textarea{height:50px;resize:vertical}
+button{background:#e8662a;color:#fff;border:none;border-radius:8px;padding:11px 16px;font-size:14px;cursor:pointer;margin-top:12px}
+.f{background:#f7f7fc;border-radius:10px;padding:10px;margin-top:8px;font-size:13px}
+.f .top{display:flex;justify-content:space-between}
+.tag{font-size:11px;color:#fff;background:#e8662a;padding:2px 8px;border-radius:999px}
+.tag.s2{background:#4c46c8}.tag.s3{background:#2e9e5b}
+.f .acts{margin-top:6px;color:#e8662a;cursor:pointer}
+.foot{text-align:center;color:#aaa;font-size:12px;padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>📌 选题库</h1>
+    <div class="sub">自媒体人 / 一人公司用 · 灵感不丢、状态清晰、该发就发</div>
+    <label>选题</label><input id="title" placeholder="如 新手做短视频先买啥设备">
+    <label>发布平台</label><input id="plat" placeholder="如 抖音 / 小红书 / 公众号">
+    <label>状态</label>
+    <select id="st"><option value="1">想法</option><option value="2">写作中</option><option value="3">已发</option></select>
+    <label>要点</label><textarea id="note" placeholder="核心角度 / 钩子"></textarea>
+    <button onclick="add()">存进选题库</button>
+    <div id="list"></div>
+  </div>
+  <div class="foot">海大叔智作团 · 码成真 出品 · 数据只存本机</div>
+</div>
+<script>
+var ST={1:['想法',''],2:['写作中','s2'],3:['已发','s3']};
+function load(){try{return JSON.parse(localStorage.getItem('topic_rows')||'[]')}catch(e){return[]}}
+function add(){var t=title.value.trim();if(!t){alert('填选题');return}
+  var r=load();r.unshift({t:t,p:plat.value.trim(),s:+st.value,n:note.value.trim()});
+  localStorage.setItem('topic_rows',JSON.stringify(r));render();title.value='';plat.value='';note.value=''}
+function del(i){var r=load();r.splice(i,1);localStorage.setItem('topic_rows',JSON.stringify(r));render()}
+function render(){var r=load(),h='';
+  if(!r.length){list.innerHTML='<div class="sub" style="margin-top:10px">还没有选题，记一个</div>';return}
+  r.forEach(function(x,i){var tag=ST[x.s];h+='<div class="f"><div class="top"><b>'+x.t+'</b><span class="tag '+tag[1]+'">'+tag[0]+'</span></div>'+
+    '<div class="sub">平台:'+(x.p||'-')+' · 要点:'+(x.n||'-')+'</div>'+
+    '<div class="acts"><span onclick="del('+i+')">🗑 删除</span></div></div>'});
+  list.innerHTML=h}
+render();
+</script>
+</body>
+</html>

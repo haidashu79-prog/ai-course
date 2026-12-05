@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文案生成器 · 海大叔智作团出品</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#fff7f2;color:#222}
+.wrap{max-width:720px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{font-size:20px;color:#e8662a;margin-bottom:4px}
+h2{font-size:16px;margin-bottom:10px}
+.sub{color:#888;font-size:13px;margin-bottom:10px}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#555}
+input,select,textarea{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+textarea{height:60px;resize:vertical}
+button{background:#e8662a;color:#fff;border:none;border-radius:8px;padding:11px 16px;font-size:14px;cursor:pointer;margin-top:12px}
+.out{background:#fff3ec;border-radius:10px;padding:12px;margin-top:12px;font-size:14px;line-height:1.9;white-space:pre-wrap}
+.prompt{background:#2b2b3d;color:#d9e3ff;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;margin-top:10px;white-space:pre-wrap}
+.foot{text-align:center;color:#aaa;font-size:12px;padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>✍️ 文案生成器</h1>
+    <div class="sub">小白接单 / 自媒用 · 填产品就出 3 版文案 + 可直接发的 AI 提示词</div>
+    <label>场景</label>
+    <select id="scene"><option>朋友圈卖货</option><option>短视频口播</option><option>公众号标题</option><option>小红书种草</option></select>
+    <label>产品 / 服务</label><input id="prod" placeholder="如 手工辣椒酱">
+    <label>卖给谁</label><input id="who" placeholder="如 爱做饭的年轻妈妈">
+    <button onclick="gen()">生成文案</button>
+    <div class="out" id="out"></div>
+    <div class="prompt" id="pwin"></div>
+  </div>
+  <div class="foot">海大叔智作团 · 码成真 出品 · 数据只存本机</div>
+</div>
+<script>
+function gen(){var s=scene.value,p=prod.value.trim(),w=who.value.trim();
+  if(!p){alert('填产品');return}
+  var o=[],pw='你是我的文案助手。场景：'+s+'。产品：'+p+'。受众：'+(w||'普通消费者')+'。';
+  if(s==='朋友圈卖货'){
+    o.push('1）'+p+'，今天自己做的，数量不多，想要的私我～');
+    o.push('2）试了一周'+p+'，同事都说香，链接放评论了');
+    o.push('3）'+p+'限时尝鲜价，前 10 名送小样');
+    pw+='请给 3 条朋友圈文案，口语、带 emoji、每条不超 40 字。'}
+  else if(s==='短视频口播'){
+    o.push('开头：别再乱买'+p+'了！');
+    o.push('中间：我用了 30 天，这 3 个坑你一定踩过');
+    o.push('结尾：想知道怎么选，评论区扣 1');
+    pw+='请写一段 30 秒口播稿，钩子开头+痛点+引导互动。'}
+  else if(s==='公众号标题'){
+    o.push(p+'，我用 3 句话讲清楚');
+    o.push('普通人做'+p+'，最容易忽略的 1 件事');
+    o.push('关于'+p+'，这届年轻人终于醒了');
+    pw+='请给 5 个公众号标题，制造好奇、不标题党。'}
+  else{
+    o.push('挖到宝了！'+p+'真的绝');
+    o.push('无限回购的'+p+'，姐妹们冲');
+    o.push(p+'测评｜优缺点一次说清');
+    pw+='请给 3 篇小红书种草笔记大纲，带标题和首句。'}
+  document.getElementById('out').textContent=o.join('\n\n');
+  document.getElementById('pwin').textContent='📋 拿去发给 AI 的提示词：\n'+pw;}
+</script>
+</body>
+</html>

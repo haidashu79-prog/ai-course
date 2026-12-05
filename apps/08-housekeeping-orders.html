@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家政订单管理 · 海大叔智作团出品</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6fa;color:#222}
+.wrap{max-width:720px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{font-size:20px;color:#4c46c8;margin-bottom:4px}
+h2{font-size:16px;margin-bottom:10px}
+.sub{color:#888;font-size:13px;margin-bottom:10px}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#555}
+input,select{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+button{background:#4c46c8;color:#fff;border:none;border-radius:8px;padding:11px 16px;font-size:14px;cursor:pointer;margin-top:12px}
+.o{background:#f7f7fc;border-radius:10px;padding:10px;margin-top:8px;font-size:13px}
+.o .top{display:flex;justify-content:space-between}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;color:#fff}
+.t0{background:#bbb}.t1{background:#4c46c8}.t2{background:#2e9e5b}
+.o .acts span{margin-left:10px;color:#4c46c8;cursor:pointer}
+.foot{text-align:center;color:#aaa;font-size:12px;padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🧹 家政订单</h1>
+    <div class="sub">家政阿姨 / 保洁队用 · 客户、服务、时间、状态一处管</div>
+    <label>客户</label><input id="cust" placeholder="如 3 栋 502 张姨">
+    <label>服务项</label><input id="svc" placeholder="如 深度保洁 3 小时">
+    <label>上门时间</label><input id="tm" type="datetime-local">
+    <label>状态</label><select id="st"><option value="0">待上门</option><option value="1">进行中</option><option value="2">已完成</option></select>
+    <button onclick="add()">登记订单</button>
+    <div id="list"></div>
+  </div>
+  <div class="foot">海大叔智作团 · 码成真 出品 · 数据只存本机</div>
+</div>
+<script>
+var ST=['待上门','进行中','已完成'];
+function load(){try{return JSON.parse(localStorage.getItem('hk_orders')||'[]')}catch(e){return[]}}
+function add(){var c=cust.value.trim();if(!c){alert('填客户');return}
+  var r=load();r.unshift({c:c,s:svc.value.trim(),t:tm.value||'-',st:+st.value});
+  localStorage.setItem('hk_orders',JSON.stringify(r));render();cust.value='';svc.value='';tm.value=''}
+function setSt(i,v){var r=load();r[i].st=v;localStorage.setItem('hk_orders',JSON.stringify(r));render()}
+function del(i){var r=load();r.splice(i,1);localStorage.setItem('hk_orders',JSON.stringify(r));render()}
+function render(){var r=load(),h='';
+  if(!r.length){list.innerHTML='<div class="sub" style="margin-top:10px">还没有订单，登记一单</div>';return}
+  r.forEach(function(x,i){h+='<div class="o"><div class="top"><b>'+x.c+'</b><span class="tag t'+x.st+'">'+ST[x.st]+'</span></div>'+
+    '<div class="sub">服务:'+(x.s||'-')+' · 时间:'+(x.t||'-')+'</div>'+
+    '<div class="acts"><span onclick="setSt('+i+',1)">进行中</span><span onclick="setSt('+i+',2)">完成</span><span onclick="del('+i+')">删</span></div></div>'});
+  list.innerHTML=h}
+render();
+</script>
+</body>
+</html>

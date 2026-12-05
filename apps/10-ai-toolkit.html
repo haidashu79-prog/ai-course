@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 工具箱 · 海大叔智作团出品</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6fa;color:#222}
+.wrap{max-width:760px;margin:0 auto;padding:18px}
+h1{font-size:20px;color:#4c46c8;margin-bottom:4px}
+.sub{color:#888;font-size:13px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer}
+.box h2{font-size:15px;margin-bottom:6px}
+.box p{font-size:12px;color:#777;line-height:1.6}
+.box .copy{margin-top:8px;font-size:12px;color:#4c46c8}
+.foot{text-align:center;color:#aaa;font-size:12px;padding:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🧰 AI 工具箱</h1>
+  <div class="sub">一人公司 / 小白用 · 点任意卡片，复制一句就能发给 AI 的提示词</div>
+  <div class="grid" id="grid"></div>
+  <div class="foot">海大叔智作团 · 码成真 出品 · 提示词存本机不算数，复制走的是剪贴板</div>
+</div>
+<script>
+var KIT=[
+ {t:'写朋友圈文案',d:'填产品自动出 3 版口语文案',p:'你是我的文案助手，帮我写一条卖【产品】的朋友圈，口语、带 emoji、不超 40 字。'},
+ {t:'整理乱数据',d:'把流水/名单整理成表格',p:'下面是我随手记的内容，请整理成表格，并告诉我关键信息汇总：\n（粘贴你的内容）'},
+ {t:'做图提示词',d:'给 AI 出图用的描述',p:'帮我写 3 个出图提示词：主体+场景+风格+用途，用于【场景】。'},
+ {t:'长文总结',d:'把长文压成 3 条要点',p:'请读下面这篇文章，用 3 条要点总结核心，每条一句话：\n（粘贴文章）'},
+ {t:'起名字',d:'给产品/账号起名',p:'请给【品类】起 10 个名字，好记、接地气、能注册，附简短理由。'},
+ {t:'翻译润色',d:'中英互译并改顺',p:'请把下面这段翻译并润色成地道表达：\n（粘贴内容）'}
+];
+var g=document.getElementById('grid');
+KIT.forEach(function(k,i){var d=document.createElement('div');d.className='box';
+  d.innerHTML='<h2>'+k.t+'</h2><p>'+k.d+'</p><div class="copy">点击复制提示词 →</div>';
+  d.onclick=function(){navigator.clipboard.writeText(k.p).then(function(){d.querySelector('.copy').textContent='✅ 已复制！';setTimeout(function(){d.querySelector('.copy').textContent='点击复制提示词 →'},1500)})};
+  g.appendChild(d)});
+</script>
+</body>
+</html>
